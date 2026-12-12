@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1. Az üzleti vállalat mint speciális szervezet Az érintett-felfogás lényege. A vállalat külső és belső érintettjeinek szerepe a vállalati célok meghatározásában, és a vállalat működésében. Egyéni és szervezeti célok kapcsolata</title>
+<style>
+:root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1d2430;
+    --muted: #5a6472;
+    --accent: #2f5d8a;
+    --accent-soft: #e8eef6;
+    --border: #dfe4ea;
+    --code-bg: #f2f4f7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+}
+header.doc-header {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+header.doc-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+}
+header.doc-header .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+article.doc-body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 34px 44px;
+}
+article.doc-body h1 { font-size: 1.7rem; margin-top: 1.4em; }
+article.doc-body h2 {
+    font-size: 1.4rem;
+    margin-top: 1.8em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+article.doc-body h3 { font-size: 1.15rem; margin-top: 1.5em; color: var(--accent); }
+article.doc-body h4 {
+    font-size: 1rem;
+    margin-top: 1.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+article.doc-body p { margin: 0.85em 0; }
+article.doc-body ul, article.doc-body ol { padding-left: 1.4em; }
+article.doc-body li { margin: 0.25em 0; }
+article.doc-body code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+article.doc-body pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+}
+article.doc-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+figure.diagram {
+    margin: 26px 0;
+    padding: 16px;
+    background: #fbfcfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+figure.diagram img { max-width: 100%; height: auto; }
+figure.diagram figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ---- Debugging case studies ---- */
+section.case-studies {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 3px solid var(--accent-soft);
+}
+section.case-studies h2 {
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+.case-intro {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+}
+details.case-study {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fbfcfd;
+    overflow: hidden;
+}
+details.case-study[open] {
+    border-color: var(--accent);
+}
+details.case-study summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+}
+details.case-study summary::-webkit-details-marker { display: none; }
+details.case-study summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+}
+details.case-study[open] summary::before { transform: rotate(90deg); }
+.case-number {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+}
+.case-title { color: var(--ink); }
+.case-question {
+    display: block;
+    margin-top: 4px;
+    padding-left: 1.1em;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.88rem;
+}
+.case-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+}
+.case-scenario {
+    background: #fff;
+    border-left: 4px solid #d98324;
+    border-radius: 4px;
+    padding: 2px 14px;
+    margin: 14px 0;
+}
+.case-solution {
+    background: #f0f6f2;
+    border-left: 4px solid #2f8a5d;
+    border-radius: 4px;
+    padding: 2px 14px;
+}
+.case-solution h4 {
+    color: #2f8a5d;
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+}
+footer.doc-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    article.doc-body { padding: 20px 18px 30px; }
+    .page { padding: 18px 10px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc-header">
+    <h1>1. Az üzleti vállalat mint speciális szervezet Az érintett-felfogás lényege. A vállalat külső és belső érintettjeinek szerepe a vállalati célok meghatározásában, és a vállalat működésében. Egyéni és szervezeti célok kapcsolata</h1>
+    <div class="subtitle">Államvizsga tétel &mdash; interaktív tananyag</div>
+</header>
+<article class="doc-body">
+<h3>Az üzleti vállalat fogalma és alapvető célja: szervezet, üzleti vállalkozás, vállalat…</h3>
+<p>Ahhoz, hogy megértsük, mit jelent egy üzleti vállalat, és miért működik úgy, ahogy működik, szükséges, hogy három egymásra épülő fogalommal kezdjünk: a szervezet, az üzleti vállalkozás, és végül a vállalat fogalmával.</p>
+<h4>A szervezet mint alapfogalom</h4>
+<p>Kezdjük a legáltalánosabb szinttel. A szervezet olyan rendszer, amelynek működése emberi cselekvéseken keresztül valósul meg. Ez a meghatározás szélesebb, mint amit elsőre gondolnánk – ide tartoznak az iskolák, az önkormányzatok, az egyesületek, és természetesen az üzleti vállalatok is. A szervezet lényege tehát az, hogy emberek összehangolt munkájával valósít meg valamit. Azonban nem minden szervezet üzleti vállalat. Az iskolának más a célja, mint egy gyárnak. Ez az eltérés vezethet el bennünket az alapvető cél fogalmához.</p>
+<p>Minden szervezetnek van egy alapvető célja – ez az a végcél, amely a szervezet tevékenységének irányultságát és létének értelmét kifejezi. Az iskolánál ez az oktatás, az önkormányzatnál a közszolgáltatások nyújtása. De mi az alapvető célja az üzleti szervezeteknek?</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a szervezet általános meghatározása?<br />
+<strong>Válasz:</strong> A szervezet olyan rendszer, amelynek működése emberi cselekvéseken keresztül valósul meg, emberek összehangolt munkájával valósít meg valamit.  </p>
+<p><strong>Kérdés:</strong> Miben különbözik az üzleti vállalat más szervezetektől, például az iskolától?<br />
+<strong>Válasz:</strong> Az üzleti vállalat alapvető célja a fogyasztói igények kielégítése nyereség elérése mellett, míg az iskola célja például az oktatás.  </p>
+<p><strong>Kérdés:</strong> Mi az alapvető cél szerepe egy szervezet életében?<br />
+<strong>Válasz:</strong> Az alapvető cél a szervezet tevékenységének irányultságát és létének értelmét fejezi ki.</p>
+<hr />
+<h4>Az üzleti vállalkozás: fogyasztói igény és nyereség</h4>
+<p>Az üzleti vállalkozás olyan emberi tevékenység, amelynek alapvető célja fogyasztói igények kielégítése nyereség elérése mellett. Ez a meghatározás két fontos elemet tartalmaz: az egyik a fogyasztói igény kielégítése, a másik a nyereségszerzés. Ezek nem ellentétes célok – valójában szorosan összefonódnak.</p>
+<p>A fogyasztói igény itt egy speciális értelemben használatos. Nem minden igényt elégít ki az üzleti vállalkozás. Azokat az igényeket, amelyeket az emberek saját szervezetükön belüli munkával (például otthon maguk készítik el), vagy közösségi intézmények útján (például az állam által finanszírozott közszolgáltatások) kívánnak kielégíteni, nem az üzleti vállalkozás célozza meg. Az üzleti vállalkozás azokra az igényekre fókuszál, amelyeket az emberek külső forrásból, pénzért szeretnének kielégíteni.</p>
+<p><figure class="diagram" data-diagram-index="0"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZP2j3i8m4CVzdk8o3Jm2GM58CCW5KU1OIc_TqdOaA-4Xy9Z92HG9Qkx2Ut4mFDZx_RzoCn-K2tL1IQMsHkK8ALyZOT1mv9P8aIaZjpw5KmAGpSkyKJu6lclGENUs0QEHkClv5hZpk8RnU0hPia67NixmXkv3_lHF9k9VS4_-UO5zwPoqR_XE8wX47oKjVAAMM03tmzGX2istVQKEt0Rm4TqH8mQqi96IdZGKjJNgbt_1ZyWF_zulpCgmM7m5oJcPeTt9mru0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az üzleti vállalkozás alapvető célja?<br />
+<strong>Válasz:</strong> Fogyasztói igények kielégítése nyereség elérése mellett.  </p>
+<p><strong>Kérdés:</strong> Milyen igényeket céloz meg az üzleti vállalkozás?<br />
+<strong>Válasz:</strong> Azokat az igényeket, amelyeket az emberek külső forrásból, pénzért szeretnének kielégíteni.  </p>
+<p><strong>Kérdés:</strong> Miért nem minden igény kielégítése tartozik az üzleti vállalkozás feladatkörébe?<br />
+<strong>Válasz:</strong> Mert vannak igények, amelyeket saját szervezeten belüli munkával vagy közösségi intézmények útján elégítenek ki, ezek nem az üzleti vállalkozás céljai.</p>
+<hr />
+<h4>A vállalat: jogi keretezés</h4>
+<p>A vállalat a jogi személyiséggel rendelkező üzleti vállalkozás szervezeti kerete. Ez azt jelenti, hogy az üzleti vállalkozás akkor válik „vállalattá", amikor jogi személyiséget kap – vagyis a jogrendszer által elismert, önálló jogokkal és kötelezettségekkel rendelkező entitássá válik. Ez a jogi keretezés lehetővé teszi, hogy a vállalat szerződéseket kössön, tulajdont szerezhessen, és felelősséggel tartozzon.</p>
+<h4>Az önállóság és a profitorientáció</h4>
+<p>Az üzleti vállalat működésének két kritikus jellemzője az önállóság és a profitorientáció. Az önállóság azt jelenti, hogy a szervezet saját alapvető céljának megvalósítása során önálló döntéseket hozhat – mérlegelheti a körülményeket a saját szempontjai szerint, és nem kötött külső utasításokhoz. Ez az önállóság azonban nem korlátlan; a piaci viszonyok és a jogi szabályozás keretei között működik.</p>
+<p>A profitorientáció azt fejezi ki, hogy a vállalkozásnak saját üzleti tevékenysége révén kell biztosítania a túlélés feltételeit. Konkrétan: a ráfordításai tartósan nem haladhatják meg a bevételeit. Hosszú távon nyereségesen kell működnie. Ez nem azt jelenti, hogy minden negyedévben nyereséges kell lennie, hanem hogy az üzleti modell fenntartható, és a vállalat képes újra befektetni a növekedésbe.</p>
+<p><figure class="diagram" data-diagram-index="1"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP4zRW8n48LxdyBQDk82AI8g2Ygav08EEv1XPst97f1ib4FGf4gpvPOH4XSOxRtYKNwK0jA-z-PxC_OyiOkyxyc0P-Hi6tal18ps80EH8yUDFHfhxvPXYpOLw6MaZ4d6hQhovZKdPzlAnRECwIKKnuxKNCMmGGuHArk6DShPl9hVeXMwDTfEBj5dAF3JyoKVC9NWS-Z-LBldMfL3aI4fvzgcizd3DV2zxQUFAhHrl-f018RkDk2nG2pJITFGAKZlWkRsmDEUtAuDFkbWpVuJNG01JQUa3_ZjrNiQCmVVrc_u1000" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mikor válik egy üzleti vállalkozás vállalattá?<br />
+<strong>Válasz:</strong> Amikor jogi személyiséget kap, azaz önálló jogokkal és kötelezettségekkel rendelkező entitássá válik.  </p>
+<p><strong>Kérdés:</strong> Mit jelent az önállóság az üzleti vállalat működésében?<br />
+<strong>Válasz:</strong> Azt, hogy a vállalat saját alapvető céljának megvalósítása során önálló döntéseket hozhat, a piaci és jogi keretek között.  </p>
+<p><strong>Kérdés:</strong> Mi a profitorientáció lényege?<br />
+<strong>Válasz:</strong> Hogy a vállalatnak hosszú távon nyereségesen kell működnie, ráfordításai nem haladhatják meg tartósan a bevételeit.</p>
+<hr />
+<h4>A kockázatvállalás</h4>
+<p>Az üzleti vállalkozás lényegi jellemzője a kockázatvállalás. A profitszerzés feltétele, hogy a vállalkozás ráfordításokat eszközöljön – pénzt, időt, erőforrásokat – amelyek megtérülése azonban bizonytalan. Amikor egy vállalat új terméket fejleszt, vagy új piacra lép, nem tudja garantálni, hogy a befektetés megtérül. Ez a bizonytalanság az, ami a vállalkozást kockázatos tevékenységgé teszi, és ez az, ami a vállalkozókat motiválja – a potenciális nyereség lehetősége.</p>
+<h4>A piac szerepe</h4>
+<p>Fontos megérteni, hogy üzleti vállalkozásról csak akkor beszélhetünk, ha a szervezet valóságos piacon működik. Ez azt jelenti, hogy az input (nyersanyagok, munkaerő) és az output (termékek, szolgáltatások) árai piaci viszonyok függvényében határozódnak meg. Ha egy szervezet nem piacon szerzi be az erőforrásait, vagy nem piacon értékesíti a termékeit, akkor nem üzleti vállalkozásról van szó. Például egy közösségi szervezet, amely adományokból finanszírozott, nem üzleti vállalkozás, még ha nyereséget is termel.</p>
+<h4>A kettős értékteremtés</h4>
+<p>Az üzleti vállalat egyik legfontosabb jellemzője, hogy egyazon folyamatban hozza létre a fogyasztói és a tulajdonosi értéket. Ez a kettős értékteremtés azt jelenti, hogy amikor a vállalat egy terméket vagy szolgáltatást nyújt a fogyasztónak, egyidejűleg értéket teremt a tulajdonosok számára is (nyereség formájában). Ez nem két külön folyamat, hanem egy integrált rendszer. A fogyasztó akkor vásárol, ha úgy érzi, hogy az érték meghaladja az árat. A tulajdonos akkor elégedett, ha a bevételek meghaladják a ráfordításokat. Mindkettő szükséges az üzleti vállalat sikeres működéséhez.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért lényeges a kockázatvállalás az üzleti vállalkozásban?<br />
+<strong>Válasz:</strong> Mert a befektetések megtérülése bizonytalan, és a kockázatvállalás motiválja a vállalkozókat a potenciális nyereség elérésére.  </p>
+<p><strong>Kérdés:</strong> Mikor beszélünk üzleti vállalkozásról a piac szerepét tekintve?<br />
+<strong>Válasz:</strong> Amikor a szervezet valós piacon működik, az inputok és outputok árai piaci viszonyok szerint alakulnak.  </p>
+<p><strong>Kérdés:</strong> Mit jelent a kettős értékteremtés az üzleti vállalatnál?<br />
+<strong>Válasz:</strong> Hogy egyazon folyamatban teremt értéket a fogyasztók számára (termék vagy szolgáltatás) és a tulajdonosok számára (nyereség).</p>
+<hr />
+<h4>A Nintendo-példa: innováció és piaci pozicionálás</h4>
+<p>A Nintendo esete jól szemlélteti ezeket az elveket. A Nintendo a videojáték-piac egyik legrégebbi szereplője, amely hosszú ideig a játékosok szűk körét célozta meg. Azonban a Wii konzol fejlesztésével stratégiát váltott. Az innovatív mozgásérzékelős kontrollerrel olyan terméket hozott létre, amely nem csak a videojátékot kedvelő közönséget vonzotta, hanem a szélesebb lakossági réteget is – időseket, gyerekeket, nem-játékosokat. Ugyanakkor a Wii az egyik legolcsóbb konzol volt a versenytársak között, így széles vevőkört vonzott.</p>
+<p>A Nintendo példája mutatja, hogyan működik a kettős értékteremtés: a fogyasztók új, hozzáférhető módon élvezhették a videojátékokat (fogyasztói érték), míg a Nintendo jelentős nyereséget ért el (tulajdonosi érték). A kockázatvállalás is jelen volt – nem volt garantált, hogy a mozgásérzékelős kontroller sikeres lesz. A piaci működés is egyértelmű – a Wii valódi piacon versengett más konzolokkal, és az ár a piaci kereslet és kínálat függvényében alakult.</p>
+<p>Ezek az elemek – az önállóság, a profitorientáció, a kockázatvállalás, a piaci működés, és a kettős értékteremtés – együttesen alkotják az üzleti vállalat fogalmát és alapvető célját.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen új stratégiát alkalmazott a Nintendo a Wii konzol fejlesztésekor?<br />
+<strong>Válasz:</strong> Olyan innovatív mozgásérzékelős kontrollert fejlesztett, amely szélesebb lakossági réteget vonzott, nem csak a hagyományos játékosokat.  </p>
+<p><strong>Kérdés:</strong> Hogyan jelenik meg a kettős értékteremtés a Nintendo példájában?<br />
+<strong>Válasz:</strong> A fogyasztók új élményt kaptak, míg a Nintendo nyereséget ért el.  </p>
+<p><strong>Kérdés:</strong> Miért volt kockázatos a Nintendo új termékének bevezetése?<br />
+<strong>Válasz:</strong> Mert nem volt garantált, hogy a mozgásérzékelős kontroller sikeres lesz a piacon.</p>
+<hr />
+<h3>A vállalat küldetése: az alapvető cél konkrét értelmezése, működési kör, belső működési…</h3>
+<p>Miután megértettük, hogy az üzleti vállalat alapvető célja a fogyasztói igények kielégítése nyereség elérése mellett, felmerül egy természetes kérdés: de hogyan? Hogyan valósítja meg ezt a célt konkrétan egy adott vállalat? A válasz a vállalat küldetésében rejlik. A küldetés nem csupán egy szép szlogen, amely az irodában a falon függhet – ez a vállalat identitásának és működési logikájának alapja.</p>
+<h4>A küldetés fogalma és szerepe</h4>
+<p>A vállalat küldetése az alapvető cél konkrét értelmezése. Ez azt jelenti, hogy míg az alapvető cél általános és minden üzleti vállalatra jellemző (fogyasztói igényt kielégíteni nyereség mellett), a küldetés specifikus és egyedi. A küldetés meghatározza, hogy a vállalat pontosan milyen fogyasztói igényt, milyen módon, milyen ügyfélkörnek kíván kielégíteni. Ugyanakkor a küldetés körülhatározza a működési kört – azt, hogy a vállalat mely termékeket, szolgáltatásokat kínálja, és mely piacok felé fordul. De ennél még több: a küldetés meghatározza a belső működés alapelveit is, vagyis azt, hogy a szervezet hogyan működik belülről, milyen értékek és elvek vezérlik a döntéseit.</p>
+<p>Gondoljunk erre úgy, mint egy térképre. Az alapvető cél azt mutatja meg, hogy általában egy üzleti vállalat merre tart. A küldetés viszont azt mutatja meg, hogy egy konkrét vállalat melyik úton halad, mely városokon keresztül, és milyen sebességgel. Két vállalat ugyanabban az iparágban működhet, ugyanaz az alapvető célja lehet, de teljesen eltérő küldetésük.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a vállalat küldetésének szerepe?<br />
+<strong>Válasz:</strong> Az alapvető cél konkrét értelmezése, amely meghatározza a fogyasztói igényt, működési kört és a belső működési elveket.  </p>
+<p><strong>Kérdés:</strong> Hogyan különbözik a küldetés az alapvető céltól?<br />
+<strong>Válasz:</strong> Az alapvető cél általános, míg a küldetés specifikus és egyedi egy adott vállalatra.  </p>
+<p><strong>Kérdés:</strong> Miért hasonlítható a küldetés egy térképhez?<br />
+<strong>Válasz:</strong> Mert megmutatja, hogy a vállalat milyen úton halad, milyen piacokat céloz meg és milyen módon működik.</p>
+<hr />
+<h4>A működési kör meghatározása</h4>
+<p>A küldetés első konkrét megnyilvánulása a működési kör. Ez azt jelenti, hogy a vállalat mely termékeket vagy szolgáltatásokat kínálja, és mely ügyfélcsoportokat célozza meg. A működési kör nem véletlenül alakul ki – a vállalat tudatos döntésének eredménye. Egy vállalat dönthet úgy, hogy csak prémium termékeket kínál, vagy hogy széles körű, olcsó termékeket forgalmaz. Dönthet úgy, hogy csak egy szűk ügyfélcsoportra fókuszál, vagy hogy a lehető legszélesebb piaci szegmenst próbálja elérni.</p>
+<p>A működési kör meghatározása stratégiai döntés, amely hosszú távú következményekkel jár. Ha egy vállalat túl szűk körben működik, kockáztatja, hogy nem éri el a szükséges méretgazdaságosságot. Ha túl széles körben próbál működni, szétszóródhat az erőforrásai, és nem lesz képes egyik területen sem kitűnni.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a működési kör a vállalat küldetésében?<br />
+<strong>Válasz:</strong> Azt, hogy a vállalat mely termékeket vagy szolgáltatásokat kínálja, és mely ügyfélcsoportokat célozza meg.  </p>
+<p><strong>Kérdés:</strong> Miért fontos a működési kör tudatos meghatározása?<br />
+<strong>Válasz:</strong> Mert stratégiai döntés, amely hosszú távú következményekkel jár, például a méretgazdaságosság vagy az erőforrások hatékony felhasználása miatt.  </p>
+<p><strong>Kérdés:</strong> Milyen kockázatokkal járhat a túl szűk vagy túl széles működési kör?<br />
+<strong>Válasz:</strong> Túl szűk kör esetén nem éri el a méretgazdaságosságot, túl széles kör esetén szétszóródnak az erőforrások és nem tud kitűnni egyik területen sem.</p>
+<hr />
+<h4>A belső működési elvek</h4>
+<p>A küldetés másik fontos dimenziója a belső működési elvek meghatározása. Ez azt jelenti, hogy a vállalat milyen alapelvek szerint működik belülről. Ezek az elvek befolyásolják, hogyan bánnak az alkalmazottakkal, hogyan hoznak döntéseket, hogyan kezelik az etikai kérdéseket, és hogyan viszonyulnak a minőséghez, az innovációhoz, vagy a fenntarthatósághoz.</p>
+<p>Például egy vállalat belső működési elve lehet, hogy „az ügyfél az első", ami azt jelenti, hogy minden döntésben az ügyfél érdekeit helyezik előtérbe. Egy másik vállalat elve lehet az „innováció vagy halál", amely azt fejezi ki, hogy a vállalat folyamatosan új megoldásokat keres, és nem marad meg a régi módszerek mellett. Ezek az elvek nem csak szép szavak – ezek a vállalat kultúráját és működési módját alakítják.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit határoznak meg a vállalat belső működési elvei?<br />
+<strong>Válasz:</strong> Azt, hogy a vállalat hogyan működik belülről, hogyan bánik az alkalmazottakkal, hogyan hoz döntéseket, és milyen értékeket követ.  </p>
+<p><strong>Kérdés:</strong> Miért fontosak a belső működési elvek?<br />
+<strong>Válasz:</strong> Mert alakítják a vállalat kultúráját és működési módját, befolyásolják a döntéseket és az etikai normákat.  </p>
+<p><strong>Kérdés:</strong> Adj példát egy belső működési elvre!<br />
+<strong>Válasz:</strong> „Az ügyfél az első" vagy „innováció vagy halál".</p>
+<hr />
+<h4>A marketing szerepe: fogyasztóorientáltság</h4>
+<p>A vállalat küldetésének megvalósításában a marketing kritikus szerepet játszik. A marketing nem csupán reklámozás vagy értékesítés – a marketing a vállalat fogyasztóorientáltságát fejezi ki. Konkrétan, a marketing azoknak a funkcióknak a betöltése, amelyek a vállalat piaci kapcsolatait fejlesztik és valósítják meg.</p>
+<p>Ez azt jelenti, hogy a marketing feladata megérteni, hogy a fogyasztók valójában mit akarnak, milyen problémáik vannak, és hogyan lehet ezeket a problémákat megoldani. A marketing nem azt kérdezi: „Hogyan tudjuk eladni ezt a terméket?", hanem azt: „Mit akar a fogyasztó, és hogyan tudjuk azt biztosítani?" Ez a különbség alapvető. Az első megközelítés termékcentrikus, a második fogyasztócentrikus.</p>
+<p>A marketing szerepe a küldetés megvalósításában az, hogy biztosítsa, hogy a vállalat valóban azt teszi, amit ígér. Ha a vállalat küldetése az, hogy „olcsó, megbízható termékeket kínál az átlagembernek", akkor a marketing feladata az, hogy ezt az üzenetet eljuttassa a célközönséghez, és hogy a vállalat valóban teljesítse ezt az ígéretet. Ha a marketing nem működik jól, akkor még a legjobb termék sem fog eladni, mert az emberek nem tudnak róla.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a marketing szerepe a vállalat küldetésének megvalósításában?<br />
+<strong>Válasz:</strong> A vállalat fogyasztóorientáltságának kifejezése és a piaci kapcsolatok fejlesztése.  </p>
+<p><strong>Kérdés:</strong> Miben különbözik a termékcentrikus és a fogyasztócentrikus marketing megközelítés?<br />
+<strong>Válasz:</strong> A termékcentrikus a termék eladására fókuszál, míg a fogyasztócentrikus a fogyasztó igényeinek megértésére és kielégítésére.  </p>
+<p><strong>Kérdés:</strong> Mi történik, ha a marketing nem működik jól?<br />
+<strong>Válasz:</strong> Akkor még a legjobb termék sem fog eladni, mert az emberek nem tudnak róla.</p>
+<hr />
+<h4>Az innováció szerepe: a versenyképesség fenntartása</h4>
+<p>Az innováció szintén elengedhetetlen a küldetés megvalósításához. Az innováció a fogyasztói igények új, magasabb minőségű kielégítésének keresése. De miért olyan fontos az innováció?</p>
+<p>A válasz egyszerű: a verseny. Egy versenypiacban működő vállalat nem maradhat meg a helyén. Ha a vállalat nem fejlődik, nem innovál, akkor a versenytársai előbb vagy utóbb megelőzik. Az innováció lehet termékinnovációs (új termékek fejlesztése), folyamatinnovációs (hatékonyabb gyártási módok), vagy üzleti modellinnovációs (új módok az értékteremtésre).</p>
+<p>Az innováció azonban nem azt jelenti, hogy a vállalat folyamatosan teljesen új termékeket kell fejlesszen. Az innováció lehet inkrementális – apró javítások, amelyek fokozatosan javítják a terméket vagy a szolgáltatást. Az innováció lehet radikális – teljesen új megközelítés. De mindkettő szükséges ahhoz, hogy a vállalat hosszú távon versenyképes maradjon.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért elengedhetetlen az innováció a vállalat számára?<br />
+<strong>Válasz:</strong> Mert a versenypiacon csak fejlődéssel és újításokkal maradhat versenyképes.  </p>
+<p><strong>Kérdés:</strong> Milyen típusai vannak az innovációnak?<br />
+<strong>Válasz:</strong> Termékinnovációs, folyamatinnovációs és üzleti modellinnovációs.  </p>
+<p><strong>Kérdés:</strong> Mi a különbség az inkrementális és a radikális innováció között?<br />
+<strong>Válasz:</strong> Az inkrementális apró javításokat jelent, a radikális pedig teljesen új megközelítést.</p>
+<hr />
+<h4>A Timex és Rolex: két eltérő küldetés, egy alapvető cél</h4>
+<p>(Ez a szakasz a szövegben nem folytatódik, így itt nem kerül beillesztésre további tartalom.)</p>
+<p>Az óraipár két klasszikus példája – a Timex és a Rolex – tökéletesen szemlélteti, hogyan lehet ugyanaz az alapvető cél (órákra vonatkozó fogyasztói igényt kielégítve nyereséget elérni), de teljesen eltérő küldetés.</p>
+<p>A <strong>Timex</strong> küldetése az, hogy olcsó, megbízható órákat kínál széles körű elérhetőséggel. A Timex órák nem a legfancyabbak, nem a legpontosabbak, de megbízhatóak, tartósak, és bárki megengedheti magának. A Timex működési köre széles – az órákat szinte minden nagyobb üzletben meg lehet találni, az áruk alacsony, és a termékek egyszerűek, de jól működnek. A Timex belső működési elve az, hogy „jó minőség, alacsony ár, széles elérhetőség". A Timex marketingje erre fókuszál – azt üzenik, hogy „egy megbízható óra, amely nem töri meg a bankot". Az innováció a Timexnél az, hogy folyamatosan javítja a gyártási hatékonyságot, hogy még olcsóbban tudjon termelni, vagy apró funkciókat ad hozzá az órákhoz (például világító számlapok, vízálló házak).</p>
+<p>A <strong>Rolex</strong> küldetése ezzel szemben az, hogy csúcsminőségű, divatos órákat kínál magas áron, csak kiválasztott ékszerüzletekben. A Rolex órák nem mindenkinek szólnak – ezek a gazdagabb réteg számára készülnek, akik hajlandóak nagy összeget fizetni egy presztízs szimbólumért. A Rolex működési köre szűk – csak bizonyos típusú órákat gyártanak, és csak kiválasztott helyen lehet őket vásárolni. Ez a szűkítés tudatos – az exkluzivitás része a Rolex értékpropozíciójának. A Rolex belső működési elve az, hogy „tökéletes minőség, presztízs, exkluzivitás". A Rolex marketingje arra fókuszál, hogy az óra egy státuszszimbólum, egy beruházás, amely idővel értéket növel. Az innováció a Rolexnél az, hogy folyamatosan fejleszti az óra technológiáját, új dizájnokat hoz létre, és fenntartja az exkluzivitás érzetét.</p>
+<p><figure class="diagram" data-diagram-index="2"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TPA_JiCm4CRtFCMfUry1bG4XX2eXw8OocFH8ZHsdohaLCU8XU0IF7XXG9IQsKzyBEwbI8fJHttT_VlV92xAYiRjAPrjHA54Yp5QomjSPl6K0ZvTQ55IR5jWtUH8U70UD1AWvD1kqnm_YK7RM4iid_dGROVb0x7lnkesTbZr9I4PGSTXWNfKjEMoEN_2yCwgGV51vzfwTKUvhFQ0iHIbeuBYLU_PQaBErjS0_JgD5rLah_bO9qaRCIfe_X7SDneR8IDtpnfWwJabxWGF1MZhsBwP3I9Tlz-a-AEAm7ERpYpWwHPDFc1ri7blxgbuS1pYofg8S5VqFDJijElddL4RwL3wZeeca5cZMyKVy0W00" /></figure></p>
+<p>Mindkét vállalat sikeres az alapvető céljában – mindkettő kielégít órákra vonatkozó fogyasztói igényt, és mindkettő nyereséges. De a küldetésük teljesen eltérő. A Timex azt mondja: „Mindenki számára", a Rolex azt mondja: „A kiválasztottaknak". Ez a különbség minden aspektusban megjelenik – az árban, az elosztási csatornákban, a marketingben, az innovációban, és a belső működésben.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a Timex fő küldetése az órapiacon?<br />
+<strong>Válasz:</strong> Olcsó, megbízható órákat kínál széles körű elérhetőséggel.  </p>
+<p><strong>Kérdés:</strong> Miben különbözik a Rolex működési köre a Timexétől?<br />
+<strong>Válasz:</strong> A Rolex működési köre szűk, csak kiválasztott ékszerüzletekben árulják óráikat, míg a Timex széles körben elérhető.  </p>
+<p><strong>Kérdés:</strong> Milyen innovációs fókusz jellemzi a Timexet és a Rolext?<br />
+<strong>Válasz:</strong> A Timex a gyártási hatékonyság javítására és egyszerű funkciók hozzáadására fókuszál, míg a Rolex az óra technológiájának fejlesztésére, új dizájnokra és az exkluzivitás fenntartására.</p>
+<hr />
+<h4>A küldetés és az alapvető cél viszonya</h4>
+<p>Fontos megérteni, hogy az alapvető cél és a küldetés nem ugyanaz, de szorosan összekapcsolódnak. Az alapvető cél a vállalat mint szervezet jellegét adja meg – azt, hogy üzleti vállalat-e vagy sem. A küldetés viszont az egyéniségét írja le, megkülönbözteti más vállalatoktól. Egy vállalat alapvető célja lehet azonos egy másik vállalat alapvető céljával, de a küldetésük teljesen eltérő lehet.</p>
+<p>A küldetés megvalósítása azonban nem automatikus. A vállalatnak számos tevékenységet kell végrehajtania, és közülük a marketing és az innováció az üzleti vállalkozás létének és működésének elengedhetetlen feltételei. Ezek nélkül a vállalat nem tudja megvalósítani a küldetését, és hosszú távon nem marad versenyképes.</p>
+<p>A küldetés tehát nem csupán egy szép szlogen – ez a vállalat identitásának, stratégiájának, és működési logikájának alapja. Ez az, ami megkülönbözteti a Timexet a Rolextől, és ez az, ami meghatározza, hogy egy vállalat hosszú távon sikeres lesz-e vagy sem.</p>
+<p><figure class="diagram" data-diagram-index="3"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP6nJiCm48PtFyKfA-eBCA0o88HGLlQZFOp9rK6vQwG6yH0yGiOCJ9KwiPruBrn7ISi0uzdVzzylUocAZMutx2Xgq1qKruolBUdt1wniu09GuBP6XZS7SF5WFJCoAhmGCtboxsusx-sBrwGsIBRA81BgE8etVcT336A3Fuub-IhHTeYFTkWqI-TH9JOLQOX-J9gc-VuknhgrVXLiduayewPrpkMsYyNLNE0IDkIVKQrlwgv3DvrdPeeUgHRPzcAVYHLu8awzb9X-AQTT_plkb7tKYldj0aYeg2dSMT8Vn9BYEdtE3m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a különbség az alapvető cél és a küldetés között?<br />
+<strong>Válasz:</strong> Az alapvető cél a vállalat jellegét határozza meg, míg a küldetés a vállalat egyéniségét és megkülönböztető jellemzőit írja le.  </p>
+<p><strong>Kérdés:</strong> Mely tevékenységek elengedhetetlenek a küldetés megvalósításához?<br />
+<strong>Válasz:</strong> A marketing és az innováció elengedhetetlenek a küldetés megvalósításához.  </p>
+<p><strong>Kérdés:</strong> Miért fontos a küldetés a vállalat hosszú távú sikeréhez?<br />
+<strong>Válasz:</strong> Mert a küldetés adja a vállalat identitását, stratégiáját és működési logikáját, amelyek megkülönböztetik a versenytársaktól és biztosítják a versenyképességet.</p>
+<h3>A vállalati működés érintettjei (stakeholderek): belső (tulajdonosok, menedzserek…</h3>
+<p>Amikor egy vállalat működik, nem elszigetelten teszi ezt. Körülötte egy komplex hálózat alakul ki – emberek, szervezetek, és még a természeti környezet is – akik vagy amelyek valamilyen módon kapcsolatban állnak a vállalat tevékenységével. Ezek az összekapcsolódások nem véletlenszerűek, és nem is egyirányúak. Valójában a vállalat sikere vagy kudarca nagymértékben függ attól, hogy mennyire képes ezeket a kapcsolatokat megérteni és kezelni. Ebben a fejezetben azt vizsgáljuk meg, hogy kik ezek az emberek és szervezetek, miért fontosak, és hogyan befolyásolják a vállalat működését.</p>
+<h4>A stakeholder fogalma: ki számít érintettnek?</h4>
+<p>Kezdjük egy alapvető kérdéssel: ki az a személy vagy szervezet, akire azt mondjuk, hogy „érintett" a vállalat működésében? A válasz egyszerűbbnek tűnik, mint amilyen valójában. Érintettnek nevezzük azt a személyt vagy csoportot, aki vagy amely lényeges, tartós, kölcsönös kapcsolatban áll a vállalat működésével. Ez a meghatározás három fontos elemet tartalmaz: a lényegességet, a tartósságot, és a kölcsönösséget.</p>
+<p>A lényegességet úgy értelmezzük, hogy az érintett valamilyen módon befolyásolja vagy befolyásolható a vállalat működésétől. Nem számít érintettnek az a véletlen járókelő, aki egyszer elmegy a vállalat épülete mellett. De számít érintettnek az a fogyasztó, aki rendszeresen vásárol a vállalattól, vagy az a munkavállaló, akinek a munkahelye a vállalatnál van. A tartósság azt jelenti, hogy ez a kapcsolat nem egyszeri, hanem hosszabb időtávon fennáll. A kölcsönösség pedig azt fejezi ki, hogy mindkét fél – a vállalat és az érintett – valamilyen módon hat a másikra. Ez nem azt jelenti, hogy egyenlő mértékben, hanem hogy kétirányú a hatás.</p>
+<p><figure class="diagram" data-diagram-index="4"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PKyn3i8m3Dpz2Z-W_G03gfYPsQFWbgecGOaP-WIUqP4PAH_mnt0aH91OBDjtlZiFMLoI-vN1UOa9zP7c82JocK-wCJjs0l25iE_t3S0T7cYClEgM8rk11bLYE_iZGeX2cERf8XZ77s_4epx3IXFb3cj0VUNEjeiMzbbBq99nSJTlGXQDmXch50pMsIzl" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent az, hogy egy stakeholder „lényeges"?<br />
+<strong>Válasz:</strong> Olyan személy vagy csoport, aki valamilyen módon befolyásolja vagy befolyásolható a vállalat működésétől.</p>
+<p><strong>Kérdés:</strong> Mi a kölcsönösség jelentése a stakeholder kapcsolatokban?<br />
+<strong>Válasz:</strong> Azt jelenti, hogy mindkét fél – a vállalat és az érintett – valamilyen módon hat a másikra, kétirányú a hatás.</p>
+<p><strong>Kérdés:</strong> Számít-e érintettnek az, aki egyszerűen csak elmegy a vállalat épülete mellett?<br />
+<strong>Válasz:</strong> Nem, mert nincs tartós és lényeges kapcsolat a vállalattal.</p>
+<hr />
+<h4>A belső és külső érintettség: alapvető megkülönböztetés</h4>
+<p>Az érintetteket két nagy csoportra oszthatjuk: belső és külső érintettekre. Ez a megkülönböztetés nem csupán szervezeti, hanem koncepcionális is – a belső és külső érintetteknek eltérő kapcsolata van a vállalat alapvető céljához, és eltérő módon befolyásolják a vállalat működését.</p>
+<p>A <strong>belső érintetteknek</strong> nevezzük azokat, akik közvetlenül részei a vállalat szervezetének, vagy szorosan integrálódtak a vállalat működésébe. Ide tartoznak a tulajdonosok, a menedzserek, és a munkavállalók. Ezek az emberek közvetlenül döntéseket hoznak a vállalat működésében, vagy közvetlenül érintik őket a vállalat döntései. A belső érintetteknek közös érdekük van a vállalat sikerében, de az érdekeik nem azonosak – sőt, gyakran ütköznek.</p>
+<p>A <strong>külső érintetteknek</strong> nevezzük azokat, akik kívül állnak a vállalat szervezetén, de valamilyen módon kapcsolatban állnak vele. Ide tartoznak a fogyasztók, a szállítók, a versenytársak, az állami intézmények, a helyi közösségek, és még a természeti környezet is. A külső érintetteknek nem közvetlenül van szavuk a vállalat döntésein, de a vállalat döntéseit közvetlenül vagy közvetve érintik őket, és ők is befolyásolhatják a vállalat működését.</p>
+<p><figure class="diagram" data-diagram-index="5"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VL8xJWCn4ErzYb7gv08KA4A0a29e4gKtsS5Qx5r7jeEqHXGS8KT8kGK5GagLRfHxCKj2uk28QcVVl3UVDnxw85rOL4RCvKnBXT2xGkEtIw3MbNN0453tu5K0o5cm3YOB8vyBMrjlzG6ynngBwD5XWYrgBLzePOmqzAN5cpYs6D7clnwtLZNInz39Vh5nx4hHnmauHUUnRWAjd9T7cDwvQLK2rwOsLjJMJJBO7Pgc14thI6llgLL9ReAEwJvY-64u5dBSpPxk3OF19Kntgya05t1DwwwLHzq77vpaM9LI9BPaaWSvBw7QVdANWfNYZrqPVvzlLUpO8h4eetBisH73dpwKQhz-Qc0ckN7RvPDrZYLyrbDRy_gxT1zGDRG98TdYhFDPWN6KZ_pRM1x9YpFto1GJMbLMiQ_TIcZOf_sevm-MwKU75DDiPqrWyH3hWf_-Dm00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Kik tartoznak a belső érintettek közé?<br />
+<strong>Válasz:</strong> Tulajdonosok, menedzserek és munkavállalók.</p>
+<p><strong>Kérdés:</strong> Mi a különbség a belső és külső érintettek között?<br />
+<strong>Válasz:</strong> A belső érintettek közvetlenül részei a vállalat szervezetének, míg a külső érintettek kívül állnak a szervezeten, de kapcsolatban állnak vele.</p>
+<p><strong>Kérdés:</strong> Van-e szavuk a külső érintetteknek a vállalat döntéseiben?<br />
+<strong>Válasz:</strong> Nem közvetlenül, de a döntéseket közvetlenül vagy közvetve érintik és befolyásolják.</p>
+<hr />
+<h4>A belső érintetteknek: tulajdonosok, menedzserek, munkavállalók</h4>
+<p>Vizsgáljuk meg közelebbről a belső érintetteket, és értsük meg, hogy miért és hogyan befolyásolják a vállalat működését.</p>
+<p>A <strong>tulajdonosok</strong> azok, akik a vállalat tulajdonjogát gyakorolják. Érdekeltségük egyértelmű: a tulajdonosi érték növekedésében. Ez azt jelenti, hogy a tulajdonos azt szeretné, ha a vállalat nyereséges lenne, és ez a nyereség vagy a vállalat értékének növekedésében, vagy közvetlenül az osztalékban jelenne meg. A tulajdonos azonban nem feltétlenül vesz részt a napi működésben – ezt a feladatot a menedzserekre bízza. Ez a szétválasztás azonban nem jelenti azt, hogy a tulajdonos passzív – a tulajdonos felügyeli a menedzsereket, és meghatározza a vállalat stratégiai irányát.</p>
+<p>A <strong>menedzserek</strong> azok, akik a vállalat napi működésének irányítását végzik. Az ő érdekeltségük összetettebb, mint a tulajdonosoké. A menedzserek érdekeltek a profitcélok teljesülésében – hiszen ennek függvénye a bérük, a bónuszuk, és a munkahelyük biztonsága. De a menedzserek érdekeltek a vállalat sokoldalúan eredményes működésében is. Ez azt jelenti, hogy a menedzserek nem csak a rövid távú nyereségre fókuszálnak, hanem a hosszú távú fenntarthatóságra, a vállalat reputációjára, az alkalmazottak motivációjára, és még a társadalmi felelősségvállalásra is. Ez az összetettebb érdekeltség abból fakad, hogy a menedzserek a vállalat jövőjéhez kötöttek – ha a vállalat hosszú távon nem sikeres, akkor a menedzserek is szenvednek.</p>
+<p>A <strong>munkavállalók</strong> azok, akik a vállalat számára munkát végeznek. Az ő érdekeltségük szintén világos: a személyes jövedelmük maximalizálása és a munkafeltételeik javítása. A munkavállalók azt szeretnék, ha a bérük magas lenne, a munkakörülmények jók lennének, és a munkahelyi légkör pozitív. A munkavállalók azonban nem feltétlenül érdekeltek a vállalat hosszú távú sikerében – ha jobb ajánlat érkezik máshonnan, a munkavállaló könnyen elmehet. Ez azonban nem jelenti azt, hogy a munkavállalók teljesen közömbösek a vállalat sorsa iránt – a munkavállaló akkor dolgozik jól, ha érzi, hogy a vállalat gondoskodik róla, és ha van lehetősége a fejlődésre.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a tulajdonosok fő érdeke a vállalat működésében?<br />
+<strong>Válasz:</strong> A tulajdonosi érték növekedése, azaz a vállalat nyereségessége és értékének emelkedése.</p>
+<p><strong>Kérdés:</strong> Miben különbözik a menedzserek érdekeltsége a tulajdonosokétól?<br />
+<strong>Válasz:</strong> A menedzserek érdekeltek a profitcélok teljesülésében, de emellett a vállalat hosszú távú fenntarthatóságában, reputációjában és társadalmi felelősségvállalásában is.</p>
+<p><strong>Kérdés:</strong> Mi motiválja a munkavállalókat a vállalatnál?<br />
+<strong>Válasz:</strong> A személyes jövedelmük maximalizálása, a jó munkafeltételek és a pozitív munkahelyi légkör.</p>
+<hr />
+<h4>A külső érintetteknek: fogyasztók, szállítók, versenytársak, állami intézmények, közösségek</h4>
+<p>Most vizsgáljuk meg a külső érintetteket, és értsük meg, hogy miért és hogyan befolyásolják a vállalat működését.</p>
+<p>A <strong>fogyasztók</strong> a vállalat legfontosabb külső referenciái. Valójában, a fogyasztók nélkül nincs vállalat – a fogyasztók azok, akik megvásárolják a terméket vagy szolgáltatást, és ezáltal biztosítják a vállalat bevételét. Az igényeik kielégítése a vállalat alapvető célja. A fogyasztók érdekeltek abban, hogy jó minőségű terméket kapjanak ésszerű áron, és hogy a vállalat tisztességesen bánjon velük. A fogyasztók azonban nem homogén csoport – különböző fogyasztói szegmensek eltérő igényekkel rendelkeznek, és a vállalat feladata az, hogy ezeket az igényeket megértse és kielégítse.</p>
+<p>A <strong>szállítók</strong> azok, akik a vállalat számára nyersanyagokat, alkatrészeket, vagy egyéb erőforrásokat biztosítanak. A szállítók érdekeltek abban, hogy a vállalat rendszeres megrendeléseket adjon nekik, és hogy méltányos áron fizessen. A szállítók és a vállalat közötti kapcsolat kölcsönös függőségen alapul – a vállalat szüksége van a szállítóra az erőforrásokért, a szállító pedig szüksége van a vállalatra a bevételért. Ez a kölcsönös függőség azt jelenti, hogy a méltányos üzleti kapcsolat biztosítása mindkét fél számára fontos.</p>
+<p>A <strong>versenytársak</strong> azok a vállalatok, amelyek ugyanazon a piacon működnek, és ugyanazon fogyasztókat próbálják elérni. A versenytársak és a vállalat közötti kapcsolat összetett – egyrészt versengenek egymással, másrészt azonban kölcsönös kapcsolatban állnak. A versenytársak ösztönzik az innovációt – ha a vállalat nem fejlődik, a versenytársai megelőzik. A versenytársak azonban nem csupán ellenségek – a versenytársak közötti együttműködés (például az iparági szabványok meghatározása) is lehetséges és hasznos.</p>
+<p>Az <strong>állami intézmények</strong> azok a szervezetek, amelyek a vállalat működésének jogi és szabályozási keretét adják meg. Az állami intézmények szerepe eltérő lehet a társadalmi-gazdasági rendszer függvényében. Egy piaci gazdaságban az állam elsősorban szabályozó és felügyelő szerepet játszik – meghatározza a játékszabályokat, és felügyeli, hogy a vállalatok betartják-e azokat. Egy tervgazdaságban az állam azonban közvetlen utasítási joggal is rendelkezhet – közvetlenül meghatározhatja, hogy a vállalat mit termeljen, és hogyan működjön. A vállalat érdekeltsége az, hogy az állami szabályozás stabil és kiszámítható legyen.</p>
+<p>A <strong>helyi közösségek</strong> azok az emberek és szervezetek, amelyek a vállalat közelében élnek vagy működnek. A helyi közösségek érdekeltek abban, hogy a vállalat ne okozzon környezeti vagy szociális problémákat, és hogy a vállalat hozzájáruljon a helyi gazdaság fejlődéséhez. A vállalatok pedig érdekeltek abban, hogy a helyi közösség támogassa őket – ha a helyi közösség ellenséges, az komoly problémákat okozhat.</p>
+<p>A <strong>természeti környezet</strong> – bár nem személy vagy szervezet – szintén érintettnek tekinthető. A vállalatok az ökoszisztémákat használják (például vizet, levegőt, talajt), és ezek regenerálásának költségeit nekik kell viselniük. A környezet és a vállalat közötti kapcsolat azonban egyirányú – a környezet nem képes közvetlenül befolyásolni a vállalat döntéseit, de a vállalat döntéseit közvetlenül befolyásolják a környezeti korlátok.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért fontosak a fogyasztók a vállalat számára?<br />
+<strong>Válasz:</strong> Mert ők vásárolják meg a termékeket vagy szolgáltatásokat, és biztosítják a vállalat bevételét.</p>
+<p><strong>Kérdés:</strong> Milyen kapcsolat van a vállalat és a szállítók között?<br />
+<strong>Válasz:</strong> Kölcsönös függőség, ahol a vállalatnak szüksége van az erőforrásokra, a szállítónak pedig a bevételre.</p>
+<p><strong>Kérdés:</strong> Milyen szerepet töltenek be az állami intézmények a vállalat működésében?<br />
+<strong>Válasz:</strong> Szabályozó és felügyelő szerepet, meghatározzák a jogi kereteket és biztosítják a szabályok betartását.</p>
+<hr />
+<h4>Az érintettség jellemzői: célok és korlátok</h4>
+<p>Az érintetteknek eltérő céljaik vannak, és ezek a célok gyakran ütköznek. A belső érintetteknek – a tulajdonosoknak, menedzsereknek, és munkavállalóknak – a célrendszere gazdagabb a szűk gazdasági szempontrendszernél. Ez azt jelenti, hogy nem csak a pénzről van szó – a menedzserek érdekeltek a vállalat reputációjában, a munkavállalók érdekeltek a munkahelyi légkörben, és a tulajdonosok érdekeltek a vállalat hosszú távú fenntarthatóságában.</p>
+<p>A külső érintetteknek a céljaiból azonban származnak a vállalat működésének korlátai és feltételrendszere. A fogyasztók azt akarják, hogy jó minőségű termék legyen – ez a korlát azt jelenti, hogy a vállalat nem csökkenthet a minőségen. Az állami intézmények azt akarják, hogy a vállalat betartsa az előírásokat – ez a korlát azt jelenti, hogy a vállalat nem csökkenthet a biztonságon vagy a környezetvédelmen. A helyi közösség azt akarja, hogy a vállalat ne okozzon szennyezést – ez a korlát azt jelenti, hogy a vállalat nem csökkenthet a környezetvédelmi beruházásokon.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen célok jellemzik a belső érintetteket?<br />
+<strong>Válasz:</strong> Gazdagabb célrendszer, amely magában foglalja a pénzügyi, reputációs és munkahelyi légköri szempontokat.</p>
+<p><strong>Kérdés:</strong> Milyen korlátokat szabnak a külső érintettek a vállalat működésének?<br />
+<strong>Válasz:</strong> Például a fogyasztók a minőség megtartását, az állami intézmények a szabályok betartását, a helyi közösség pedig a környezetvédelmi beruházások fenntartását várják el.</p>
+<p><strong>Kérdés:</strong> Miért nem csökkentheti a vállalat a minőséget a fogyasztók elvárásai miatt?<br />
+<strong>Válasz:</strong> Mert a fogyasztók elvárják a jó minőségű terméket, ami a vállalat működésének korlátja.</p>
+<hr />
+<h4>A Magyar Telekom esete: stakeholder-orientáltság a gyakorlatban</h4>
+<p>A Magyar Telekom esete jól szemlélteti, hogyan működik a stakeholder-orientáltság a gyakorlatban. A Magyar Telekom 2007-ben Üzleti Etikai Díjat kapott, amely a vállalat etikus magatartását és társadalmi felelősségvállalását ismerte el. Ez a díj nem csupán egy szép szlogen – ez azt jelenti, hogy a vállalat tudatosan foglalkozik az érintettjeivel.</p>
+<p>A Magyar Telekom szponzorálja a helyi kulturális eseményeket – ezzel a helyi közösségekhez fordul. A vállalat támogatja a hátrányos helyzetű rétegeket – ezzel a társadalmi felelősségvállalást fejezi ki. A vállalat pedig biztosítja, hogy a fogyasztók jó minőségű telekommunikációs szolgáltatást kapjanak – ezzel a fogyasztókat helyezi előtérbe. Mindezek azt mutatják, hogy a Magyar Telekom nem csak a profitot nézi, hanem az összes érintettjét.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a Magyar Telekom Üzleti Etikai Díja?<br />
+<strong>Válasz:</strong> A vállalat etikus magatartását és társadalmi felelősségvállalását ismeri el.</p>
+<p><strong>Kérdés:</strong> Hogyan jelenik meg a helyi közösségek támogatása a Magyar Telekomnál?<br />
+<strong>Válasz:</strong> A vállalat szponzorálja a helyi kulturális eseményeket.</p>
+<p><strong>Kérdés:</strong> Milyen érintetteket helyez előtérbe a Magyar Telekom a példában?<br />
+<strong>Válasz:</strong> A helyi közösségeket, a hátrányos helyzetű rétegeket és a fogyasztókat.</p>
+<hr />
+<h4>Az érintettség kezelésének fontossága</h4>
+<p>Az érintetteknek az értelmezése és kezelése nem csupán etikai kérdés – ez stratégiai kérdés is. A vállalat hosszú távú sikere függ attól, hogy képes-e az összes érintettjét megelégedíteni. Ha a munkavállalók nem motiváltak, a termelékenység csökken. Ha a fogyasztók nem elégedettek, az eladások csökkennek. Ha az állami intézmények nem támogatják a vállalat működését, a szabályozás szigorodhat. Ha a helyi közösség ellenséges, a vállalat reputációja sérül.</p>
+<p>Az érintetteknek az értelmezése azt is jelenti, hogy a vállalat nem csak a tulajdonosok érdekeit nézi – a vállalat egy komplex szervezet, amely számos érintettnek tartozik valamivel. Ez a megközelítés – amely a stakeholder-orientáltságnak nevezzük – azt jelenti, hogy a vállalat hosszú távú értékteremtésre fókuszál, nem csupán a rövid távú nyereségre.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért fontos a stakeholder-orientáltság a vállalat számára?<br />
+<strong>Válasz:</strong> Mert a vállalat hosszú távú sikere attól függ, hogy képes-e megelégedni az összes érintettjét.</p>
+<p><strong>Kérdés:</strong> Milyen következményei lehetnek annak, ha a munkavállalók nem motiváltak?<br />
+<strong>Válasz:</strong> Csökken a termelékenység.</p>
+<p><strong>Kérdés:</strong> Mit jelent a stakeholder-orientáltság a vállalat értékteremtésében?<br />
+<strong>Válasz:</strong> Azt, hogy a vállalat hosszú távú értékteremtésre fókuszál, nem csak a rövid távú nyereségre.</p>
+<h3>Az egyéni és szervezeti célok kapcsolata: Maslow szükséglethierarchia, egyéni célok…</h3>
+<p>Amikor egy ember reggel felébred, és elindulva a munkahelyére, számos dolog jár a fejében. Talán az aggódik, hogy elég pénze lesz-e a havi számlák kifizetésére. Talán arra gondol, hogy szeretne előléptetést kapni, hogy magasabb pozícióba kerüljön. Talán azt szeretné, hogy kollégái megbecsüljék a munkáját. Vagy talán arra álmodozik, hogy egyszer majd olyan munkát végezhet, amely valóban értelmes és kielégítő számára. Ezek a gondolatok nem véletlenszerűek – ezek az egyén szükségleteiből és céljaiból fakadnak. De hogyan kapcsolódnak ezek az egyéni célok ahhoz a szervezethez, amelynek a munkatársa az illető? Ez a fejezet ennek a kapcsolatnak az értelmezésére vállalkozik.</p>
+<p>A Maslow-féle szükséglethierarchia jól szemlélteti, hogy az egyén szükségletei hogyan épülnek egymásra, és hogyan befolyásolják a motivációt és a célokat. Az alábbi piramis mutatja be a szükségletek öt szintjét, amelyek sorrendben jelennek meg az egyén életében:</p>
+<p><figure class="diagram" data-diagram-index="6"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/LP4nRW8n44LxdsB4Dea4LuXWWPmWPPhPPJ3Epjh8umMn1qbFIP4gKYewNoop8Lf1zwK__tdcUou9O-fQDj8ulyU8BRJ1XteNGqkGOaTtZknm4uxEMzWY2vb8TK9lcM2IFtrBze2SloL_fNoMT_-KV_oMFfYaJ_aYKsWYON87DzZF4q211HJix2vLt3tWrkoafQWfnIYuebhobVyeel7KINyZbFy46udyFU8jdwFeG8FxMW9Z2esoAeoQbdos2kefKg9q0osXE15pEDv3IjUdu8VnOO_EDxWZFhafe3-XTL2D_WsoWY94pJuSy-fw5xGOwz3fe_dQIBweasZOA5-Oc5f5yc7iPGr5f8qnQvXfutxs0Ykp6lNIB4TTcdBK2pCdlz7V_0K0" /></figure></p>
+<p>Az egyéni célok tehát ezen szükségletek kielégítésére irányulnak, és a szervezeteknek is figyelembe kell venniük ezeket a motivációs tényezőket, hogy hatékonyan tudják ösztönözni munkavállalóikat. Például egy munkahelyi biztonság megteremtése (biztonsági szükséglet) vagy a munkateljesítmény elismerése (megbecsülés) közvetlenül kapcsolódik az egyéni célokhoz.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen példákat említ a szöveg az egyéni célokra?<br />
+<strong>Válasz:</strong> Pénzügyi biztonság, előléptetés, munkatársak megbecsülése, értelmes munka végzése.</p>
+<p><strong>Kérdés:</strong> Mi a Maslow-féle szükséglethierarchia lényege?<br />
+<strong>Válasz:</strong> Az egyén szükségletei hierarchikusan épülnek egymásra, és ezek befolyásolják a motivációt és a célokat.</p>
+<p><strong>Kérdés:</strong> Hogyan kapcsolódnak az egyéni célok a szervezeti célokhoz?<br />
+<strong>Válasz:</strong> A szervezeteknek figyelembe kell venniük az egyéni szükségleteket és célokat, hogy hatékonyan ösztönözzék munkavállalóikat.</p>
+<hr />
+<h3>Az egyéni célok és a szervezeti célok összehangolása</h3>
+<p>Az egyéni célok és a szervezeti célok összehangolása kulcsfontosságú a szervezet sikeressége szempontjából. Ha a munkavállalók céljai összhangban vannak a szervezet céljaival, akkor nagyobb az elkötelezettségük, motivációjuk és teljesítményük. Ezért a vezetőknek fontos, hogy megértsék az egyéni motivációkat, és olyan környezetet teremtsenek, amely támogatja az egyéni célok elérését, miközben elősegíti a szervezeti célok megvalósulását.</p>
+<p>A következő ábra szemlélteti az egyéni és szervezeti célok közötti kölcsönhatást:</p>
+<p><figure class="diagram" data-diagram-index="7"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP6nQiD038RtUmgHgGNd1K8eMK8ffNGePEeYRE4UFj-LaspmFKXtZnvBm5CtqVVgcJObX4pIeE_xVz2E1QDqhJDOIeZmrFa6UnsTGwT7G8Pz--x2G6GYbOA-TWIhVJtev2sKEhdGlFgRDeZDL6drM00d_MfOftmgrDok5ik3hsnlgmxTVK37vxANHB6dH7BceqXLcoC6uaLKWDUvfuOgdVXN-1nhz3QXsE1FKdFg2klrtMKaRE3HolTdoee2oEaKysOkhxOBUaMUSVrWJlIMQmUdOvQ8ZcseCGysrv15zLzf0mURUImPvO_NcPFex9TAPaU-od_u0G00" /></figure></p>
+<p>Az összehangolás megvalósítható például egyéni fejlesztési tervek, teljesítményértékelések és ösztönző rendszerek segítségével. Az ilyen eszközök biztosítják, hogy az egyéni célok ne álljanak ellentétben a szervezeti célokkal, hanem kölcsönösen erősítsék egymást.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért fontos az egyéni és szervezeti célok összehangolása?<br />
+<strong>Válasz:</strong> Mert az összhang növeli a munkavállalók elkötelezettségét, motivációját és teljesítményét.</p>
+<p><strong>Kérdés:</strong> Milyen eszközökkel valósítható meg az egyéni és szervezeti célok összehangolása?<br />
+<strong>Válasz:</strong> Egyéni fejlesztési tervek, teljesítményértékelések, ösztönző rendszerek.</p>
+<p><strong>Kérdés:</strong> Milyen szerepe van a vezetőknek az egyéni célok és a szervezeti célok összehangolásában?<br />
+<strong>Válasz:</strong> Megértik az egyéni motivációkat és olyan környezetet teremtenek, amely támogatja az egyéni és szervezeti célok elérését.</p>
+<h2>Maslow szükséglethierarchiája: az egyéni motiváció alapja</h2>
+<p>Abraham Maslow pszichológus 1943-ban egy forradalmi elméletet publikált, amely azóta az emberi motiváció megértésének alapjává vált. Maslow megfigyelése egyszerű, de mély: az ember nem egy statikus lény, aki egyszer kielégítve valamit, azután már nem akar többet. Ellenkezőleg, az ember állandó szükségletállapotban lévő lény, és egyre többet, jobbat akar. Ez a megfigyelés azonban nem azt jelenti, hogy az ember kaotikus módon követi az igényeit. Maslow azt javasolta, hogy a szükségletek hierarchikusan rendeződnek, és ez a hierarchia meghatározza az emberi viselkedést.</p>
+<p>Maslow szükséglethierarchiája öt szintből áll, amelyek alulról felfelé haladva a következők: fiziológiai szükségletek, biztonsági szükségletek, szociális szükségletek, megbecsülési szükségletek, és végül az önmegvalósítási szükségletek. Ez a hierarchia nem csupán egy lista – ez egy dinamikus rendszer, amely meghatározza, hogy az ember milyen sorrendben próbálja kielégíteni az igényeit.</p>
+<p>A <strong>fiziológiai szükségletek</strong> az alapot képezik. Ezek az élet fenntartásához szükséges alapvető igények: éhség, szomjúság, alvás, levegő. Amíg az ember éhes, addig nem gondol arra, hogy előléptetést szerezzen vagy hogy a munkahelyén megbecsüljék. Az éhség kielégítése az elsődleges. Ez a szint a munkahelyhez kapcsolódva azt jelenti, hogy az alkalmazottnak olyan bérre van szüksége, amely lehetővé teszi, hogy alapvető szükségleteit kielégítse.</p>
+<p>A <strong>biztonsági szükségletek</strong> akkor lépnek be, amikor az alapvető fiziológiai igények kielégítődtek. Az ember akkor gondol a biztonságra, amikor már nem éhes. A biztonsági szükségletek magukban foglalják a fizikai biztonságot (nem kell félni a testi sérülésektől), az anyagi biztonságot (tudni, hogy holnap is lesz munkája), és az érzelmi biztonságot (tudni, hogy számíthat valakire). A munkahelyhez kapcsolódva ez azt jelenti, hogy az alkalmazottnak szüksége van egy stabil munkahelyre, ahol nem kell félnie az önkényes elbocsátástól, és ahol a munkafeltételek biztonságosak.</p>
+<p>A <strong>szociális szükségletek</strong> akkor válnak fontossá, amikor az alapvető fiziológiai és biztonsági szükségletek kielégítődtek. Az ember társas lény, és szüksége van arra, hogy valahova tartozzon, hogy szeretett legyen, és hogy barátságok alakuljanak ki. A munkahelyhez kapcsolódva ez azt jelenti, hogy az alkalmazottnak szüksége van egy olyan munkahelyi közösségre, ahol jó a légkör, ahol vannak barátok, és ahol érzi, hogy része egy csapatnak.</p>
+<p>A <strong>megbecsülési szükségletek</strong> akkor válnak fontossá, amikor az előző szintek kielégítődtek. Az ember azt szeretné, ha mások megbecsülnék, és ha ő maga is megbecsülné magát. Ez magában foglalja az önbecsülést (azt, hogy az ember büszke magára), és a mások által nyújtott elismerést. A munkahelyhez kapcsolódva ez azt jelenti, hogy az alkalmazottnak szüksége van arra, hogy a munkáját elismerik, hogy előléptetésre van lehetősége, és hogy érzi, hogy értékes tagja a szervezetnek.</p>
+<p>Az <strong>önmegvalósítási szükségletek</strong> a hierarchia csúcsán állnak. Ez az a szint, ahol az ember azt szeretné, hogy valóban az lehessen, ami szeretne lenni. Ez nem konkrét igény – ez egy folyamatos törekvés a fejlődés, a tanulás, és az önmegvalósítás felé. A munkahelyhez kapcsolódva ez azt jelenti, hogy az alkalmazottnak szüksége van arra, hogy olyan munkát végezzen, amely értelmes és kielégítő számára, és ahol lehetősége van a fejlődésre és az önmegvalósításra.</p>
+<p>Maslow hierarchiájának kulcsfontosságú jellemzője az, hogy mihelyt egy alacsonyabb szinten lévő szükségletet kielégítenek, belép a következő szinten lévő szükséglet. Ez azt jelenti, hogy az emberi motiváció dinamikus – nem statikus. Egy alkalmazott, aki éhes és szegény, nem gondol arra, hogy előléptetést szerezzen. De ha már van elég pénze az alapvető szükségleteihez, akkor a biztonsági szükségletek válnak fontossá. Ha már biztonságban érzi magát, akkor a szociális szükségletek. Ez a dinamika azt jelenti, hogy a szervezetnek folyamatosan alkalmazkodnia kell az alkalmazottak szükségleteihez.</p>
+<p><figure class="diagram" data-diagram-index="8"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP8nKWCn34Lxdq87s5o0Waa37HqNK3REhh9Ucx6KPDWRK7A4BLDGCKF1fDDmBsGAiWIMohRy_vFrnqiMpBBhWnEIuE4EEQG3yA2dZlNO12yj-OovRad7BJgteO5IqDU6a62nk8OL3P8YwzWGN457FfXFNqIF33lHCRgfeZXuIBNH0l6COI8e-jutAr-pdap8SqqkHCMdRz6gUxJNSj6ES_rSJE8XKzCAf0rCHtG0-jIMAAhoxdwhxsMG2Z3i3UXyN4DnNp8cCnlYreWTahdY8pQswZ4FFlGqqSsYpcaOwLx7pCZGuKFDAQ2ahe8LPXtbNyZFU0nqOxpUPpjL9QZpvIpYTvnbChyD7y_hBunWt0KhLtz9lwbBszc7-mG0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen sorrendben helyezkednek el Maslow szükségletei a hierarchiában?<br />
+<strong>Válasz:</strong> Fiziológiai, biztonsági, szociális, megbecsülési, önmegvalósítási szükségletek sorrendben.  </p>
+<p><strong>Kérdés:</strong> Mi történik, ha egy alacsonyabb szintű szükséglet kielégítésre kerül?<br />
+<strong>Válasz:</strong> A következő szintű szükséglet válik fontossá és motiváló tényezővé.  </p>
+<p><strong>Kérdés:</strong> Hogyan kapcsolódik a fiziológiai szükséglet a munkahelyi motivációhoz?<br />
+<strong>Válasz:</strong> Az alkalmazottnak olyan bérre van szüksége, amely lehetővé teszi az alapvető fiziológiai szükségletek kielégítését.  </p>
+<hr />
+<h2>Az egyéni célok motivációi: a szükségletek és a célok közötti kapcsolat</h2>
+<p>Maslow szükséglethierarchiája azonban nem teljes kép. A szükségletek és a célok között nem egy-az-egyben megfeleltetés van. Az egyéni cselekedeteket irányító motivációk széles spektrumot ölelnek fel, és az egyéni célok nem felelnek meg kölcsönösen és egyértelműen a szükségleteknek. Ez azt jelenti, hogy ugyanaz a szükséglet különböző célokhoz vezethet, és ugyanaz a cél különböző szükségletekből fakadhat.</p>
+<p>Vegyünk egy konkrét példát. Egy alkalmazott szüksége van a megbecsülésre. De ez a szükséglet különböző célokhoz vezethet. Az egyik alkalmazott azt szeretné, hogy előléptetést kapjon, és magasabb pozícióba kerüljön. Egy másik alkalmazott azt szeretné, hogy a munkahelyén különleges szakértőként ismerjék el, anélkül, hogy vezetői pozícióba kerülne. Egy harmadik alkalmazott azt szeretné, hogy a közösségben tiszteletben tartják, és hogy jó embernek tartják. Mindhárom szükséglete a megbecsülésre vonatkozik, de a céljaik teljesen eltérőek.</p>
+<p>Fordítva is igaz. Egy alkalmazott célja lehet, hogy több pénzt keressen. De ez a cél különböző szükségletekből fakadhat. Az egyik alkalmazott azért szeretne több pénzt, mert az alapvető szükségletei nincsenek kielégítve – éhes, és szüksége van a pénzre az élelmiszer megvásárlásához. Egy másik alkalmazott azért szeretne több pénzt, mert biztonsági szükségletei nincsenek kielégítve – félni kezd az inflációtól, és több megtakarítást szeretne. Egy harmadik alkalmazott azért szeretne több pénzt, mert a megbecsülési szükségletei nincsenek kielégítve – a magasabb fizetés státuszszimbólum, amely azt jelzi, hogy értékes. Mindhárom célja a több pénz, de a motivációik teljesen eltérőek.</p>
+<p>Ez a komplexitás azt jelenti, hogy az egyén által választott cél négy fő tényezőtől függ. Az első tényező a norma- és értékrendszer. Az egyén által követett normák és értékek meghatározzák, hogy milyen célokat tekint elfogadhatónak és érdemesnek. Egy olyan kultúrában, ahol a család az első, az egyén célja lehet, hogy több időt töltsön a családjával, még ha ez azt jelenti, hogy kevesebbet keres. Egy másik kultúrában, ahol az egyéni siker az első, az egyén célja lehet, hogy minél több pénzt keressen, még ha ez azt jelenti, hogy kevesebb időt tölt a családjával.</p>
+<p>A második tényező az öröklött szellemi és fizikai képességek. Az egyén által választott cél függ attól, hogy milyen képességei vannak. Egy matematikailag tehetséges egyén célja lehet, hogy mérnök legyen. Egy művészi tehetséggel rendelkező egyén célja lehet, hogy művész legyen. Az egyén nem választhat olyan célt, amely meghaladja a képességeit – vagy legalábbis nem reálisan.</p>
+<p>A harmadik tényező a személyes tapasztalatok és tanulékonyság. Az egyén által választott cél függ attól, hogy milyen tapasztalatai voltak az elmúltban. Ha egy egyén rossz tapasztalatot szerzett egy adott területen, valószínűleg nem fogja azt választani célként. Ha jó tapasztalatot szerzett, valószínűleg azt fogja választani. A tanulékonyság pedig azt jelenti, hogy az egyén képes-e új dolgokat tanulni, és képes-e az új tapasztalatokból tanulni.</p>
+<p>A negyedik tényező a fizikai és társadalmi környezet mobilitása. Az egyén által választott cél függ attól, hogy milyen lehetőségei vannak a környezetben. Egy olyan környezetben, ahol sok munkahelyi lehetőség van, az egyén könnyebben választhat olyan célt, amely az ő érdeklődésének felel meg. Egy olyan környezetben, ahol kevés munkahelyi lehetőség van, az egyén kénytelen lehet olyan célt választani, amely nem az ő érdeklődésének felel meg, de legalább munkahelyet biztosít.</p>
+<p>Ezek a tényezők együttesen határozzák meg, hogy az egyén milyen célt választ. Ez azt jelenti, hogy az egyéni célok sokféleek és összetettek, és nem lehet őket egyszerűen a szükségletekre redukálni.</p>
+<p><figure class="diagram" data-diagram-index="9"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PL8nRW8n4EpzYXKz7qWHeKIaGP4YmGViOp6RCsTqNYB5KHx14oYlHhgApk9ViI_0dQ7pxipOixEUE9OrxpP6CB51cEhlq5G4HMYCBM5ZcRx2eQ1m925gB5XMEj96SnzEfGjDB1ZB4Vm8W07yZbfXuSB9XCQDG3guT7O6NKvz8S-sSk6WEzwbb3fdlP4dQy9HawIEzz-mgHQ_cRNNplg3fQavxwERBIDVFKsDDPWQzvxcNfQXgVcy9q13ReFrLPCWhDbIhfY5reVMfKG8c9ndZCbqYfdrrZdKTuf5Q9M2RKpRTxI5LGe_iF9fd45QC1u_3vt24vGfrxPIyStp_hAg1qblz1xf3Ob1YXrqCn5V6UnUtBQIinwkxX5HMKQeIQyPx6e000mcxyn_odoYI77Pzr9nSx2IfLok9Gkibf0k5vDuYZ_t3m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért nem felelnek meg az egyéni célok egyértelműen a szükségleteknek?<br />
+<strong>Válasz:</strong> Mert ugyanaz a szükséglet különböző célokhoz vezethet, és ugyanaz a cél különböző szükségletekből fakadhat.  </p>
+<p><strong>Kérdés:</strong> Milyen négy fő tényező befolyásolja az egyén által választott célt?<br />
+<strong>Válasz:</strong> Norma- és értékrendszer, öröklött képességek, személyes tapasztalatok és tanulékonyság, valamint a fizikai és társadalmi környezet mobilitása.  </p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja a környezet a célválasztást?<br />
+<strong>Válasz:</strong> A környezetben elérhető lehetőségek határozzák meg, hogy az egyén milyen célokat választhat, például munkahelyi lehetőségek száma.  </p>
+<hr />
+<h2>A szervezeti célok hierarchiája: a belső érintettekből fakadó célok</h2>
+<p>Míg az egyéni célok az egyén szükségleteiből és motivációiból fakadnak, a szervezeti célok a szervezet alapvető céljából és a belső érintettekből fakadnak. A vállalat alapvető célja, mint már láttuk, a fogyasztói igények kielégítése nyereség elérése mellett. De ez az általános cél konkrét szervezeti célokká kell, hogy váljon. Ezek a konkrét szervezeti célok azonban nem egyszerűen a vezetés által kitalált célok – ezek a belső érintetteknek az érdekeiből fakadnak.</p>
+<p>A belső érintetteknek, mint már láttuk, eltérő érdekei és céljai vannak. A tulajdonosok a tulajdonosi érték növekedésében érdekeltek. Ez azt jelenti, hogy a tulajdonosok azt szeretnék, ha a vállalat nyereséges lenne, és ez a nyereség vagy a vállalat értékének növekedésében, vagy közvetlenül az osztalékban jelenne meg. A tulajdonosok célja tehát a nyereség maximalizálása, vagy legalábbis a nyereség növekedése.</p>
+<p>A menedzserek a profitcélok teljesülésében érdekeltek. Ez azt jelenti, hogy a menedzserek azt szeretnék, ha a vállalat teljesítené a profitcélokat, mert ennek függvénye a bérük, a bónuszuk, és a munkahelyük biztonsága. De a menedzserek érdekeltek a vállalat sokoldalúan eredményes működésében is. Ez azt jelenti, hogy a menedzserek nem csak a rövid távú nyereségre fókuszálnak, hanem a hosszú távú fenntarthatóságra, a vállalat reputációjára, az alkalmazottak motivációjára, és még a társadalmi felelősségvállalásra is. A menedzserek célja tehát a profitcélok teljesülése, de a hosszú távú fenntarthatóság mellett.</p>
+<p>A munkavállalók a személyes jövedelmük maximalizálásában érdekeltek. Ez azt jelenti, hogy a munkavállalók azt szeretnék, ha a bérük magas lenne, a munkakörülmények jók lennének, és a munkahelyi légkör pozitív. A munkavállalók célja tehát a magasabb bér, a jobb munkakörülmények, és a jobb munkahelyi légkör.</p>
+<p>Ezek a célok azonban nem azonosak – sőt, gyakran ütköznek. A tulajdonosok azt szeretnék, ha a nyereség maximális lenne, ami azt jelenti, hogy a költségeket minimalizálni kell. A munkavállalók azt szeretnék, ha a bérük magas lenne, ami azt jelenti, hogy a költségeket maximalizálni kell. Ez az ütközés a szervezeti célok hierarchiájában megjelenik.</p>
+<p>A szervezeti célok hierarchiája azt jelenti, hogy a vállalat céljainak egy rendszere van, amelyben az egyes célok különböző szinteken helyezkednek el. Az alapvető cél a fogyasztói igények kielégítése nyereség elérése mellett. Ebből fakadnak az elsődleges szervezeti célok, mint például a nyereség növekedése, a piaci részesedés növekedése, vagy a fogyasztói elégedettség javítása. Ezekből fakadnak a másodlagos szervezeti célok, mint például a termelékenység növekedése, a költségek csökkentése, vagy az alkalmazottak motivációjának javítása. Ez a hierarchia azt jelenti, hogy az alacsonyabb szintű célok az magasabb szintű célok megvalósítása érdekében léteznek.</p>
+<p><figure class="diagram" data-diagram-index="10"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP8zKiD038Lxds8dFHUWOA2WJ0KNK6pXh5VUpUmg7cA60r3c22vJK6Kc5TrExeKiJFvAFKjwtpxhCJ54NhTKi6L2yz9ZxB17jgRCEmhEB2r6YENIvg61eeXOClXQMcTF1AiE-RZLrfc1P4R9V1J6l8Lw0wddlBV6rdddD-YCiqXvL-Tlphk4qYLgn2II6Jz4LJ-lF9uf7RSLOOrf0b8VaOFwd3VuVEZGOJMjNbaehHbNzfXKlUsuH5Gkh91PTpNGZP13WXkSkMYX8gZ35SuSH5KUnjYEonpwpHcB9akN3wGE4aQPyi59styMG0weXJumWpDjODlbeRHvt-J1YtBDf47VtJre4eN6CLOASaMSlwBrB0_3ARbJgRolQuAc2ZwauAISeyUgJvAfLclln7KW0ifxD_fUzgkZWjnV_8SMtcqBP7kP4zhYOkK9M0PMCRnPdcwCaHgPdkxYnlRyC1bhmc9Xsh51iepvXzg_soeUqLTonhy0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miből fakadnak a szervezeti célok?<br />
+<strong>Válasz:</strong> A szervezet alapvető céljából és a belső érintettek érdekeiből.  </p>
+<p><strong>Kérdés:</strong> Milyen érdekek jellemzik a tulajdonosokat, menedzsereket és munkavállalókat?<br />
+<strong>Válasz:</strong> Tulajdonosok a nyereség növekedésében, menedzserek a profitcélok teljesülésében és hosszú távú fenntarthatóságban, munkavállalók a magasabb bérben és jobb munkakörülményekben érdekeltek.  </p>
+<p><strong>Kérdés:</strong> Miért ütköznek gyakran a szervezeti célok?<br />
+<strong>Válasz:</strong> Mert például a tulajdonosok a költségek minimalizálását, míg a munkavállalók a bérük maximalizálását szeretnék, ami ellentétes érdek.  </p>
+<hr />
+<h2>Szuperordinált célok: a célok közötti konfliktusok kezelése</h2>
+<p>A szervezeti célok hierarchiájában azonban gyakran felmerülnek konfliktusok. A vállalat nem tudja egyidejűleg maximalizálni az összes célt. Például a fogyasztói igénykielégítés és a nyereség elérése között konfliktus lehet. Ha a vállalat maximalizálni szeretné a fogyasztói elégedettséget, akkor magas minőségű termékeket kell gyártania, ami magas költségeket jelent. Ha a vállalat maximalizálni szeretné a nyereséget, akkor alacsony költségeket kell biztosítania, ami azt jelenti, hogy a minőségen kell csökkentenie. Ez az ütközés nem megoldható – a vállalat nem tudja egyidejűleg mindkettőt maximalizálni.</p>
+<p>Ebben az ütközésben lépnek be a szuperordinált célok. A szuperordinált célok azok a célok, amelyek magasabb szinten helyezkednek el, és amelyek meghatározzák, hogy az alacsonyabb szintű célok között hogyan kell egyensúlyt teremteni. A szuperordinált cél például az lehet, hogy a vállalat hosszú távon fenntartható legyen. Ez azt jelenti, hogy a vállalat nem maximalizálja sem a fogyasztói elégedettséget, sem a nyereséget – hanem olyan egyensúlyt teremt, amely hosszú távon fenntartható.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért nem tudja a vállalat egyszerre maximalizálni a fogyasztói elégedettséget és a nyereséget?<br />
+<strong>Válasz:</strong> Mert a magas minőség magas költségeket jelent, ami csökkenti a nyereséget, így ezek a célok ütköznek.  </p>
+<p><strong>Kérdés:</strong> Mi a szuperordinált cél szerepe a szervezeti célok között?<br />
+<strong>Válasz:</strong> Meghatározza, hogyan kell egyensúlyt teremteni az alacsonyabb szintű, egymással ütköző célok között.  </p>
+<p><strong>Kérdés:</strong> Milyen példát ad a szuperordinált célra a szöveg?<br />
+<strong>Válasz:</strong> A vállalat hosszú távú fenntarthatósága, amely egyensúlyt teremt a fogyasztói elégedettség és a nyereség között.</p>
+<p>Fontos megérteni, hogy a vállalat célkövetése gyakorlatilag sohasem lehet maximalizáló jellegű. Ez azt jelenti, hogy a vállalat nem próbálja meg az egyes célok elérésének mértékét maximalizálni – hanem kielégítő megoldásokat keres. A vállalat azt kérdezi: „Elég nyereséges vagyok-e?", nem azt: „Maximális nyereséget értem-e el?" Ez a megközelítés – amelyet a kielégítő megoldások keresésének nevezzük – azt jelenti, hogy a vállalat pragmatikus, és nem ideális, hanem reális megoldásokat keres.</p>
+<p><figure class="diagram" data-diagram-index="11"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP2nRSD034LxJi5INa4guju8a2ez4L5dHhnJe3iRjhRm22vLk3BW1GZl5Ke10YGTF_ZV9pwtkT1O3b6XI576Txkgab8H_B1PUtiSkTYSCN9mCR7QRT4Ci99G_n8hy4aDI8VLAvqaaihaMxl_frysMFQSi9B0QGE8zUfthsHCPnuvsnom_naoDy2Q6Ql4SNNln9Fcu67Fov8zQ6lNFFH_YDHA1_NRI25wdVwGiRL7MixlXuaAQUCLXY_OkjCVy0q0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent az, hogy a vállalat célkövetése nem maximalizáló jellegű?<br />
+<strong>Válasz:</strong> Azt jelenti, hogy a vállalat nem próbálja meg az egyes célok elérésének mértékét maximalizálni, hanem kielégítő megoldásokat keres.</p>
+<p><strong>Kérdés:</strong> Milyen kérdést tesz fel a vállalat a céljai elérésével kapcsolatban?<br />
+<strong>Válasz:</strong> A vállalat azt kérdezi, hogy „Elég nyereséges vagyok-e?", nem pedig azt, hogy „Maximális nyereséget értem-e el?".</p>
+<p><strong>Kérdés:</strong> Milyen megközelítést alkalmaz a vállalat a döntéshozatal során?<br />
+<strong>Válasz:</strong> Pragmatikus megközelítést alkalmaz, amely reális és nem ideális megoldásokat keres.</p>
+<h2>A Kindler ábra: az egyéni és szervezeti célok kapcsolatának vizualizálása</h2>
+<p>Kindler (1989) gondolatai alapján az egyéni és a szervezeti célok kapcsolatának elemzése egy hasznos modellt ad. A Kindler ábra azt mutatja meg, hogy az egyéni és szervezeti célok hogyan kapcsolódnak egymáshoz. Az ábra alapgondolata az, hogy az egyéni célok elérése érdekében az egyének a vállalathoz kapcsolódnak.</p>
+<p>Képzeljünk el egy egyént, aki több célja van. Az egyik célja, hogy több pénzt keressen. Egy másik célja, hogy olyan munkát végezzen, amely értelmes és kielégítő. Egy harmadik célja, hogy jó munkahelyi közösségben dolgozzon. Ezek az egyéni célok azonban nem érhetők el egyedül – az egyénnek szüksége van egy szervezetre, amely lehetővé teszi ezek megvalósítását. A vállalat pedig azt kínálja, hogy ha az egyén a vállalatnak dolgozik, akkor a vállalat biztosítja a bért (amely lehetővé teszi a több pénz keresését), a munkát (amely lehet értelmes és kielégítő), és a munkahelyi közösséget (amely lehet jó).</p>
+<p>Ez a kapcsolat azonban nem egyirányú. A vállalat is van célja – nyereséget szeretne elérni. A vállalat ezt a célt az egyén munkájának felhasználásával éri el. Az egyén munkája értéket teremt, amely a vállalat nyereségévé válik. Ez az érték azonban csak akkor jön létre, ha az egyén motivált, és jól végzi a munkáját. Az egyén pedig akkor motivált, ha az egyéni céljait a vállalat segítségével elérheti.</p>
+<p>A Kindler ábra ezt a kölcsönös függőséget mutatja meg. Az egyén és a vállalat között egy szimbiózis alakul ki – az egyén szüksége van a vállalatra az egyéni célok eléréséhez, a vállalat pedig szüksége van az egyénre a szervezeti célok eléréséhez. Ez a szimbiózis azonban nem automatikus – a vállalat feladata az, hogy olyan feltételeket teremtsen, amelyek lehetővé teszik az egyéni célok megvalósítását, és ezáltal az egyén motivációját fenntartja.</p>
+<p><figure class="diagram" data-diagram-index="12"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP112i8m44NtESKiAzGBk90Yw4PS2Uv37Kf9qaeoBJGty1WkSu5UO2vc9Asjxl9_ylwVIU58MkgC5hAariAn6ZWqaxZnIskf9GcHVDZk5nDsSEaQ9NiEbUVWn78Jdqt03WuSR0xyj8JQe0FpON8uy-XvT2x2g_0lbGurb1nqgo1xHENp6LOBlFcjNKztzMXxz4Wf1h9cG8i9cYl_5sgfxgEcrBJENaztGaqSuaAem615CTP4mw4eiBd7ttm3" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a Kindler ábra alapgondolata az egyéni és szervezeti célok kapcsolatáról?<br />
+<strong>Válasz:</strong> Az, hogy az egyéni célok elérése érdekében az egyének a vállalathoz kapcsolódnak, és a vállalat biztosítja azokat a feltételeket, amelyek lehetővé teszik az egyéni célok megvalósítását, miközben az egyén munkája hozzájárul a vállalat nyereségéhez.</p>
+<p><strong>Kérdés:</strong> Miért fontos a kölcsönös függőség az egyén és a vállalat között?<br />
+<strong>Válasz:</strong> Mert az egyénnek szüksége van a vállalatra az egyéni célok eléréséhez, míg a vállalatnak szüksége van az egyénre a szervezeti célok eléréséhez, és ez a kapcsolat motivációt teremt mindkét fél számára.</p>
+<p><strong>Kérdés:</strong> Milyen feltételeket kell teremtenie a vállalatnak az egyéni célok megvalósításához?<br />
+<strong>Válasz:</strong> Olyan feltételeket, amelyek biztosítják a bért, értelmes munkát és jó munkahelyi közösséget, ezáltal fenntartva az egyén motivációját.</p>
+<hr />
+<h2>A Siemens Zrt. személyügyi politika esete: az elmélet gyakorlatban</h2>
+<p>A Siemens Zrt. személyügyi politikája jó példa arra, hogy hogyan valósítható meg az egyéni és szervezeti célok közötti szimbiózis a gyakorlatban. A Siemens célja magasan képzett munkatársak vonzása, kiválasztása, megtartása és képzése. Ez a cél nem véletlenül alakult ki – a Siemens felismerte, hogy az elektronikus üzleti világban a munkatársak szakértelme meghatározó versenyelőnyt jelent.</p>
+<p>A Siemens személyügyi politikája ezt a célt több módon valósítja meg. Az első lépés a vonzás – a Siemens olyan munkakörülményeket teremt, amely vonzó a magasan képzett munkatársak számára. Ez magában foglalja a versenyképes béreket, a jó munkahelyi légkört, és a fejlődési lehetőségeket. Az egyéni cél – hogy magasabb bér, jó munkahelyi légkör, és fejlődési lehetőség – összekapcsolódik a szervezeti céllal – hogy magasan képzett munkatársak érkezzenek.</p>
+<p>A második lépés a kiválasztás – a Siemens gondosan kiválasztja azokat a munkatársakat, akik illeszkednek a vállalat kultúrájához és céljaihoz. Ez azt jelenti, hogy a Siemens nem csak a képzettséget nézi, hanem azt is, hogy az egyén képes-e együttműködni, rugalmas-e, és képes-e gyors döntéshozatalra. Az egyéni cél – hogy olyan munkahelyen dolgozzak, ahol az én értékeim és céljaim összhangban vannak a szervezet értékeivel és céljaival – összekapcsolódik a szervezeti céllal – hogy olyan munkatársakat válasszunk, akik illeszkednek a vállalat kultúrájához.</p>
+<p>A harmadik lépés a megtartás – a Siemens olyan feltételeket teremt, amely lehetővé teszi, hogy a munkatársak hosszú ideig maradjanak a vállalatnál. Ez magában foglalja a karrierfejlődési lehetőségeket, az elismerést, és az értelmes munkát. Az egyéni cél – hogy olyan munkát végezzek, amely értelmes és kielégítő, és ahol lehetőségem van a fejlődésre – összekapcsolódik a szervezeti céllal – hogy megtartsuk a magasan képzett munkatársakat.</p>
+<p>A negyedik lépés a képzés – a Siemens folyamatosan képzi a munkatársait, hogy naprakészek maradjanak az új technológiákkal és módszerekkel. Ez az egyéni cél – hogy folyamatosan fejlődjek és tanuljak – összekapcsolódik a szervezeti céllal – hogy a munkatársak szakértelme naprakész maradjon.</p>
+<p>A Siemens személyügyi politikájában a munkatársak felelősséget vállalnak munkájukért, együttműködnek, rugalmasak, képesek gyors döntéshozatalra és folyamatos megújulásra. Ez azt jelenti, hogy a Siemens nem csak a munkatársak képzettségét értékeli, hanem az attitűdjüket is. A munkatársak pedig azt kapják, hogy olyan szervezetben dolgozhatnak, amely értékeli az ő munkájukat, és lehetőséget ad a fejlődésre.</p>
+<p>Ez a személyügyi politika azt mutatja meg, hogy az egyéni és szervezeti célok közötti szimbiózis nem csupán egy elméleti koncepció – ez a gyakorlatban is megvalósítható. A Siemens felismerte, hogy a munkatársak motivációja és elkötelezettsége a szervezeti siker alapja, és ezért olyan feltételeket teremt, amely lehetővé teszi az egyéni célok megvalósítását.</p>
+<p><figure class="diagram" data-diagram-index="13"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP5D2eCm44Rtdc9mxnMAcwvALq8tqaMmGmZ6A2OLJEbXNEOEtSt5QgYM-fCkPxx7DmycrOQrvbx9g655oJX2d0ciK6dG5YjoigSNxmKqjHH6b2o6HmIGNsfbQT1NI983v2VHqI2PjiRlVBxSVAWpSdziHdx6gOLSOycDgO-Fl2Ud11IZGrrEo7ms26nDTh6LodxLGYUps7PeqVmn2Z5RgH2vyWeMVjMUKOhgDlxl3G00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen fő lépéseket tartalmaz a Siemens személyügyi politikája az egyéni és szervezeti célok összhangjának megteremtésére?<br />
+<strong>Válasz:</strong> A vonzás, kiválasztás, megtartás és képzés lépéseit.</p>
+<p><strong>Kérdés:</strong> Hogyan biztosítja a Siemens, hogy a kiválasztott munkatársak illeszkedjenek a vállalat kultúrájához?<br />
+<strong>Válasz:</strong> Nemcsak a képzettséget vizsgálják, hanem azt is, hogy az egyén képes-e együttműködni, rugalmas-e, és képes-e gyors döntéshozatalra.</p>
+<p><strong>Kérdés:</strong> Miért fontos a munkatársak attitűdje a Siemens személyügyi politikájában?<br />
+<strong>Válasz:</strong> Mert a Siemens nem csak a képzettséget értékeli, hanem az attitűdöt is, amely hozzájárul a motivációhoz, együttműködéshez és a folyamatos megújuláshoz.</p>
+<hr />
+<h2>Az egyéni és szervezeti célok közötti egyensúly: összegzés</h2>
+<p>Az egyéni és szervezeti célok kapcsolata összetett és dinamikus. Az egyéni célok az egyén szükségleteiből és motivációiból fakadnak, és Maslow szükséglethierarchiája segít megérteni ezeket a szükségleteket. A szervezeti célok azonban a szervezet alapvető céljából és a belső érintettekből fakadnak, és ezek a célok gyakran ütköznek egymással.</p>
+<p>Az egyéni és szervezeti célok közötti egyensúly megteremtése a szervezet feladata. A szervezetnek olyan feltételeket kell teremtenie, amely lehetővé teszi az egyéni célok megvalósítását, és ezáltal az egyén motivációját fenntartja. Ugyanakkor a szervezetnek biztosítania kell, hogy az egyéni célok megvalósítása a szervezeti célok megvalósítása felé vezet, nem pedig ellene.</p>
+<p>Ez az egyensúly nem statikus – folyamatosan változik, ahogy az egyén szükségletei változnak, és ahogy a szervezet céljainak prioritása változik. A szervezetnek ezért folyamatosan figyelemmel kell lennie az egyéni és szervezeti célok közötti kapcsolatra, és szükség esetén módosítania kell a feltételeket, hogy az egyensúly megmaradjon.</p>
+<p>A Siemens Zrt. esete azt mutatja meg, hogy ez az egyensúly megvalósítható, és hogy az egyéni és szervezeti célok közötti szimbiózis a szervezet hosszú távú sikerének alapja. Az olyan szervezetek, amelyek felismerik az egyéni és szervezeti célok közötti kapcsolatot, és tudatosan dolgoznak az egyensúly megteremtésén, hosszú távon sikeresebbek, mint azok, amelyek ezt figyelmen kívül hagyják.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért nem statikus az egyéni és szervezeti célok közötti egyensúly?<br />
+<strong>Válasz:</strong> Mert folyamatosan változik az egyén szükségleteinek és a szervezet céljainak prioritásainak változásával.</p>
+<p><strong>Kérdés:</strong> Mi a szervezet feladata az egyéni és szervezeti célok egyensúlyának fenntartásában?<br />
+<strong>Válasz:</strong> Olyan feltételek megteremtése, amelyek lehetővé teszik az egyéni célok megvalósítását, miközben biztosítják, hogy ezek a célok a szervezeti célok megvalósítását szolgálják.</p>
+<p><strong>Kérdés:</strong> Mit mutat meg a Siemens Zrt. esete az egyéni és szervezeti célok kapcsolatáról?<br />
+<strong>Válasz:</strong> Hogy az egyéni és szervezeti célok közötti szimbiózis megvalósítható a gyakorlatban, és ez a hosszú távú szervezeti siker alapja.</p>
+<hr />
+<h3>A belső érintettek céljai és vállalatkormányzás: tulajdonosok (természetes és intézményi), menedzserek, munkavállalók</h3>
+<p>Amikor egy vállalat működik, nem egyetlen cél vezérli – hanem számos, gyakran egymásnak ellentmondó cél. Az előző fejezetekben láttuk, hogy a vállalat alapvető célja a fogyasztói igények kielégítése nyereség elérése mellett. De ez az általános cél konkrét emberekre és csoportokra bomlik, akiknek saját, specifikus érdekeltsége van a vállalat működésében. Ezek az emberek és csoportok – a belső érintetteknek nevezzük őket – nem csupán passzív szereplői a vállalat történetének. Ők aktív szereplők, akiknek a céljai, motivációi, és érdekeltsége közvetlenül befolyásolja a vállalat működését és sikerét. Ez a fejezet azt vizsgálja meg, hogy kik ezek a belső érintettek, milyen céljaik vannak, és hogyan kezelik ezeket az ütközéseket a modern vállalatkormányzási rendszerek.</p>
+<h2>A belső érintettek: tulajdonosok, menedzserek, munkavállalók</h2>
+<p>A belső érintetteknek három fő csoportra oszthatjuk: a tulajdonosokra, a menedzserekre, és a munkavállalókra. Ezek a csoportok nem egyenlő mértékben befolyásolják a vállalat működését, és a céljaik is eltérőek. Azonban mindhárom csoport elengedhetetlen a vállalat működéséhez, és mindhárom csoport érdekeltsége meghatározza a vállalat hosszú távú sikerét.</p>
+<p><figure class="diagram" data-diagram-index="14"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PP4zJiD044PxdsAKEhb0XAA87XeG_SWUdFN-EDeTMyI8Gt04boueaALKTAFSYrqS8ITfvzjvtnljDZ1wRgp9zfXhB0aMzsJ2wHDayCenCPDUm7i6W3dN7fuRWrLHkphK-d_uG8wABf2dsQnn6blfZK4ZeyvYCD-5rMe3BrEC3EjPg58tow31ufkoQ5GNtqaVC39cLJU8HzmhiATlBST2XW3AI-yEyiLfTmclv5owTeSiOv2-JBXBonlaEH_ABWANKCcnfO8CMKW5DgMnpSkFiJAu0ztUUPUGS-irFB6F2aEfK5qu_Z5JcQSTLcboTV34kb8-IuQEV4j9SrAhMSL7kP8n-yYsv8huoRy0" /></figure></p>
+<h3>A tulajdonosok céljai: érték és kontroll</h3>
+<p>A tulajdonosok azok, akik a vállalat tulajdonjogát gyakorolják. Ez a tulajdonjog azonban nem csupán egy papír – ez konkrét jogokat és kötelezettségeket jelent. A tulajdonos joga, hogy a vállalat nyereségéből részesüljön, és hogy meghatározza a vállalat stratégiai irányát. A tulajdonos kötelezettsége pedig, hogy biztosítsa a vállalat hosszú távú fenntarthatóságát.</p>
+<p>A tulajdonosok célja egyértelműnek tűnik: a tulajdonosi érték maximalizálása. Ez azt jelenti, hogy a tulajdonos azt szeretné, ha a vállalat nyereséges lenne, és ez a nyereség vagy a vállalat értékének növekedésében, vagy közvetlenül az osztalékban jelenne meg. De ez a cél nem olyan egyszerű, mint amilyennek tűnik. A tulajdonosi érték ugyanis nem csak a rövid távú nyereségből áll – a hosszú távú fenntarthatóság, a vállalat reputációja, és a piaci pozíció is része a tulajdonosi értéknek.</p>
+<p>Fontos megkülönböztetni a természetes személyekből álló tulajdonosokat az intézményi tulajdonosoktól. A természetes személyekből álló tulajdonosok – például egy vállalat alapítója – gyakran hosszú távú perspektívában gondolkodnak. Ők érdekeltek abban, hogy a vállalat hosszú ideig sikeres legyen, mert a vállalat az ő örökségük. Az intézményi tulajdonosok – például befektetési alapok vagy biztosítótársaságok – azonban gyakran rövidebb időhorizontban gondolkodnak. Ők érdekeltek abban, hogy a befektetésük gyorsan megtérüljön, és hogy a részvény értéke növekedjen.</p>
+<p>Ez a különbség nem csupán elméleti – ez gyakorlati következményekkel jár. Az olyan vállalatok, amelyekben a természetes személyekből álló tulajdonosok dominálnak, gyakran hosszú távú stratégiát követnek, és hajlandóak rövidebb távú nyereséget feláldozni a hosszú távú fenntarthatóságért. Az olyan vállalatok, amelyekben az intézményi tulajdonosok dominálnak, gyakran rövidebb távú stratégiát követnek, és nyomást gyakorolnak a menedzserekre, hogy a rövid távú nyereséget maximalizálják.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a tulajdonosok fő célja a vállalat működésében?<br />
+<strong>Válasz:</strong> A tulajdonosi érték maximalizálása, amely magában foglalja a nyereséget, a vállalat értékének növekedését, valamint a hosszú távú fenntarthatóságot és reputációt.</p>
+<p><strong>Kérdés:</strong> Miben különböznek a természetes személyekből álló tulajdonosok az intézményi tulajdonosoktól?<br />
+<strong>Válasz:</strong> A természetes személyek hosszú távú perspektívában gondolkodnak, míg az intézményi tulajdonosok gyakran rövidebb időhorizontban, gyors megtérülést várnak.</p>
+<p><strong>Kérdés:</strong> Milyen gyakorlati következményei vannak a tulajdonosi típusok különbségének?<br />
+<strong>Válasz:</strong> A természetes személyek dominanciája hosszú távú stratégiát eredményez, míg az intézményi tulajdonosok dominanciája rövid távú nyereségmaximalizálásra ösztönöz.</p>
+<hr />
+<h3>A menedzserek céljai: teljesítmény és fenntarthatóság</h3>
+<p>A menedzserek azok, akik a vállalat napi működésének irányítását végzik. Az ő érdekeltsége összetettebb, mint a tulajdonosoké. A menedzserek érdekeltek a profitcélok teljesülésében – hiszen ennek függvénye a bérük, a bónuszuk, és a munkahelyük biztonsága. De a menedzserek érdekeltek a vállalat sokoldalúan eredményes működésében is.</p>
+<p>Ez az összetettebb érdekeltség abból fakad, hogy a menedzserek a vállalat jövőjéhez kötöttek. Ha a vállalat hosszú távon nem sikeres, akkor a menedzserek is szenvednek. A menedzserek ezért nem csak a rövid távú nyereségre fókuszálnak, hanem a hosszú távú fenntarthatóságra, a vállalat reputációjára, az alkalmazottak motivációjára, és még a társadalmi felelősségvállalásra is. Ez azt jelenti, hogy a menedzserek célja a profitcélok teljesülése, de a hosszú távú fenntarthatóság mellett.</p>
+<p>A menedzserek azonban nem csupán a tulajdonosok ügynökei. A menedzserek saját céljaik is vannak – szeretnének előléptetést, szeretnének magasabb pozícióba kerülni, szeretnének ismertté válni az iparágban. Ezek a személyes célok azonban nem feltétlenül ellentétesek a szervezeti célokkal – sőt, gyakran összefonódnak. A menedzser, aki sikeres a vállalat vezetésében, előléptetést kap, és magasabb pozícióba kerül.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért összetettebb a menedzserek érdekeltsége a tulajdonosokénál?<br />
+<strong>Válasz:</strong> Mert a menedzserek érdekeltek a profitcélok teljesülésében, de emellett a vállalat hosszú távú fenntarthatóságában, reputációjában, alkalmazottak motivációjában és társadalmi felelősségvállalásában is.</p>
+<p><strong>Kérdés:</strong> Milyen személyes céljai lehetnek a menedzsereknek?<br />
+<strong>Válasz:</strong> Előléptetés, magasabb pozíció elérése, ismertség az iparágban.</p>
+<p><strong>Kérdés:</strong> Hogyan viszonyulnak a menedzserek személyes céljai a szervezeti célokhoz?<br />
+<strong>Válasz:</strong> Ezek a célok gyakran összefonódnak, mivel a sikeres vezetés előléptetéshez és magasabb pozícióhoz vezet.</p>
+<hr />
+<h3>A munkavállalók céljai: jövedelem és munkakörülmények</h3>
+<p>A munkavállalók azok, akik a vállalat számára munkát végeznek. Az ő érdekeltsége világos: a személyes jövedelmük maximalizálása és a munkafeltételeik javítása. A munkavállalók azt szeretnék, ha a bérük magas lenne, a munkakörülmények jók lennének, és a munkahelyi légkör pozitív.</p>
+<p>De a munkavállalók céljainak spektruma szélesebb, mint csupán a pénz. A munkavállalók érdekeltek abban, hogy olyan munkát végezzenek, amely értelmes és kielégítő. Érdekeltek abban, hogy fejlődési lehetőségük legyen, és hogy előléptetésre legyen lehetőségük. Érdekeltek abban, hogy a munkahelyén megbecsüljék őket, és hogy része legyenek egy közösségnek.</p>
+<p>A munkavállalók azonban nem feltétlenül érdekeltek a vállalat hosszú távú sikerében. Ha jobb ajánlat érkezik máshonnan, a munkavállaló könnyen elmehet. Ez azonban nem jelenti azt, hogy a munkavállalók teljesen közömbösek a vállalat sorsa iránt. A munkavállaló akkor dolgozik jól, ha érzi, hogy a vállalat gondoskodik róla, és ha van lehetősége a fejlődésre.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mik a munkavállalók fő érdekei a vállalatnál?<br />
+<strong>Válasz:</strong> A személyes jövedelem maximalizálása, jó munkakörülmények, pozitív munkahelyi légkör, értelmes munka, fejlődési és előléptetési lehetőségek.</p>
+<p><strong>Kérdés:</strong> Miért nem feltétlenül érdekeltek a munkavállalók a vállalat hosszú távú sikerében?<br />
+<strong>Válasz:</strong> Mert ha jobb ajánlatot kapnak máshol, könnyen elmehetnek, így nem mindig kötődnek hosszú távon a vállalathoz.</p>
+<p><strong>Kérdés:</strong> Mikor dolgoznak jól a munkavállalók?<br />
+<strong>Válasz:</strong> Ha érzik, hogy a vállalat gondoskodik róluk, és van lehetőségük a fejlődésre.</p>
+<hr />
+<h2>Az érdekek ütközése: a képviseleti probléma</h2>
+<p><em>(A következő fejezet témája az érdekek ütközése és a képviseleti probléma, amely a tulajdonosok és menedzserek céljai közötti esetleges konfliktusokat vizsgálja.)</em></p>
+<p>Az, hogy a belső érintetteknek eltérő céljai vannak, nem csupán érdekes megfigyelés – ez a vállalat működésének alapvető problémáját jelenti. Ez a probléma az úgynevezett képviseleti probléma vagy ügynöki probléma.</p>
+<p>A képviseleti probléma abból fakad, hogy a tulajdonosok nem közvetlenül irányítják a vállalat működését – ezt a feladatot a menedzserekre bízzák. Ez a szétválasztás szükséges – a tulajdonosok nem tudnák közvetlenül irányítani a vállalat napi működését. De ez a szétválasztás egy problémát is létrehoz: a menedzserek nem feltétlenül az ügynökei a tulajdonosoknak. A menedzserek saját céljaikkal rendelkeznek, és ezek a célok nem feltétlenül azonosak a tulajdonosok céljával.</p>
+<p><figure class="diagram" data-diagram-index="15"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/HP0X4i9034NzdY8Nu08L38B1C3Wa9h2XbARPpcwAu3QLUu4gN2v614Db_llvFvDTKSmw3HpmfYd3UM9ynYIf_8GJ2SLteHp2oc2pNK431sACgAc7I4ojpMnpmV1tmCRzwtO3Urj4hHRguP7UgCW81PysAzoiiWUvCleiGP8IvAvzQ0D7g-EhAzwX7OmvNTdgW0qW3FygeU4YTsAFLoQn3plMzNAhEL9FdK9loyk3meua-WE-" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az alapvető oka a képviseleti problémának?<br />
+<strong>Válasz:</strong> Az, hogy a tulajdonosok nem közvetlenül irányítják a vállalat működését, hanem a menedzserekre bízzák ezt a feladatot, akik saját célokat követhetnek.</p>
+<p><strong>Kérdés:</strong> Miért szükséges a tulajdonosok és menedzserek szétválasztása?<br />
+<strong>Válasz:</strong> Mert a tulajdonosok nem tudnák közvetlenül irányítani a vállalat napi működését.</p>
+<p><strong>Kérdés:</strong> Mit jelent az, hogy a menedzserek nem feltétlenül az ügynökei a tulajdonosoknak?<br />
+<strong>Válasz:</strong> Azt jelenti, hogy a menedzserek saját célokat követnek, amelyek nem mindig egyeznek meg a tulajdonosok érdekeivel.</p>
+<hr />
+<p>Konkrétan, a menedzserek hajlamosak arra, hogy a rövid távú nyereséget maximalizálják, még ha ez a hosszú távú fenntarthatóságot veszélyezteti. A menedzserek hajlamosak arra, hogy túlzott béreket és bónuszokat vegyenek maguknak, még ha ez csökkenti a tulajdonosok nyereségét. A menedzserek hajlamosak arra, hogy olyan beruházásokat végezzenek, amelyek a vállalat méretét növelik, még ha ez nem növeli a vállalat nyereségességét.</p>
+<p><figure class="diagram" data-diagram-index="16"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0nJWD134NxEOLxf1o00aLKD52WNC1aJBAiroEDPrSmY0DmZ2ctZaIHrXV38o91GsTP_zdFtch1NEQ9mvvH5Uv9A5Qb3Ey1uEhHlfOXGh6ss1daZJAfhGUOy7MOa8TgZQqfzkpEpbnJAV1aQwOHR5KlJp9hJMCFt5AUZzQSqJG2mk8m8sE1gHF5Ld5CV2MnmxqNFi95R3SpliGaIN_Cxf9gTQUBsZE9z4kEMEoarWuzy_2_hy_zFNMpkVax_nhiCqSQYPd4hKhOaaJ_qJS0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen rövid távú célokat részesítenek előnyben a menedzserek?<br />
+<strong>Válasz:</strong> A rövid távú nyereség maximalizálását.</p>
+<p><strong>Kérdés:</strong> Hogyan csökkenthetik a menedzserek a tulajdonosok nyereségét?<br />
+<strong>Válasz:</strong> Túlzott bérek és bónuszok felvételével.</p>
+<p><strong>Kérdés:</strong> Mi a probléma a menedzserek beruházási döntéseivel?<br />
+<strong>Válasz:</strong> Gyakran olyan beruházásokat végeznek, amelyek a vállalat méretét növelik, de nem növelik a nyereségességet.</p>
+<hr />
+<p>Ez a probléma nem új – már az 1930-as évek óta ismert. Adolf Berle és Gardiner Means amerikai közgazdászok írtak először erről a problémáról, amikor azt megfigyelték, hogy az amerikai nagyvállalatok tulajdonosai és vezetői között egyre nagyobb a szétválasztás. A tulajdonosok – akik gyakran számos részvényes – nem tudják közvetlenül kontrollálni a menedzsereket, és a menedzserek ezért saját céljaikat követik.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Ki írta le először a képviseleti problémát?<br />
+<strong>Válasz:</strong> Adolf Berle és Gardiner Means.</p>
+<p><strong>Kérdés:</strong> Mikor jelent meg először a képviseleti probléma elmélete?<br />
+<strong>Válasz:</strong> Az 1930-as években.</p>
+<p><strong>Kérdés:</strong> Miért nem tudják a tulajdonosok közvetlenül kontrollálni a menedzsereket?<br />
+<strong>Válasz:</strong> Mert a tulajdonosok gyakran sok részvényesből állnak, és nem tudják közvetlenül irányítani a vállalat napi működését.</p>
+<hr />
+<p>A képviseleti probléma megoldása azonban nem egyszerű. Az egyik megoldás az, hogy a tulajdonosok közvetlenül kontrollálják a menedzsereket. Ez azonban nem praktikus – a tulajdonosok nem tudják közvetlenül irányítani a vállalat napi működését. A másik megoldás az, hogy a menedzserek érdekeltsége összekapcsolódik a tulajdonosok érdekeltségével. Ez azt jelenti, hogy a menedzserek bérének egy része részvényben vagy részvénylehetőségben van – így a menedzserek érdekeltek abban, hogy a részvény értéke növekedjen. Ez azonban nem teljes megoldás – a menedzserek még mindig hajlamosak arra, hogy a rövid távú részvényár-növekedésre fókuszáljanak, még ha ez a hosszú távú fenntarthatóságot veszélyezteti.</p>
+<p><figure class="diagram" data-diagram-index="17"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0nRiCm34LtdO9ZC-G27ehiGO2Yw0MOY4aTorH0qGAg6_GO7ZK7yD2L5uk68WOATFsF_v7WBYcAJcDmUD8ey345lFh8CVq61sBo9P4ujpBOlgwWWxqj9PC6OXWYgyGGu8LfX9lWeFqmfSt_vNUhgMIh_0KOy6O_SCMC7iE8nURadgEmRSLLqu5zYwU1WYQh5q2Gfybc0RObD-fRQFL8x3WgWVINJ-tWJU8nM1snQwqbznxKvjnsd-tUpYr_RO9kH-pRdnu0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az egyik javasolt megoldás a képviseleti problémára?<br />
+<strong>Válasz:</strong> A tulajdonosok közvetlen kontrollja a menedzserek felett, bár ez nem praktikus.</p>
+<p><strong>Kérdés:</strong> Hogyan lehet a menedzserek érdekeltségét a tulajdonosokéval összekapcsolni?<br />
+<strong>Válasz:</strong> A menedzserek bérének egy részét részvényben vagy részvénylehetőségben adva.</p>
+<p><strong>Kérdés:</strong> Mi a részvény alapú javadalmazás hátránya?<br />
+<strong>Válasz:</strong> A menedzserek hajlamosak a rövid távú részvényár-növekedésre fókuszálni, ami veszélyeztetheti a hosszú távú fenntarthatóságot.</p>
+<h2>A vállalatkormányzási rendszerek: különböző megoldások</h2>
+<p>A képviseleti probléma megoldása érdekében különböző vállalatkormányzási rendszerek alakultak ki. Ezek a rendszerek eltérő módon próbálják meg egyensúlyt teremteni a belső érintetteknek az ütközésben lévő céljai között. A három legfontosabb vállalatkormányzási rendszer az angolszász, a német, és a magyar rendszer.</p>
+<h4>Az angolszász vállalatkormányzási rendszer: a tulajdonosok elsőbbsége</h4>
+<p>Az angolszász vállalatkormányzási rendszer – amely az Egyesült Államokban és az Egyesült Királyságban terjedt el – a tulajdonosok érdekeit helyezi előtérbe. Ebben a rendszerben a vállalat alapvető célja a tulajdonosi érték maximalizálása. A menedzserek feladata az, hogy ezt a célt megvalósítsák, és a menedzserek érdekeltsége összekapcsolódik a tulajdonosok érdekeltségével – a menedzserek bérének egy része részvényben vagy részvénylehetőségben van.</p>
+<p>Az angolszász rendszerben a vállalat irányítása egyetlen testület – az igazgatótanács – kezében van. Az igazgatótanács tagjai között vannak a menedzserek (belső tagok) és a tulajdonosok képviselői (külső tagok). Az igazgatótanács feladata az, hogy felügyelje a menedzsereket, és biztosítsa, hogy a menedzserek a tulajdonosok érdekeit követik.</p>
+<p>Az angolszász rendszer előnye az, hogy világos és egyszerű – a cél világos (a tulajdonosi érték maximalizálása), és az irányítás világos (az igazgatótanács). Az angolszász rendszer hátránya azonban az, hogy a többi érintett – a munkavállalók, a szállítók, a helyi közösségek – kevésbé van figyelembe véve. Az angolszász rendszerben a vállalat nem feltétlenül gondoskodik a munkavállalóiról, ha ez csökkenti a nyereséget. Az angolszász rendszerben a vállalat nem feltétlenül gondoskodik a környezetről, ha ez csökkenti a nyereséget.</p>
+<p><figure class="diagram" data-diagram-index="18"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TL0xRW913Etd52uJ2IwmHGGfa52KZWiOrXejQsQaiHTfvmOfESAMMwIYfREuLmOH1H1AwVUp_MQYcBJRiTD6cM0UV6J9DaY6lGtCoAXjJ3iRGd-16qWKQicKdCEDnWIhZd5Rnn3b5_YaG7MMehZEIu_PezfHCTYm4UTk5fY-FV5GmOUTMCu7KFInTN-1_wZVwKxyn1VFBQ221R6TV4zCEe4cNVwoRosVFQwvEx42-qerjSGgDdfuIJPAtjiO-WcixHWwoQ_EpKelfSWV" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a fő célja az angolszász vállalatkormányzási rendszernek?<br />
+<strong>Válasz:</strong> A tulajdonosi érték maximalizálása.</p>
+<p><strong>Kérdés:</strong> Kik alkotják az angolszász rendszer igazgatótanácsát?<br />
+<strong>Válasz:</strong> A menedzserek (belső tagok) és a tulajdonosok képviselői (külső tagok).</p>
+<p><strong>Kérdés:</strong> Milyen hátrányai vannak az angolszász rendszernek?<br />
+<strong>Válasz:</strong> Kevésbé veszi figyelembe a munkavállalók, szállítók és helyi közösségek érdekeit, és nem feltétlenül gondoskodik róluk, ha az csökkenti a nyereséget.</p>
+<h4>A német vállalatkormányzási rendszer: a stakeholder-orientáltság</h4>
+<p>A német vállalatkormányzási rendszer – amely Németországban és más közép-európai országokban terjedt el – a stakeholder-orientáltságot helyezi előtérbe. Ebben a rendszerben a vállalat nem csupán a tulajdonosok érdekeit követi, hanem az összes érintettjét – a munkavállalókat, a szállítókat, a helyi közösségeket.</p>
+<p>A német rendszerben a vállalat irányítása két testület kezében van: az igazgatótanács és a felügyelőbizottság. Az igazgatótanács a menedzserekből áll, és feladata a vállalat napi működésének irányítása. A felügyelőbizottság pedig a tulajdonosok és a munkavállalók képviselőiből áll, és feladata az igazgatótanács felügyelete. Ez a kétszintű rendszer azt jelenti, hogy a munkavállalók közvetlenül képviselve vannak a vállalat irányítási struktúrájában.</p>
+<p>A német rendszer előnye az, hogy az összes érintett figyelembe van véve. A vállalat nem csupán a nyereséget maximalizálja, hanem gondoskodik a munkavállalóiról, a szállítóiról, és a helyi közösségekről. Ez azt jelenti, hogy a vállalat hosszú távon fenntarthatóbb, és a munkavállalók motiváltabbak. A német rendszer hátránya azonban az, hogy bonyolultabb, és a döntéshozatal lassabb lehet. A felügyelőbizottságban a munkavállalók képviselői és a tulajdonosok képviselői között konfliktusok lehetnek, amelyek lassítják a döntéshozatalt.</p>
+<p><figure class="diagram" data-diagram-index="19"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZP0x2i9048RxESLSm0jOY9KWefNOZsO9QpQxiZiHp2qymfOfB2HWPJVaNcuW8ZuAsv__CVDD0vFdgZJ0cet2bJIbOZnAD8OCSU5yAT6UQeb1erSs2xNo0BHZvt5T6Tfdphem2ClA5ZI4fHt4UKvrJYmjavMuUtfdoiWzFodJdRUwTin1OWxmwiJHvBS9nxYGvd3KeTVXVVJVrETLVMxpV3jvLtJGM7RNGcwPD06rxpd8XHC9WjyBgUAhTlowHZ70D25Ck1y0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen érintetteket vesz figyelembe a német vállalatkormányzási rendszer?<br />
+<strong>Válasz:</strong> A tulajdonosokat, munkavállalókat, szállítókat és helyi közösségeket.</p>
+<p><strong>Kérdés:</strong> Milyen testületek alkotják a német vállalat irányítási struktúráját?<br />
+<strong>Válasz:</strong> Az igazgatótanács és a felügyelőbizottság.</p>
+<p><strong>Kérdés:</strong> Mi a német rendszer hátránya?<br />
+<strong>Válasz:</strong> Bonyolultabb, a döntéshozatal lassabb lehet, és konfliktusok lehetnek a felügyelőbizottságban.</p>
+<h4>A magyar vállalatkormányzási rendszer: a vegyes megközelítés</h4>
+<p>A magyar vállalatkormányzási rendszer a szocializmus után alakult ki, és a német és az angolszász rendszer elemeit kombinálja. A magyar rendszerben a vállalat irányítása az igazgatótanács kezében van, amely a menedzserekből és a tulajdonosok képviselőiből áll. A magyar rendszerben azonban a munkavállalók nem közvetlenül képviselve vannak az igazgatótanácsban – helyette a munkavállalók képviselői a munkaügyi tanácsban vannak képviselve.</p>
+<p>A magyar rendszer előnye az, hogy rugalmas – a vállalatok választhatnak, hogy mennyire követik az angolszász vagy a német modellt. A magyar rendszer hátránya azonban az, hogy nem egyértelmű – a vállalatok nem tudják pontosan, hogy milyen irányítási struktúrát kell követniük.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mely rendszerek elemeit ötvözi a magyar vállalatkormányzási rendszer?<br />
+<strong>Válasz:</strong> A német és az angolszász rendszerek elemeit.</p>
+<p><strong>Kérdés:</strong> Hol vannak képviselve a munkavállalók a magyar rendszerben?<br />
+<strong>Válasz:</strong> A munkaügyi tanácsban, nem közvetlenül az igazgatótanácsban.</p>
+<p><strong>Kérdés:</strong> Mi a magyar rendszer előnye és hátránya?<br />
+<strong>Válasz:</strong> Előnye a rugalmasság, hátránya az irányítási struktúra nem egyértelműsége.</p>
+<h2>A felelős vállalatirányítás és a társadalmi felelősség</h2>
+<p>Az elmúlt évtizedekben azonban egy új koncepció jelent meg: a felelős vállalatirányítás és a társadalmi felelősségvállalás. Ez a koncepció azt jelenti, hogy a vállalat nem csupán a nyereséget maximalizálja, hanem gondoskodik az összes érintettjéről, és figyelembe veszi a társadalmi és környezeti hatásait.</p>
+<p>A felelős vállalatirányítás azt jelenti, hogy a vállalat etikus és átlátható módon működik. Ez azt jelenti, hogy a vállalat nyílt kommunikációban áll az érintettjeivel, és figyelembe veszi az ő érdekeltségüket. Ez azt jelenti, hogy a vállalat betartja a jogszabályokat, és nem próbál meg azokat megkerülni. Ez azt jelenti, hogy a vállalat gondoskodik az alkalmazottairól, és nem exploitálja őket.</p>
+<p>A társadalmi felelősségvállalás azt jelenti, hogy a vállalat gondoskodik a társadalomról és a környezetről. Ez azt jelenti, hogy a vállalat támogatja a helyi közösségeket, és hozzájárul a társadalmi fejlődéshez. Ez azt jelenti, hogy a vállalat gondoskodik a környezetről, és csökkenti a környezeti hatásait. Ez azt jelenti, hogy a vállalat támogatja az oktatást, az egészségügyet, és más szociális programokat.</p>
+<p>A felelős vállalatirányítás és a társadalmi felelősségvállalás nem csupán etikai kérdések – ezek stratégiai kérdések is. Az olyan vállalatok, amelyek felelősen működnek, és gondoskodnak a társadalomról és a környezetről, hosszú távon sikeresebbek. Az ilyen vállalatok jobb reputációval rendelkeznek, a munkavállalóik motiváltabbak, és a fogyasztóik lojálisabbak.</p>
+<p>A felelős vállalatirányítás és a társadalmi felelősségvállalás azonban nem csupán a nagy multinacionális vállalatok feladata. Ez a kis és közepes vállalatok feladata is. A felelős vállalatirányítás és a társadalmi felelősségvállalás azt jelenti, hogy a vállalat – függetlenül a méretétől – gondoskodik az érintettjeiről, és figyelembe veszi a társadalmi és környezeti hatásait.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a felelős vállalatirányítás?<br />
+<strong>Válasz:</strong> A vállalat etikus, átlátható módon működik, nyílt kommunikációt folytat az érintettekkel, betartja a jogszabályokat, és gondoskodik az alkalmazottairól.</p>
+<p><strong>Kérdés:</strong> Milyen társadalmi szerepet vállal a társadalmi felelősségvállalás?<br />
+<strong>Válasz:</strong> Gondoskodik a társadalomról és a környezetről, támogatja a helyi közösségeket, az oktatást, az egészségügyet és más szociális programokat.</p>
+<p><strong>Kérdés:</strong> Miért fontos a felelős vállalatirányítás stratégiai szempontból?<br />
+<strong>Válasz:</strong> Mert a felelősen működő vállalatok hosszú távon sikeresebbek, jobb reputációval rendelkeznek, motiváltabbak a munkavállalóik, és lojálisabbak a fogyasztóik.</p>
+<h2>Összegzés: az egyensúly keresése</h2>
+<p>A belső érintetteknek a céljai és a vállalatkormányzás közötti kapcsolat összetett és dinamikus. Az érintetteknek eltérő céljai vannak, és ezek a célok gyakran ütköznek. A vállalatkormányzási rendszerek feladata az, hogy egyensúlyt teremtsenek ezek között az ütközésben lévő célok között.</p>
+<p>Az angolszász rendszer a tulajdonosok érdekeit helyezi előtérbe, a német rendszer a stakeholder-orientáltságot, a magyar rendszer pedig a vegyes megközelítést követi. A felelős vállalatirányítás és a társadalmi felelősségvállalás azonban azt jelenti, hogy a vállalatok egyre inkább felismerik, hogy az összes érintett figyelembe vétele hosszú távon a legjobb stratégia.</p>
+<p>Az olyan vállalatok, amelyek felismerik az érintetteknek az eltérő céljait, és tudatosan dolgoznak az egyensúly megteremtésén, hosszú távon sikeresebbek. Az ilyen vállalatok képesek fenntartani a munkavállalóikat, a szállítóikat, és a fogyasztóikat. Az ilyen vállalatok képesek hosszú távon nyereséges maradni, és ugyanakkor gondoskodni az összes érintettjéről.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen fő vállalatkormányzási rendszerek léteznek?<br />
+<strong>Válasz:</strong> Az angolszász, a német és a magyar vállalatkormányzási rendszer.</p>
+<p><strong>Kérdés:</strong> Milyen megközelítést követ az angolszász rendszer?<br />
+<strong>Válasz:</strong> A tulajdonosok érdekeit helyezi előtérbe.</p>
+<p><strong>Kérdés:</strong> Miért fontos az érintettek céljainak egyensúlya a vállalatok számára?<br />
+<strong>Válasz:</strong> Mert az egyensúly megteremtése hosszú távon sikeressé teszi a vállalatot, fenntartja a munkavállalókat, szállítókat és fogyasztókat, és biztosítja a nyereségességet és a társadalmi felelősségvállalást.</p>
+<section class="case-studies">
+<h2>Hibakeresési esettanulmányok</h2>
+<p class="case-intro">Az alábbi helyzetek szándékosan hibásak. Olvasd el a szituációt, gondold végig a választ, és csak utána nyisd ki a megoldást.</p>
+<details class="case-study"><summary><span class="case-number">1. eset</span> <span class="case-title">Átfedő érintetti célok figyelmen kívül hagyása</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy közepes méretű vállalat vezetése kizárólag a tulajdonosok profitérdekeit helyezi előtérbe, miközben nem konzultál a menedzserekkel és munkavállalókkal. Ennek következtében a menedzserek motivációja csökken, a munkavállalók elégedetlensége nő, ami magas fluktuációhoz és termelékenységcsökkenéshez vezet. A vállalat eredményessége romlik, és a hosszú távú fenntarthatóság veszélybe kerül.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba abban rejlik, hogy a vállalat nem ismeri fel a belső érintettek eltérő, de összefüggő érdekeit, és nem kezeli megfelelően a stakeholder-ek közötti egyensúlyt. A tulajdonosok profitérdekei fontosak, de a menedzserek és munkavállalók motivációja és elégedettsége nélkülözhetetlen a hosszú távú sikerhez. Javításként be kell vezetni egy stakeholder menedzsment rendszert, amely rendszeres kommunikációt és együttműködést biztosít a belső érintettek között. Fontos, hogy a menedzserek és munkavállalók érdekei is megjelenjenek a döntéshozatalban, például ösztönző programok, képzések és visszacsatolási mechanizmusok révén. Általános tanulság, hogy a vállalat sikeres működéséhez elengedhetetlen a belső érintettek érdekeinek összehangolása és a kölcsönös kölcsönhatások tudatos kezelése.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">2. eset</span> <span class="case-title">Küldetés és működési kör össze nem hangolása</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy startup cég küldetése szerint prémium minőségű, exkluzív termékeket kíván kínálni egy szűk, magas jövedelmű ügyfélkörnek. Ugyanakkor a termékfejlesztés és marketing tevékenység során olcsó, tömegesen gyártható megoldásokra fókuszálnak, és széles, árérzékeny piacot céloznak meg. Ennek következtében a célcsoport nem érzi magáénak a terméket, az ár-érték arány nem megfelelő, és a vállalat nem tudja elérni a kitűzött profitot.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a vállalat küldetése és a működési köre nincs összhangban, ami stratégiai következetlenséghez vezet. A prémium, exkluzív küldetés nem illeszkedik az olcsó, tömeges termékfejlesztéshez és marketinghez. Javításként újra kell definiálni a küldetést vagy a működési kört úgy, hogy azok koherensek legyenek. Ha a cél a prémium szegmens, akkor a termékfejlesztés, árképzés, értékesítés és marketing is ezt a pozícionálást kell, hogy kövesse. Alternatív megoldásként a működési kört lehet a tömeges piacra igazítani, és a küldetést ennek megfelelően módosítani. A tanulság, hogy a küldetés és a működési kör összehangolása alapvető a vállalat sikeréhez, mert ezek határozzák meg a piaci pozíciót és a fogyasztói értékteremtést.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">3. eset</span> <span class="case-title">Piaci viszonyok figyelmen kívül hagyása</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalat új termékének árát kizárólag a gyártási költségek alapján határozza meg, anélkül, hogy figyelembe venné a piaci keresletet, versenytársak árait vagy a fogyasztói preferenciákat. Az ár túl magas vagy túl alacsony lesz a piaci viszonyokhoz képest, ami miatt a termék nem kel el megfelelő mennyiségben, vagy a vállalat nem éri el a kívánt nyereséget.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a vállalat nem alkalmaz piaci alapú árképzést, és figyelmen kívül hagyja a piac szerepét az üzleti vállalkozásban. Az árképzés kizárólag költségalapú megközelítése nem veszi figyelembe a fogyasztói értéket és a versenytársak árstratégiáját, így a vállalat nem tudja hatékonyan megvalósítani a kettős értékteremtést. Javításként be kell vezetni egy piaci orientált árképzési stratégiát, amely elemzi a piac keresleti oldalát, a versenytársak árait, és a fogyasztói preferenciákat. Ez lehetővé teszi, hogy az ár megfeleljen a fogyasztói értéknek és a vállalat nyereségcéljainak. Általános tanulság, hogy az üzleti vállalat csak piaci viszonyok között képes fenntarthatóan működni, ezért a piaci elemzés és árképzés elengedhetetlen.</p></div></div></details>
+</section>
+</article>
+<footer class="doc-footer">Generálva: 2026-12-12 11:23</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+<script>
+(function () {
+    var server = "https://www.plantuml.com/plantuml/svg";
+    var diagrams = ["@startuml\npackage \"Üzleti vállalkozás\" {\n  [Fogyasztói igény kielégítése] --> [Nyereség elérése]\n  [Fogyasztói igény kielégítése] ..> [Külső forrásból, pénzért]\n  [Nem üzleti igények] --> [Saját szervezeten belüli munka]\n  [Nem üzleti igények] --> [Közösségi intézmények]\n}\n@enduml", "@startuml\nentity \"Üzleti vállalat\" {\n  +Jogi személyiség\n  +Önálló döntéshozatal\n  +Profitorientáció\n}\n\nentity \"Piaci környezet\" {\n  +Piaci viszonyok\n  +Jogi szabályozás\n}\n\n\"Üzleti vállalat\" --> \"Piaci környezet\" : működési keretek\n\"Üzleti vállalat\" --> \"Szerződések kötése\"\n\"Üzleti vállalat\" --> \"Tulajdonszerzés\"\n\"Üzleti vállalat\" --> \"Felelősségvállalás\"\n@enduml", "@startuml\npackage \"Timex\" {\n  [Alacsony ár]\n  [Széles elérhetőség]\n  [Megbízhatóság]\n  [Gyártási hatékonyság]\n  [Egyszerű funkciók]\n}\n\npackage \"Rolex\" {\n  [Magas ár]\n  [Kiválasztott üzletek]\n  [Tökéletes minőség]\n  [Presztízs]\n  [Innováció és dizájn]\n}\n\n[Alapvető cél] --> [Timex]\n[Alapvető cél] --> [Rolex]\n\n[Timex] --> [Alacsony ár]\n[Timex] --> [Széles elérhetőség]\n[Timex] --> [Megbízhatóság]\n\n[Rolex] --> [Magas ár]\n[Rolex] --> [Kiválasztott üzletek]\n[Rolex] --> [Tökéletes minőség]\n@enduml", "@startuml\nentity \"Alapvető cél\" as Goal {\n  +Vállalat jellege\n}\n\nentity \"Küldetés\" as Mission {\n  +Egyéniség\n  +Megkülönböztetés\n}\n\nentity \"Marketing\" as Marketing\nentity \"Innováció\" as Innovation\n\nGoal --> Mission : meghatározza\nMission --> Marketing : megvalósítás feltétele\nMission --> Innovation : megvalósítás feltétele\n\nMarketing --> \"Vállalati siker\"\nInnovation --> \"Vállalati siker\"\n@enduml", "@startuml\nactor Érintett\nactor Vállalat\n\nÉrintett --> Vállalat : Befolyásolás\nVállalat --> Érintett : Befolyásolás\n\nnote right of Érintett\n  Lényeges, tartós,\n  kölcsönös kapcsolat\nend note\n@enduml", "@startuml\npackage \"Belső érintettek\" {\n  actor Tulajdonosok\n  actor Menedzserek\n  actor Munkavállalók\n}\n\npackage \"Külső érintettek\" {\n  actor Fogyasztók\n  actor Szállítók\n  actor Versenytársak\n  actor Állami intézmények\n  actor Helyi közösségek\n  actor Természeti környezet\n}\n\nTulajdonosok --> Vállalat : Döntések, stratégia\nMenedzserek --> Vállalat : Napi működés\nMunkavállalók --> Vállalat : Munkavégzés\n\nFogyasztók --> Vállalat : Vásárlás, igények\nSzállítók --> Vállalat : Erőforrások\nVersenytársak --> Vállalat : Verseny, együttműködés\nÁllami intézmények --> Vállalat : Szabályozás\nHelyi közösségek --> Vállalat : Támogatás, elvárások\nTermészeti környezet --> Vállalat : Környezeti korlátok\n@enduml", "@startuml\nskinparam monochrome true\nskinparam shadowing false\nrectangle \"Önmegvalósítás\\n(önfejlesztés, kreativitás)\" as A #lightblue\nrectangle \"Elismerés\\n(megbecsülés, státusz)\" as B #lightgreen\nrectangle \"Társas kapcsolatok\\n(barátság, szeretet)\" as C #yellow\nrectangle \"Biztonság\\n(munkahelyi, anyagi biztonság)\" as D #orange\nrectangle \"Fiziológiai szükségletek\\n(élelem, alvás)\" as E #red\n\nE -down-> D\nD -down-> C\nC -down-> B\nB -down-> A\n@enduml", "@startuml\nactor Munkavállaló as Employee\nrectangle \"Egyéni célok\\n(motiváció, szükségletek)\" as IndividualGoals\nrectangle \"Szervezeti célok\\n(eredményesség, növekedés)\" as OrganizationalGoals\n\nEmployee --> IndividualGoals : Kitűzés, elérés\nIndividualGoals <--> OrganizationalGoals : Összehangolás, támogatás\nOrganizationalGoals --> Employee : Visszacsatolás, ösztönzés\n@enduml", "@startuml\ntitle Maslow szükséglethierarchiája\n\nfiziológiai --> biztonsági : kielégítés után\nbiztonsági --> szociális : kielégítés után\nszociális --> megbecsülési : kielégítés után\nmegbecsülési --> önmegvalósítás : kielégítés után\n\nnote right of fiziológiai\n  Éhség, szomjúság, alvás\nend note\n\nnote right of biztonsági\n  Fizikai, anyagi, érzelmi biztonság\nend note\n\nnote right of szociális\n  Társas kapcsolatok, barátság\nend note\n\nnote right of megbecsülési\n  Elismerés, önbecsülés\nend note\n\nnote right of önmegvalósítás\n  Fejlődés, tanulás, önmegvalósítás\nend note\n@enduml", "@startuml\ntitle Egyéni célok motivációi\n\nrectangle \"Szükségletek\" {\n  rectangle \"Megbecsülés\" as Megbecsules\n  rectangle \"Biztonság\" as Biztonsag\n  rectangle \"Fiziológiai\" as Fiziologiai\n}\n\nrectangle \"Célok\" {\n  rectangle \"Előléptetés\" as Eloleptetes\n  rectangle \"Szakértői elismerés\" as Szakertoi\n  rectangle \"Közösségi tisztelet\" as Kozossegi\n  rectangle \"Több pénz\" as TobbePenz\n}\n\nMegbecsules --> Eloleptetes : különböző célok\nMegbecsules --> Szakertoi\nMegbecsules --> Kozossegi\n\nFiziologiai --> TobbePenz : motiváció\nBiztonsag --> TobbePenz\nMegbecsules --> TobbePenz\n\nnote right of TobbePenz\n  Több pénz célja különböző\n  szükségletekből fakadhat\nend note\n@enduml", "@startuml\ntitle Szervezeti célok hierarchiája\n\nrectangle \"Alapvető cél\" as Alap {\n  fogyasztói igények kielégítése\n  nyereség elérése\n}\n\nrectangle \"Elsődleges célok\" as Elso {\n  nyereség növekedése\n  piaci részesedés növekedése\n  fogyasztói elégedettség javítása\n}\n\nrectangle \"Másodlagos célok\" as Masod {\n  termelékenység növelése\n  költségek csökkentése\n  alkalmazottak motivációjának javítása\n}\n\nAlap --> Elso\nElso --> Masod\n\nrectangle \"Érintettek\" as Erintettek {\n  Tulajdonosok\n  Menedzserek\n  Munkavállalók\n}\n\nTulajdonosok --> Alap : nyereség maximalizálás\nMenedzserek --> Elso : profitcélok teljesítése\nMunkavállalók --> Masod : jobb munkakörülmények\n@enduml", "@startuml\ntitle Vállalati célkövetés megközelítése\n\nstart\n:Vállalat célja;\nif (Maximalizáló megközelítés?) then (igen)\n  :Maximális nyereség keresése;\nelse (nem)\n  :Kielégítő megoldások keresése;\nendif\n:Pragmatikus döntéshozatal;\nstop\n@enduml", "@startuml\nactor Egyén\nactor Vállalat\n\nEgyén -> Vállalat : Munkavégzés\nVállalat -> Egyén : Bér, Értelmes munka, Közösség\nEgyén -> Egyén : Egyéni célok (pénz, munka, közösség)\nVállalat -> Vállalat : Szervezeti cél (nyereség)\nEgyén --> Vállalat : Motivált munka\nVállalat --> Egyén : Feltételek megteremtése\n@enduml", "@startuml\npackage \"Siemens személyügyi politika\" {\n  [Vonzás] --> [Kiválasztás]\n  [Kiválasztás] --> [Megtartás]\n  [Megtartás] --> [Képzés]\n\n  [Egyéni célok] --> [Vonzás]\n  [Egyéni célok] --> [Kiválasztás]\n  [Egyéni célok] --> [Megtartás]\n  [Egyéni célok] --> [Képzés]\n\n  [Szervezeti célok] --> [Vonzás]\n  [Szervezeti célok] --> [Kiválasztás]\n  [Szervezeti célok] --> [Megtartás]\n  [Szervezeti célok] --> [Képzés]\n}\n@enduml", "@startuml\npackage \"Belső érintettek\" {\n  actor Tulajdonosok\n  actor Menedzserek\n  actor Munkavállalók\n\n  Tulajdonosok --> Vállalat : Tulajdonosi érték maximalizálása\n  Menedzserek --> Vállalat : Napi működés irányítása, fenntarthatóság\n  Munkavállalók --> Vállalat : Munkavégzés, jövedelem és munkakörülmények\n\n  Tulajdonosok <--> Menedzserek : Stratégiai irányítás és végrehajtás\n  Menedzserek <--> Munkavállalók : Munkaszervezés és motiváció\n}\n@enduml", "@startuml\nactor Tulajdonos\nactor Menedzser\n\nTulajdonos -> Menedzser: Feladatok delegálása\nMenedzser --> Tulajdonos: Döntések hozatala saját célok alapján\nnote right: Képviseleti probléma: a menedzser nem\\nfeltétlenül a tulajdonos érdekeit követi\n@enduml", "@startuml\nclass Menedzser {\n  +Rövid távú nyereség maximalizálása\n  +Túlzott bérek és bónuszok\n  +Beruházások a vállalat méretének növelésére\n}\n\nclass Tulajdonos {\n  +Hosszú távú fenntarthatóság\n  +Nyereség maximalizálása\n}\n\nMenedzser ..> Tulajdonos : Érdekellentét\n@enduml", "@startuml\nactor Tulajdonos\nactor Menedzser\n\nTulajdonos -> Menedzser: Közvetlen kontroll (nem praktikus)\nTulajdonos -> Menedzser: Részvény alapú javadalmazás\nMenedzser --> Tulajdonos: Érdekeltség a részvényár növekedésében\nnote right: Probléma: rövid távú fókusz a részvényárra\n@enduml", "@startuml\ntitle Angolszász vállalatkormányzási rendszer\n\nactor Tulajdonos\nactor Menedzser\nactor Igazgatótanács\n\nTulajdonos -> Igazgatótanács : Külső tagok\nMenedzser -> Igazgatótanács : Belső tagok\nIgazgatótanács -> Menedzser : Felügyelet, irányítás\nMenedzser -> Tulajdonos : Érdekeltség (részvény, bónusz)\n\n@enduml", "@startuml\ntitle Német vállalatkormányzási rendszer\n\nactor Tulajdonos\nactor Munkavállaló\nactor Igazgatótanács\nactor Felügyelőbizottság\n\nTulajdonos -> Felügyelőbizottság : Képviselő\nMunkavállaló -> Felügyelőbizottság : Képviselő\nIgazgatótanács -> Vállalat : Napi működés irányítása\nFelügyelőbizottság -> Igazgatótanács : Felügyelet\n\n@enduml"];
+
+    function renderWithEncoder(source, image) {
+        try {
+            if (window.plantumlEncoder && window.plantumlEncoder.encode) {
+                var encoded = window.plantumlEncoder.encode(source);
+                image.src = server + "/" + encoded;
+                return true;
+            }
+        } catch (e) {
+            /* fall back to the server side URL */
+        }
+        return false;
+    }
+
+    diagrams.forEach(function (source, index) {
+        var figure = document.querySelector(
+            'figure.diagram[data-diagram-index="' + index + '"]'
+        );
+        if (!figure) {
+            return;
+        }
+        var image = figure.querySelector("img");
+        var ok = renderWithEncoder(source, image);
+        if (!ok && image.getAttribute("data-fallback-src")) {
+            image.src = image.getAttribute("data-fallback-src");
+        }
+        image.onerror = function () {
+            figure.innerHTML =
+                '<figcaption>A diagram nem tölthető be (PlantUML szerver hiba).</figcaption>';
+        };
+    });
+})();
+</script>
+</body>
+</html>

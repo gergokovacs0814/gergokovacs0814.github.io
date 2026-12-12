@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2. Vállalkozások jogi formái. Az egyéni vállalkozások, társaságok és részvénytársaságok összehasonlítása a tőkebefektetés, tulajdonlás és irányítási felelősség szempontjából. A vállalatkormányzás lényege.</title>
+<style>
+:root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1d2430;
+    --muted: #5a6472;
+    --accent: #2f5d8a;
+    --accent-soft: #e8eef6;
+    --border: #dfe4ea;
+    --code-bg: #f2f4f7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+}
+header.doc-header {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+header.doc-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+}
+header.doc-header .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+article.doc-body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 34px 44px;
+}
+article.doc-body h1 { font-size: 1.7rem; margin-top: 1.4em; }
+article.doc-body h2 {
+    font-size: 1.4rem;
+    margin-top: 1.8em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+article.doc-body h3 { font-size: 1.15rem; margin-top: 1.5em; color: var(--accent); }
+article.doc-body h4 {
+    font-size: 1rem;
+    margin-top: 1.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+article.doc-body p { margin: 0.85em 0; }
+article.doc-body ul, article.doc-body ol { padding-left: 1.4em; }
+article.doc-body li { margin: 0.25em 0; }
+article.doc-body code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+article.doc-body pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+}
+article.doc-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+figure.diagram {
+    margin: 26px 0;
+    padding: 16px;
+    background: #fbfcfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+figure.diagram img { max-width: 100%; height: auto; }
+figure.diagram figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ---- Debugging case studies ---- */
+section.case-studies {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 3px solid var(--accent-soft);
+}
+section.case-studies h2 {
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+.case-intro {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+}
+details.case-study {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fbfcfd;
+    overflow: hidden;
+}
+details.case-study[open] {
+    border-color: var(--accent);
+}
+details.case-study summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+}
+details.case-study summary::-webkit-details-marker { display: none; }
+details.case-study summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+}
+details.case-study[open] summary::before { transform: rotate(90deg); }
+.case-number {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+}
+.case-title { color: var(--ink); }
+.case-question {
+    display: block;
+    margin-top: 4px;
+    padding-left: 1.1em;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.88rem;
+}
+.case-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+}
+.case-scenario {
+    background: #fff;
+    border-left: 4px solid #d98324;
+    border-radius: 4px;
+    padding: 2px 14px;
+    margin: 14px 0;
+}
+.case-solution {
+    background: #f0f6f2;
+    border-left: 4px solid #2f8a5d;
+    border-radius: 4px;
+    padding: 2px 14px;
+}
+.case-solution h4 {
+    color: #2f8a5d;
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+}
+footer.doc-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    article.doc-body { padding: 20px 18px 30px; }
+    .page { padding: 18px 10px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc-header">
+    <h1>2. Vállalkozások jogi formái. Az egyéni vállalkozások, társaságok és részvénytársaságok összehasonlítása a tőkebefektetés, tulajdonlás és irányítási felelősség szempontjából. A vállalatkormányzás lényege.</h1>
+    <div class="subtitle">Államvizsga tétel &mdash; interaktív tananyag</div>
+</header>
+<article class="doc-body">
+<h3>A vállalkozási formák alapjai: egyéni vállalkozások, társaságok (kkt., bt., kft.) és…</h3>
+<p>Amikor valaki üzleti tevékenységet szeretne folytatni, az első és talán legfontosabb döntés az, hogy milyen jogi formában teszi ezt. Ez a választás nem csupán adminisztratív kérdés – alapvetően meghatározza a vállalkozó felelősségét, a tőkebevonás lehetőségeit, az adózási terheit és a napi működés összetettségét. A magyar jog – és általában a kontinentális európai jogrendszerek – két alapvető kategóriát különböztetnek meg: az egyéni vállalkozásokat és a társaságokat. Ezen belül pedig a társaságok több altípusra oszlanak, amelyek között a részvénytársaság játszik különleges szerepet.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen két alapvető vállalkozási formát különböztet meg a magyar jog?<br />
+<strong>Válasz:</strong> Az egyéni vállalkozásokat és a társaságokat.  </p>
+<p><strong>Kérdés:</strong> Miért fontos a vállalkozási forma megválasztása?<br />
+<strong>Válasz:</strong> Mert meghatározza a vállalkozó felelősségét, a tőkebevonás lehetőségeit, az adózási terheket és a működés összetettségét.  </p>
+<p><strong>Kérdés:</strong> Melyik társasági forma játszik különleges szerepet a társaságok között?<br />
+<strong>Válasz:</strong> A részvénytársaság.  </p>
+<h2>Az egyéni vállalkozás: az egyszerűség és a teljes felelősség</h2>
+<p>Az egyéni vállalkozás a legegyszerűbb vállalkozási forma. Lényege, hogy egyetlen személy – a vállalkozó – saját nevében és saját számlájára folytat üzletszerű gazdasági tevékenységet. Ebből rögtön következik az első fontos jellemzője: az egyéni vállalkozó és a vállalkozás jogi értelemben azonos. Ez azt jelenti, hogy a vállalkozás bevételei közvetlenül a vállalkozó személyes jövedelmét képezik, és fordítva – a vállalkozás adósságai a vállalkozó személyes vagyonára is terhelnek.</p>
+<p>Ez az azonosság számos gyakorlati következménnyel jár. Az adózás szempontjából az egyéni vállalkozó az összes bevételét saját jövedelmeként kell, hogy deklarálja. A bankhitelezés szempontjából pedig a hitelezők nem csak a vállalkozás eszközeire, hanem a vállalkozó személyes vagyonára is számíthatnak, ha a vállalkozás nem tudja törleszteni az adósságot. Ez a korlátlan felelősség az egyéni vállalkozás legnagyobb kockázata.</p>
+<p>Ugyanakkor az egyéni vállalkozásnak vannak jelentős előnyei is. Az alapítása rendkívül egyszerű – csupán regisztrációs eljárásra van szükség. A működtetése nem igényel bonyolult adminisztrációt, nincs szükség alapító okiratra vagy társasági szerződésre. Az egyéni vállalkozó teljes függetlenséggel hozhatja meg az üzleti döntéseket, és az összes nyereség az övé. Ezért az egyéni vállalkozások a kisvállalkozások körében továbbra is nagyon népszerűek, és fontos szerepet játszanak a piacgazdaságok rugalmasságában.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az egyéni vállalkozás legfőbb jellemzője a jogi személyiség szempontjából?<br />
+<strong>Válasz:</strong> Az egyéni vállalkozó és a vállalkozás jogi értelemben azonos, nincs külön jogi személyiség.  </p>
+<p><strong>Kérdés:</strong> Milyen felelősségi kockázattal jár az egyéni vállalkozás?<br />
+<strong>Válasz:</strong> Korlátlan felelősséggel, azaz a vállalkozó személyes vagyona is felel a vállalkozás adósságaiért.  </p>
+<p><strong>Kérdés:</strong> Milyen előnyei vannak az egyéni vállalkozásnak?<br />
+<strong>Válasz:</strong> Egyszerű alapítás, kevés adminisztráció, teljes döntési szabadság és az összes nyereség a vállalkozót illeti meg.  </p>
+<h4>A társaságok: közös vállalkozás és megosztott felelősség</h4>
+<p>A társaság fogalmilag lényegesen eltér az egyéni vállalkozástól. A társaság olyan szervezet, amelyet legalább két személy (vagy jogi személy) hoz létre azzal a céllal, hogy közösen, gazdasági érdekközösség alapján üzletszerű tevékenységet folytasson. A társaság önálló cégnévvel rendelkezik, és a tagok között kötelező erejű szerződés (társasági szerződés vagy alapító okirat) szabályozza a viszonyokat.</p>
+<p>A társaságok alapvető jellemzője, hogy a tagok osztoznak az eredményen és a vezetés felelősségén. Ez azonban nem jelenti azt, hogy minden társaságban azonos módon osztoznak. Éppen ellenkezőleg – a magyar jog több társasági formát ismer, és ezek között a legfontosabb különbség a <strong>felelősségi viszonyok</strong> terén mutatkozik meg.</p>
+<p><figure class="diagram" data-diagram-index="0"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP91QiD034NtFeMMBS4vW0ab5DfDTg5aFwuLuthiWP4Qy3GzH8xWfPSbu0i8twipTIaJscOdzD-N_eXP4olBhurEdhKYWYVfBIcIleIt121bLPewy-qnpu4SDZBeBWY-jcuw5J9G5hagY0JFBMePdOm41-crLhesJdgwkGtI7ZNgwKGaGmaDbeOSUr5vzJtvplDGTZAqrIvspycYWUSiS76y1QD-GO9unRnKnZOOvGo5BzcddDT53ryTqnGsDKC68NsD5Wcv0lv1Vj7t0SxHZxlERVPVKutLqhFHV15m-hXctGQdzNdTmL-aYyZapoCjbySxk6XLZyOsAXxyBxF6jl2VuXC0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a társaság alapvető jellemzője a tagok viszonya szempontjából?<br />
+<strong>Válasz:</strong> A tagok közösen vállalkoznak, és osztoznak az eredményen és a felelősségen.  </p>
+<p><strong>Kérdés:</strong> Milyen dokumentum szabályozza a társaság tagjai közötti viszonyokat?<br />
+<strong>Válasz:</strong> A társasági szerződés vagy alapító okirat.  </p>
+<p><strong>Kérdés:</strong> Hány személy szükséges egy társaság alapításához?<br />
+<strong>Válasz:</strong> Legalább két személy vagy jogi személy.  </p>
+<h2>A felelősségi viszonyok: a társasági formák közötti legfontosabb különbség</h2>
+<p>A felelősség kérdése az, amely a gyakorlatban a legtöbb döntést meghatározza. Nézzük meg, hogyan működik ez az egyes társasági formákban.</p>
+<p><strong>A közkereseti társaság (kkt.)</strong> a legrégebbi és legegyszerűbb társasági forma. Ebben minden tag korlátlanul és egyetemlegesen felel a társaság adósságaiért. Ez azt jelenti, hogy ha a társaságnak tartozása van, a hitelezők bármelyik tagot követelhetik, és az adott tag személyes vagyonát is igénybe vehetik a tartozás kiegyenlítésére. Ez a forma tehát az egyéni vállalkozáshoz hasonlóan nagy kockázatot jelent a tagok számára, de lehetővé teszi a közös vállalkozást.</p>
+<p><strong>A betéti társaság (bt.)</strong> egy hibrid forma. Legalább egy tag – az úgynevezett közkereseti tag – korlátlanul és egyetemlegesen felel, míg a többi tag – az úgynevezett betéti tag – csak a társaságba bevitt betétjének erejéig felel. Ez a forma lehetővé teszi, hogy a passzív befektetők korlátozott felelősséggel vegyenek részt a vállalkozásban, miközben legalább egy tag teljes felelősséget vállal.</p>
+<p><strong>A korlátolt felelősségű társaság (kft.)</strong> a modern gazdaságban a leggyakoribb forma. A kft.-ben a tagok csak a társaságba bevitt törzsbetétjük erejéig felelnek a társaság adósságaiért. Ez azt jelenti, hogy ha valaki 1 millió forintot fektet be egy kft.-be, és a kft. 10 millió forintos adósságot halmoz fel, az illető tag csak az 1 millió forintját veszítheti el – személyes vagyona védett. Ez a korlátozott felelősség teszi a kft.-t vonzóvá a befektetők számára.</p>
+<p><strong>A részvénytársaság (rt.)</strong> a legnagyobb vállalatok formája. A részvényesek törvény által szabályozott kivételekkel nem felelnek a társaság kötelezettségeiért. Ez azt jelenti, hogy a részvényes csak a részvénybe fektetett összeget veszítheti el, de személyes vagyona nem érintett. Ez az abszolút korlátozott felelősség teszi lehetővé, hogy nagy tőkét gyűjtsenek össze számos befektető közreműködésével.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen felelősségi formát alkalmaz a közkereseti társaság?<br />
+<strong>Válasz:</strong> Korlátlan és egyetemleges felelősséget a tagok között.  </p>
+<p><strong>Kérdés:</strong> Hogyan különbözik a betéti társaság felelősségi rendszere a kkt.-től?<br />
+<strong>Válasz:</strong> A bt.-ben legalább egy tag korlátlanul felel, míg a többi tag csak a betétjük erejéig.  </p>
+<p><strong>Kérdés:</strong> Mi a kft. tagjainak felelőssége?<br />
+<strong>Válasz:</strong> Csak a társaságba bevitt törzsbetétjük erejéig felelnek.  </p>
+<h2>A jogi személyiség: a szervezeti függetlenség kérdése</h2>
+<p>Az egyik legfontosabb jogi kategória a <strong>jogi személyiség</strong> megléte vagy hiánya. Ez azt jelenti, hogy a szervezet önálló jogi alanyként működhet-e, vagy csak a tagok közvetítésével.</p>
+<p>A kkt. és a bt. <strong>nem rendelkezik jogi személyiséggel</strong>. Ez azt jelenti, hogy ezekben a társaságokban a tagok közvetlenül felelnek a társaság kötelezettségeiért, és a társaság tulajdonában lévő vagyon valójában a tagok közös tulajdona. A szerződéseket a tagok kötik meg, és a tagok az, akik a bíróságon perlekedhetnek.</p>
+<p>Ezzel szemben a kft. és a részvénytársaság <strong>jogi személyiséggel rendelkezik</strong>. Ez azt jelenti, hogy a társaság önálló jogi alanyként működik – saját nevében szerződéseket köthet, perlekedhet, és vagyona a társaság tulajdona, nem a tagok közös tulajdona. Ez az önállóság alapvetően megváltoztatja a működés logikáját, és nagyobb szervezeti komplexitást tesz szükségessé.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mely társasági formák nem rendelkeznek jogi személyiséggel?<br />
+<strong>Válasz:</strong> A közkereseti társaság (kkt.) és a betéti társaság (bt.).  </p>
+<p><strong>Kérdés:</strong> Mit jelent a jogi személyiség megléte egy társaság esetén?<br />
+<strong>Válasz:</strong> A társaság önálló jogi alanyként működik, saját nevében köthet szerződéseket és perelhet, valamint vagyona a társaság tulajdona.  </p>
+<p><strong>Kérdés:</strong> Milyen következménye van annak, ha egy társaság nem rendelkezik jogi személyiséggel?<br />
+<strong>Válasz:</strong> A tagok közvetlenül felelnek a társaság kötelezettségeiért, és a társaság vagyona a tagok közös tulajdona.  </p>
+<h2>A részvénytársaság: a modern nagyvállalat formája</h2>
+<p>A részvénytársaság a modern kapitalizmus szívében áll. Lényege, hogy tisztán tőkeegyesülés jellegű szervezet – a tulajdonosok között nincs személyes kapcsolat, és a tulajdonosi funkciók teljes mértékben szétválnak a menedzseri funkciókból.</p>
+<p>A részvénytársaságban a tulajdonosok (részvényesek) nem közvetlenül irányítják a vállalatot. Helyette egy igazgatóság vagy felügyelőbizottság felügyeli a menedzsmentet, amely a napi működésért felel. Ez a szétválasztás lehetővé teszi, hogy a vállalat nagyobb legyen és összetettebb legyen, mint amit egy személyesen irányított szervezet lehetne.</p>
+<p>A magyar jog két típusú részvénytársaságot ismer: a <strong>zártkörű részvénytársaságot (zrt.)</strong> és a <strong>nyilvánosan működő részvénytársaságot (nyrt.)</strong>. A zrt. részvényei nem kerülhetnek nyilvános forgalomba – csak a tagok között cserélhetők. Az nyrt. részvényei viszont szabadon kereskedhetők a tőzsdén vagy más nyilvános piacokon. Ez a különbség alapvetően meghatározza a tőkebevonás lehetőségeit és a szabályozás szigorúságát.</p>
+<p><figure class="diagram" data-diagram-index="1"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP0nJiH034NxEOKFm5w00cs5H045GlJMZdUOpSI3Oc-ap2quGieK50XfApfhxyL4h4IodVNrtxU_jwBOwR5D3dUQEtYsIKfl4mya5-aXO0cezYqsXelsI4o-I4kipYqPs6pkrWJSGczZGYbgezp0dfBzX84IgLiRPtGHNC7OsSY3VVwHtawiTHSrRccRiTUw8M726M9yZz2Ulnex-UfsZhCIT36yAUJzkY70op7XmMVE4k6GGswgzXHv9r3vqfCcujKTZjZ377aTlFm9m7qjcCuV0dXza4sT_eTiwrJV_mi0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a részvénytársaság tulajdonosi és menedzsmenti viszonyát?<br />
+<strong>Válasz:</strong> A tulajdonosi és menedzsmenti funkciók szétválnak, a részvényesek nem közvetlenül irányítják a vállalatot.  </p>
+<p><strong>Kérdés:</strong> Milyen két típusa van a részvénytársaságnak Magyarországon?<br />
+<strong>Válasz:</strong> Zártkörű részvénytársaság (zrt.) és nyilvánosan működő részvénytársaság (nyrt.).  </p>
+<p><strong>Kérdés:</strong> Miben különböznek a zrt. és az nyrt. részvényei?<br />
+<strong>Válasz:</strong> A zrt. részvényei nem kerülhetnek nyilvános forgalomba, míg az nyrt. részvényei szabadon kereskedhetők a tőzsdén.  </p>
+<h2>Nonprofit társaságok: a gazdaság szociális dimenziója</h2>
+<p>Az új Társasági törvény (Gt.) lehetővé tette a nonprofit gazdasági társaságok alapítását. Ezek olyan szervezetek, amelyek ugyan gazdasági tevékenységet folytatnak, de nyereségszerzés helyett közérdekű célok megvalósítása az elsődleges céljuk. A nonprofit jellegét a cégnévben fel kell tüntetni.</p>
+<p>A nonprofit társaságok esetén a törvény korlátozza az átalakulást – csak nonprofit társaságokká válhatnak. Ez azt jelenti, hogy ha egy nonprofit társaság nyereséges lesz, nem alakulhat át profitorientált társasággá, hanem a nyereséget a nonprofit célok megvalósítására kell fordítania.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a nonprofit társaság elsődleges célja?<br />
+<strong>Válasz:</strong> Közérdekű célok megvalósítása, nem nyereségszerzés.  </p>
+<p><strong>Kérdés:</strong> Mit kell feltüntetni a nonprofit társaság cégnevében?<br />
+<strong>Válasz:</strong> A nonprofit jellegét.  </p>
+<p><strong>Kérdés:</strong> Milyen korlátozás vonatkozik a nonprofit társaságok átalakulására?<br />
+<strong>Válasz:</strong> Csak nonprofit társasággá alakulhatnak át, nem profitorientált társasággá.  </p>
+<h2>Összefoglalás: a választás kritériumai</h2>
+<p>A vállalkozási forma kiválasztása tehát nem egyszerű döntés. Az egyéni vállalkozás egyszerű és független, de teljes felelősséggel jár. A kkt. és bt. lehetővé teszik a közös vállalkozást, de a felelősség továbbra is jelentős. A kft. a kisvállalkozások számára ideális, mert korlátolt felelősséget biztosít, miközben viszonylag egyszerű a működtetése. A részvénytársaság a nagyobb vállalatok számára megfelelő, mert lehetővé teszi a széles körű tőkebevonást és a professzionális menedzsmentet. A nonprofit társaságok pedig azoknak a szervezeteknek nyújtanak lehetőséget, amelyek közérdekű célok megvalósítása mellett gazdasági tevékenységet is szeretnének folytatni.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mely vállalkozási forma ideális kisvállalkozások számára korlátolt felelősség miatt?<br />
+<strong>Válasz:</strong> A korlátolt felelősségű társaság (kft.).  </p>
+<p><strong>Kérdés:</strong> Milyen előnyt kínál a részvénytársaság a nagyobb vállalatoknak?<br />
+<strong>Válasz:</strong> Széles körű tőkebevonást és professzionális menedzsmentet.  </p>
+<p><strong>Kérdés:</strong> Milyen típusú szervezetek számára alkalmasak a nonprofit társaságok?<br />
+<strong>Válasz:</strong> Olyan szervezetek számára, amelyek közérdekű célokat kívánnak megvalósítani gazdasági tevékenység mellett.  </p>
+<h3>Az egyéni vállalkozás jellemzői: tulajdonlás, tőke befektetése, döntéshozatal, korlátlan…</h3>
+<p>Az egyéni vállalkozás a vállalkozási formák közül a legegyszerűbb és legösztönösebb megoldás. Ahhoz, hogy megértsük, miért játszik olyan fontos szerepet a modern piacgazdaságban, és miért választanak sokan ezt a formát, szükséges, hogy alaposan megvizsgáljuk annak összes jellemzőjét – a tulajdonosi szerkezettől kezdve az adózási terhelésen át egészen a gyakorlati előnyökig és hátrányokig.</p>
+<h4>A tulajdonlás és a személyazonosság: az alapvető jellegzetesség</h4>
+<p>Az egyéni vállalkozás legalapvetőbb jellemzője, hogy egyetlen személy – a vállalkozó – az egyedüli tulajdonosa és irányítója. Ez azonban nem csupán egy szervezeti tény; ez a vállalkozás jogi és gazdasági természetét alapvetően meghatározza. Az egyéni vállalkozó és a vállalkozás jogi értelemben azonos entitás. Ez azt jelenti, hogy nincs szétválasztás a vállalkozó személye és a vállalkozás között, ahogyan az például egy korlátolt felelősségű társaságban (kft.) vagy egy részvénytársaságban (rt.) létezik.</p>
+<p>Ennek az azonosságnak az első gyakorlati következménye a tulajdonlás kérdésében mutatkozik meg. A vállalkozás összes eszköze, készlete, követelése közvetlenül a vállalkozó személyes tulajdona. Nincs szükség külön tulajdonosi szerkezet vagy részvényi rendszer kialakítására. Ez az egyszerűség az egyik oka annak, hogy az egyéni vállalkozások alapítása és működtetése olyan gyors és költséghatékony.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Ki a tulajdonosa az egyéni vállalkozás eszközeinek?<br />
+<strong>Válasz:</strong> Az egyéni vállalkozó személyesen.  </p>
+<p><strong>Kérdés:</strong> Van-e jogi különbség az egyéni vállalkozó és a vállalkozás között?<br />
+<strong>Válasz:</strong> Nem, jogilag azonosak.  </p>
+<p><strong>Kérdés:</strong> Miért egyszerű az egyéni vállalkozás alapítása?<br />
+<strong>Válasz:</strong> Mert nincs szükség külön tulajdonosi szerkezet vagy részvényi rendszer kialakítására.  </p>
+<h4>A tőke befektetése: rugalmasság és személyes felelősség</h4>
+<p>Az egyéni vállalkozás tőkebefektetésének kérdése szorosan kapcsolódik a tulajdonlás jellegéhez. Az egyéni vállalkozó saját személyes vagyonából finanszírozza a vállalkozást. Nincs szükség külső befektetőkre vagy társakra, akik tőkét szállítanának. Ez egyrészt nagy szabadságot jelent – a vállalkozó teljes mértékben autonóm abban, hogy mennyit és mire költ – másrészt azonban azt is jelenti, hogy a vállalkozó személyes megtakarításaira támaszkodik.</p>
+<p>Ha a vállalkozó saját tőkéje nem elegendő, akkor külső finanszírozásra szorul. Ez általában bankhiteleket jelent. Azonban – és ez kritikus pont – a bankok az egyéni vállalkozó személyes vagyonát is biztosítékként kérik. Ez azt jelenti, hogy a vállalkozó személyes házát, autóját vagy más értékeit zálogba adhatja a kölcsön biztosítékaként. Ez a gyakorlat világosan mutatja, hogy az egyéni vállalkozó és a vállalkozás közötti határvonal a gyakorlatban mennyire elmosódott.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan finanszírozza az egyéni vállalkozás tőkéjét?<br />
+<strong>Válasz:</strong> Saját személyes vagyonából, illetve szükség esetén külső finanszírozással, például bankhitelből.  </p>
+<p><strong>Kérdés:</strong> Milyen biztosítékot kérhet a bank az egyéni vállalkozótól?<br />
+<strong>Válasz:</strong> A vállalkozó személyes vagyonát, például ingatlanát vagy autóját zálogba adhatja.  </p>
+<p><strong>Kérdés:</strong> Mit mutat ez a gyakorlat az egyéni vállalkozó és a vállalkozás kapcsolatáról?<br />
+<strong>Válasz:</strong> Hogy a határvonal a személyes vagyon és a vállalkozás között elmosódott.  </p>
+<h4>A döntéshozatal: teljes függetlenség és teljes felelősség</h4>
+<p>Az egyéni vállalkozó minden üzleti döntést egyedül hozhat meg. Nincs szükség társakkal való konzultációra, nincs szükség igazgatósági vagy felügyelőbizottsági jóváhagyásra, nincs szükség alapító okiratban rögzített szabályok betartására. Ez a teljes döntéshozatali függetlenség az egyéni vállalkozás egyik legvonzóbb jellemzője, különösen azok számára, akik értékelik az autonómiát és a gyors döntéshozatalt.</p>
+<p>Azonban ez a függetlenség közvetlenül párosul a teljes felelősséggel. Ha a vállalkozó rossz döntést hoz, annak minden következménye az ő nyakára száll. Nincs lehetőség arra, hogy a felelősséget más tagokkal megoszssa, ahogyan az egy társaságban lehetséges lenne. Ez a döntéshozatali szabadság és a felelősség közötti szoros kapcsolat az egyéni vállalkozás egyik legfontosabb pszichológiai jellemzője.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Ki hozza meg az üzleti döntéseket egy egyéni vállalkozásban?<br />
+<strong>Válasz:</strong> Az egyéni vállalkozó egyedül, teljes függetlenséggel.  </p>
+<p><strong>Kérdés:</strong> Milyen felelősség terheli az egyéni vállalkozót a döntéseiért?<br />
+<strong>Válasz:</strong> Teljes, korlátlan felelősség.  </p>
+<p><strong>Kérdés:</strong> Mi a döntéshozatali szabadság és felelősség kapcsolata az egyéni vállalkozásban?<br />
+<strong>Válasz:</strong> A teljes döntési szabadság közvetlenül párosul a teljes felelősséggel, nincs lehetőség a felelősség megosztására.</p>
+<p>Az egyéni vállalkozás legjelentősebb és legkockázatosabb jellemzője a korlátlan felelősség. Ez azt jelenti, hogy a vállalkozó nem csak a vállalkozásba befektetett tőkéjét veszítheti el, hanem személyes vagyonát is.</p>
+<p>Képzeljünk el egy konkrét példát. Egy szállítási vállalkozó egyéni vállalkozásként működik. Egy teherautóval szállít árut. Az autó egy baleset során súlyos kárt okoz egy másik járműnek és annak utasainak. A kártérítési igény 50 millió forint. A szállítási vállalkozás összes vagyona – az autó, az iroda, a készlet – mindössze 15 millió forint értékű. A fennmaradó 35 millió forint kártérítési igényt a vállalkozó személyes vagyonából kell kiegyenlítenie. Ez azt jelenti, hogy a vállalkozó házát, megtakarításait, és minden más személyes vagyonát fel kell adnia az adósság törlesztésére.</p>
+<p>Ez a korlátlan felelősség az egyéni vállalkozás és a társaságok közötti legfontosabb különbség. Egy kft.-ben vagy egy rt.-ben a tagok vagy részvényesek csak a befektetett tőkéjüket veszíthetik el; személyes vagyonuk védett. Az egyéni vállalkozó azonban ilyen védelemmel nem rendelkezik.</p>
+<p><figure class="diagram" data-diagram-index="2"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/bL6zQiCm4Dxr58UdP4WVe4F9aYpPtE2fYnAVZR4YW-vYiDyYZ-1HGuVIHpZyNZsNDdKR2Yq28KxVhxGcje7F9sViaPi0cGpEMLStlRmQz5nn1yccx2Jw2jglou4Ii0IRx0hQDS79m8rZAD2X6oz44iln1LY6G9PaA65H5totVAVkjlihDvL8VQiUtHmRFg7ftfXvC5Yj7jGQxk73r5d_pVJ9BwZ7aqJN8K5howxnKEa9gP-61_JBMqLDf9BRcGuSoTPWuO05reow67Yyr1AhyfQV_ejkjC34IXv_9ascOleEB378i-wavNBKv8Hc2laxBPEOQu2JIV-4MgFFzU_V0000" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent az egyéni vállalkozó korlátlan felelőssége?<br />
+<strong>Válasz:</strong> Azt jelenti, hogy a vállalkozó nem csak a vállalkozásba befektetett tőkéjét, hanem személyes vagyonát is elveszítheti a vállalkozás kötelezettségeiért.</p>
+<p><strong>Kérdés:</strong> Miben különbözik az egyéni vállalkozó felelőssége a kft. vagy rt. tagjainak felelősségétől?<br />
+<strong>Válasz:</strong> Az egyéni vállalkozó korlátlanul felel, míg a kft. és rt. tagjai csak a befektetett tőkéjük erejéig felelnek, személyes vagyonuk védett.</p>
+<p><strong>Kérdés:</strong> Milyen következményei lehetnek egy súlyos kártérítési igénynek egy egyéni vállalkozó esetében?<br />
+<strong>Válasz:</strong> A vállalkozó személyes vagyonát, például házát és megtakarításait is fel kell használni a kártérítés kifizetésére, ha a vállalkozás vagyona nem elegendő.</p>
+<hr />
+<h4>Az adózás: közvetlen és egyszerű, de terhelő</h4>
+<p>Az egyéni vállalkozó adózása közvetlenül kapcsolódik a vállalkozás és a vállalkozó személyének azonosságához. Az egyéni vállalkozó összes bevételét saját jövedelmeként kell deklarálnia az adóhatóság felé. Nincs szétválasztás a vállalkozás jövedelme és a vállalkozó személyes jövedelme között.</p>
+<p>Ez az adózási rendszer egyrészt egyszerű – a vállalkozó egyetlen adóbevallásban számol el minden bevételével és költségével. Másrészt azonban azt jelenti, hogy a vállalkozó a teljes nyereségre személyi jövedelemadót (szja) kell, hogy fizessen, valamint szociális hozzájárulási adót és egyéb járulékokat. Egy társaságban ezzel szemben a társaság először fizet társasági adót a nyereségből, majd a tagok csak az osztalékra fizetnek adót – amely gyakran kedvezőbb adózási kezelést jelent.</p>
+<p>Az egyéni vállalkozó azonban kedvezményt élvezhet az úgynevezett "szja-kedvezmény" formájában, amely csökkenti az adózási terhet bizonyos feltételek mellett. Azonban még ezzel a kedvezménnyel is az egyéni vállalkozás adózása általában terhelőbb, mint egy kft.-é.</p>
+<p><figure class="diagram" data-diagram-index="3"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0nJiH034NxESLNMjWBf40BKbee66r5OxHMDfbX8cMyaJAtu0WfKqVY0XRt8fk5eO7MVdxVzZuAzN9-yuQ3D3AYgEfHvz1WqCbxygvBkXIWYEgG6QjJ7odgL6yTQqnrm6vtX-A11vs5VO4IbdtB4Q_VfSpS7tKvaUXo5PHuJYtX1krgFNkTNUUClQAF8_SSTTwmtzG6j3f-84jrvox0Kqn25u7PIl-aPMfpcD09es_gavJuw_OjAkaK2Ku_qi3YETo-14XU1nnPra4u5lbyZta40mMpvt1S7_m5" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan történik az egyéni vállalkozó adózása a vállalkozás jövedelmével kapcsolatban?<br />
+<strong>Válasz:</strong> Az egyéni vállalkozó a vállalkozás összes bevételét saját jövedelmeként adóztatja, nincs különválasztás a vállalkozás és a személyes jövedelem között.</p>
+<p><strong>Kérdés:</strong> Milyen adókat kell fizetnie az egyéni vállalkozónak a nyereség után?<br />
+<strong>Válasz:</strong> Személyi jövedelemadót (szja), szociális hozzájárulási adót és egyéb járulékokat.</p>
+<p><strong>Kérdés:</strong> Miben különbözik az egyéni vállalkozó és a társaság adózása?<br />
+<strong>Válasz:</strong> A társaság először társasági adót fizet a nyereség után, majd a tagok az osztalék után adóznak, míg az egyéni vállalkozó közvetlenül a teljes nyereség után adózik.</p>
+<hr />
+<h4>Az előnyök: egyszerűség, gyorsaság, függetlenség</h4>
+<p>Az egyéni vállalkozás számos előnnyel rendelkezik, amelyek magyarázzák, miért marad népszerű a kisvállalkozások körében.</p>
+<p>Először is, az alapítás rendkívül egyszerű és gyors. Csupán egy regisztrációs eljárásra van szükség az illetékes cégbíróságnál. Nincs szükség alapító okiratra, társasági szerződésre, vagy bonyolult jogi dokumentációra. Az eljárás néhány nap alatt lezárható, és az alapítási költségek minimálisak.</p>
+<p>Másodszor, a működtetés nem igényel bonyolult adminisztrációt. Az egyéni vállalkozónak nem kell igazgatósági üléseket tartania, nem kell felügyelőbizottsági jelentéseket készítenie, és nem kell a tagok közötti vitákat rendeznie. A napi működés egyszerű és rugalmas.</p>
+<p>Harmadszor, az egyéni vállalkozó teljes függetlenséggel hozhatja meg az üzleti döntéseket. Nincs szükség másokkal való konzultációra vagy jóváhagyásra. Ez a gyorsaság és rugalmasság különösen értékes a gyorsan változó piaci körülmények között.</p>
+<p>Negyedszor, az összes nyereség az egyéni vállalkozó tulajdona. Nincs szükség osztalékfizetésre vagy más tagok megelégedésére. Ez az anyagi motiváció erős ösztönzőként működik az egyéni vállalkozók számára.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen előnyei vannak az egyéni vállalkozás alapításának?<br />
+<strong>Válasz:</strong> Az alapítás egyszerű és gyors, csak egy regisztrációs eljárás szükséges, nincs szükség bonyolult jogi dokumentumokra.</p>
+<p><strong>Kérdés:</strong> Miért könnyű az egyéni vállalkozás működtetése?<br />
+<strong>Válasz:</strong> Nincs szükség igazgatósági ülésekre, felügyelőbizottsági jelentésekre vagy tagok közötti viták rendezésére, így az adminisztráció egyszerű.</p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja az egyéni vállalkozó függetlensége az üzleti döntéseket?<br />
+<strong>Válasz:</strong> Az egyéni vállalkozó teljesen önállóan hozhat döntéseket, nincs szükség mások jóváhagyására, ami gyors és rugalmas működést tesz lehetővé.</p>
+<hr />
+<h4>A hátrányok: korlátlan felelősség, tőkebevonás nehézsége, adózási terhelés</h4>
+<p>Az előnyök mellett azonban az egyéni vállalkozásnak jelentős hátrányai is vannak.</p>
+<p>Az első és legfontosabb hátrány a korlátlan felelősség, amelyet már részletesen tárgyaltunk. Ez a vállalkozót és családját súlyos pénzügyi kockázatnak teszi ki.</p>
+<p>A második hátrány a tőkebevonás nehézsége. Az egyéni vállalkozó nem tudja a vállalkozást társaknak vagy befektetőknek értékesíteni anélkül, hogy a vállalkozás jogi formáját megváltoztatná. Ez azt jelenti, hogy az egyéni vállalkozás nehezen tud növekedni és fejlődni, ha további tőkére van szükség.</p>
+<p>A harmadik hátrány az adózási terhelés. Ahogyan már említettük, az egyéni vállalkozó adózása általában terhelőbb, mint egy társaságé.</p>
+<p>A negyedik hátrány a vállalkozó személyének függősége. Ha az egyéni vállalkozó megbetegszik, meghal, vagy más okból nem tud dolgozni, a vállalkozás működése veszélybe kerül. Nincs szervezeti kontinuitás, ahogyan az egy társaságban lenne.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az egyéni vállalkozás legnagyobb pénzügyi kockázata?<br />
+<strong>Válasz:</strong> A korlátlan felelősség, amely miatt a vállalkozó személyes vagyona is veszélybe kerülhet.</p>
+<p><strong>Kérdés:</strong> Miért nehéz tőkét bevonni egyéni vállalkozás esetén?<br />
+<strong>Válasz:</strong> Mert az egyéni vállalkozó nem tud társaknak vagy befektetőknek értékesíteni anélkül, hogy megváltoztatná a vállalkozás jogi formáját.</p>
+<p><strong>Kérdés:</strong> Milyen problémát okozhat a vállalkozó személyének függősége?<br />
+<strong>Válasz:</strong> Ha a vállalkozó megbetegszik vagy nem tud dolgozni, a vállalkozás működése veszélybe kerül, nincs szervezeti kontinuitás.</p>
+<hr />
+<h4>Az egyéni vállalkozások szerepe a piacgazdaságban</h4>
+<p>Az egyéni vállalkozások rendkívül fontos szerepet játszanak a modern piacgazdaságban. Ezek a szervezetek képezik a gazdaság rugalmas és dinamikus részét. Az egyéni vállalkozók gyorsan reagálnak a piaci lehetőségekre, új termékeket és szolgáltatásokat hoznak létre, és munkahelyeket teremtenek.</p>
+<p>Az egyéni vállalkozások a gazdaság "kísérletezési laboratóriumai". Sok olyan ötlet és üzleti modell, amely később nagyobb vállalattá fejlődik, az egyéni vállalkozásokból indul ki. Az egyéni vállalkozók gyakran innovatívak és kockázatvállalók, akik hajlandók új utakat kipróbálni.</p>
+<p>Statisztikailag az egyéni vállalkozások a gazdaság jelentős részét képezik. Magyarországon az összes vállalkozás több mint fele egyéni vállalkozás. Ezek a szervezetek különösen fontosak a vidéki gazdaságban és az olyan szektorokban, mint a kereskedelem, a szolgáltatások, az építőipar és a mezőgazdaság.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen szerepet töltenek be az egyéni vállalkozások a piacgazdaságban?<br />
+<strong>Válasz:</strong> Rugalmas és dinamikus részét képezik a gazdaságnak, gyorsan reagálnak a piaci lehetőségekre, és munkahelyeket teremtenek.</p>
+<p><strong>Kérdés:</strong> Miért nevezik az egyéni vállalkozásokat a gazdaság "kísérletezési laboratóriumainak"?<br />
+<strong>Válasz:</strong> Mert sok új ötlet és üzleti modell innen indul ki, az egyéni vállalkozók innovatívak és kockázatvállalók.</p>
+<p><strong>Kérdés:</strong> Mekkora az egyéni vállalkozások aránya Magyarországon az összes vállalkozáshoz képest?<br />
+<strong>Válasz:</strong> Több mint az összes vállalkozás fele egyéni vállalkozás.</p>
+<hr />
+<h4>Az összehasonlítás más társasági formákkal</h4>
+<p>Az egyéni vállalkozás és a társaságok közötti különbségek alapvetően a felelősség, a tőkebevonás és a szervezeti komplexitás terén mutatkoznak meg.</p>
+<p>A közkereseti társaság (kkt.) és a betéti társaság (bt.) lehetővé teszik a közös vállalkozást, de a felelősség továbbra is jelentős. A kkt.-ben minden tag korlátlanul felel; a bt.-ben legalább egy tag korlátlanul felel. Ezek a formák az egyéni vállalkozásnál összetettebb szervezeti struktúrát igényelnek, de lehetővé teszik a közös döntéshozatalt és a tőke megosztását.</p>
+<p>A korlátolt felelősségű társaság (kft.) a kisvállalkozások számára ideális kompromisszum. A kft.-ben a tagok csak a befektetett törzsbetégyük erejéig felelnek, ami jelentős védelmet nyújt. Ugyanakkor a kft. működtetése összetettebb, mint az egyéni vállalkozásé, és az adózás is eltérő. A kft. azonban lehetővé teszi a tőkebevonást és a vállalkozás értékesítését.</p>
+<p>A részvénytársaság (rt.) a nagyobb vállalatok formája. Az rt.-ben a részvényesek nem felelnek a vállalat kötelezettségeiért, és a tőkebevonás szinte korlátlan. Az rt. azonban jelentős szervezeti és szabályozási komplexitást igényel, és az alapítási és működtetési költségek magasak.</p>
+<p>Az egyéni vállalkozás és a kft. közötti választás gyakran a vállalkozás mérete és a kockázat szintje alapján történik. Egy kis, alacsony kockázatú vállalkozás (például egy tanácsadó vagy egy kiskereskedő) számára az egyéni vállalkozás megfelelő lehet. Egy nagyobb vagy magasabb kockázatú vállalkozás (például egy szállítási vagy építési vállalkozás) számára a kft. jobb választás lehet.</p>
+<p><figure class="diagram" data-diagram-index="4"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZPAnReD038PtdiBAr0xf0sIe8YIw87L04LENepMKSDn5PnULUui-0YDZbhx0YVVgWGffeYhAPlc-t_vjtvPO6FwePO2AIsvX5HMjwrK9ZUka5BBIrdMq0a4GfGiKkszReK52Be5TPqYGwmgugof-k9_eEDujU8Zi-Wiocy7mnCNQIDUnbWmvIfJ35v7hY-5utYDVUZoTj8dhoJRUUlkNDJEQx88WIc6zVXoTmGRyd6JH3CSiWp5eq2A_g5yBKgWp2xCsl2AT74WiaA2wNiNxzcLYNHyaVkA_1YvtC4kJKVaiYlOMJQ0q8vYoU6VG-NX0WDJVLP3rIo8GKXpsOkEpwoc_t1jgrnjad5vY_LgvpWhsBKl5U_GxVuEnTB3raVyyFm00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen felelősségi különbségek vannak a kkt., bt. és az egyéni vállalkozás között?<br />
+<strong>Válasz:</strong> A kkt.-ben minden tag korlátlanul felel, a bt.-ben legalább egy tag korlátlanul felel, az egyéni vállalkozó pedig teljesen korlátlanul felel.</p>
+<p><strong>Kérdés:</strong> Miért tekinthető a kft. kompromisszumnak a kisvállalkozások számára?<br />
+<strong>Válasz:</strong> Mert a tagok felelőssége korlátozott a befektetett tőkéjükre, ugyanakkor a működtetés összetettebb, és lehetővé teszi a tőkebevonást.</p>
+<p><strong>Kérdés:</strong> Milyen tényezők alapján választanak az egyéni vállalkozás és a kft. között?<br />
+<strong>Válasz:</strong> A vállalkozás mérete és a kockázat szintje alapján; kis, alacsony kockázatú vállalkozásnak az egyéni vállalkozás, nagyobb vagy kockázatosabb vállalkozásnak a kft. lehet megfelelőbb.</p>
+<hr />
+<h4>Összegzés</h4>
+<p>Az egyéni vállalkozás a legegyszerűbb és legösztönösebb vállalkozási forma, amely teljes függetlenséget és gyors döntéshozatalt biztosít. Azonban a korlátlan felelősség és az adózási terhelés jelentős hátrányai. Az egyéni vállalkozások fontos szerepet játszanak a piacgazdaságban, különösen a kisvállalkozások és az innovatív vállalkozások körében. A társaságokhoz képest az egyéni vállalkozás egyszerűbb, de kockázatosabb, és kevésbé alkalmas a nagyobb vállalkozások számára.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen előnyöket és hátrányokat foglal össze az egyéni vállalkozás?<br />
+<strong>Válasz:</strong> Előnyei a egyszerűség, függetlenség és gyors döntéshozatal, hátrányai a korlátlan felelősség és az adózási terhelés.</p>
+<p><strong>Kérdés:</strong> Milyen szerepet töltenek be az egyéni vállalkozások a gazdaságban?<br />
+<strong>Válasz:</strong> Fontosak a kisvállalkozások és innovatív vállalkozások körében, dinamikus és rugalmas részét képezik a piacgazdaságnak.</p>
+<p><strong>Kérdés:</strong> Miért nem alkalmas az egyéni vállalkozás nagyobb vállalkozások számára?<br />
+<strong>Válasz:</strong> Mert kockázatosabb a korlátlan felelősség miatt, és nehezebb tőkét bevonni, valamint nincs szervezeti kontinuitás.</p>
+<h3>Társaságok és részvénytársaságok összehasonlítása: tőkebefektetés, tulajdonlás…</h3>
+<p>Az előző fejezetekben megismerkedtünk az egyéni vállalkozás jellegzetességeivel és a társaságok alapvető kategóriáival. Most azonban egy mélyebb elemzésre van szükség: meg kell értenünk, hogy a különböző társasági formák – különösen a részvénytársaság – miként különböznek egymástól, és hogy ezek a különbségek milyen gyakorlati következményekkel járnak a vállalkozók és befektetők számára. Ez a fejezet az összes társasági forma közötti összehasonlítást végzi el, különös tekintettel a részvénytársaságra, amely a modern nagyvállalatok szívében áll.</p>
+<h4>A társaságok közötti alapvető különbségek: a felelősség és a tőke</h4>
+<p>Ahhoz, hogy megértsük a társaságok közötti különbségeket, egy központi kérdésből kell kiindulnunk: <strong>ki felel a társaság adósságaiért, és hogyan?</strong> Ez a kérdés alapvetően meghatározza a vállalkozó és a befektető kockázatát, valamint a vállalkozás finanszírozási lehetőségeit.</p>
+<p>A közkereseti társaság (kkt.) és a betéti társaság (bt.) esetében a válasz egyértelmű: a tagok személyesen és korlátlanul felelnek. A kkt.-ben minden tag egyetemlegesen felel a társaság minden adósságáért – ez azt jelenti, hogy a hitelezők bármelyik tagot követelhetik az egész összegre. A bt.-ben pedig legalább egy közkereseti tag korlátlanul felel, míg a betéti tagok csak a betégyük erejéig. Ez a felelősségi rendszer azt jelenti, hogy ezekben a társaságokban a tagok személyes vagyona közvetlenül veszélybe kerül, ha a társaság adósságba kerül.</p>
+<p>Ezzel szemben a korlátolt felelősségű társaság (kft.) és a részvénytársaság (rt.) egy teljesen eltérő logikát követ. Ezekben a társaságokban a tagok vagy részvényesek <strong>csak a befektetett tőkéjük erejéig felelnek</strong>. Ez azt jelenti, hogy ha egy kft.-be 1 millió forintot fektetnek be, és a kft. 100 millió forintos adósságot halmoz fel, a tag csak az 1 millió forintját veszítheti el – személyes háza, autója, megtakarításai teljesen védett. Ez az abszolút különbség a felelősség terén az, amely a kft. és rt. alapvető vonzerejét magyarázza.</p>
+<p><figure class="diagram" data-diagram-index="5"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/hPAnRSGm34LxJS45lC0LmS556dT65j0vjE1GjW692N0-P8WRmQKMS9MEkBqYAN7E3bAcbFZ-9p-besVj-BMtYZks28zeqTwktaim7P1yM5c6KpeXWGQMsNdjPOx5TdIzp1IXPPA5MQd6Qk-X8eQB0YZWIPkH3k0dx2NOCteSG887D6Tax2sQVDL-zqJAgcfiIEP9ym5eT5PcjdfGxwjzkRfNiI-XYnRS0MkpnNyyq-IPBf4bhE2s6bETSWsYruk4pjnxLUslA3jXupLbTOl4CH0pyErAsUBl8AFbktczUjTn9zERX25jwD-Qf6SeYeUqh-qJx3TJVZ4fvrQ_Xr8rKNM2t6RORi-f8mxFyIjz0W00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miben különbözik a kkt. és a kft. felelősségi rendszere?<br />
+<strong>Válasz:</strong> A kkt.-ben a tagok személyesen és egyetemlegesen felelnek a társaság adósságaiért, míg a kft.-ben a tagok csak a befektetett tőkéjük erejéig felelnek.  </p>
+<p><strong>Kérdés:</strong> Ki felel a betéti társaság betéti tagjai közül a társaság adósságaiért?<br />
+<strong>Válasz:</strong> A betéti tagok csak a betétjük erejéig felelnek, a közkereseti tagok viszont korlátlanul.  </p>
+<p><strong>Kérdés:</strong> Miért vonzó a korlátolt felelősség a befektetők számára?<br />
+<strong>Válasz:</strong> Mert a befektetők személyes vagyona védett, és csak a befektetett tőkét veszíthetik el.</p>
+<hr />
+<h4>A jogi személyiség és a szervezeti függetlenség</h4>
+<p>A felelősség kérdésével szorosan kapcsolódik egy másik alapvető különbség: a <strong>jogi személyiség</strong> megléte vagy hiánya. Ez azt jelenti, hogy a szervezet önálló jogi alanyként működhet-e, vagy csak a tagok közvetítésével.</p>
+<p>A kkt. és bt. nem rendelkezik jogi személyiséggel. Ez azt jelenti, hogy ezekben a társaságokban a tagok közvetlenül felelnek a társaság kötelezettségeiért, és a társaság tulajdonában lévő vagyon valójában a tagok közös tulajdona. A szerződéseket a tagok kötik meg, és a tagok az, akik a bíróságon perlekedhetnek. Ez a rendszer az egyéni vállalkozáshoz hasonló logikát követ – a szervezet és a tagok között nincs éles jogi határvonal.</p>
+<p>Ezzel szemben a kft. és rt. <strong>jogi személyiséggel rendelkezik</strong>. Ez azt jelenti, hogy a társaság önálló jogi alanyként működik – saját nevében szerződéseket köthet, perlekedhet, és vagyona a társaság tulajdona, nem a tagok közös tulajdona. Ez az önállóság alapvetően megváltoztatja a működés logikáját. A kft. vagy rt. például saját nevében vehet fel hitelt, és a hitelezőnek csak a társaság vagyona áll rendelkezésére – a tagok személyes vagyona nem. Ez az önállóság az, amely a korlátolt felelősséget gyakorlatilag lehetővé teszi.</p>
+<p><figure class="diagram" data-diagram-index="6"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0xgW9144NpNiN5LDJSGCHGmK34lD2o6QUdMwpomVXm4Ix1S3RW1XhtvT3YPr3J-frJToXAEzqNpcYcZZ4EDeCSk8YLApE9bKMi16jsxAudIOMSjai9ZfICOL_lbMXDSksYXv5sMo31P8v_0xGnpVnIiFcucffpiY577Y-7FwxXle7XDB8WMmRVXpv7uqMWUqURLV1aZcyAwwGmUoZC7WuByZyDudad9F5ix-mcyzLi0EldEfr10lI_1LQmTR5IDcR8VbLdUmC0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen jogi státusszal rendelkezik a kkt. a társaság vagyonát és kötelezettségeit tekintve?<br />
+<strong>Válasz:</strong> A kkt. nem rendelkezik jogi személyiséggel, így a vagyon a tagok közös tulajdona, és a tagok közvetlenül felelnek a kötelezettségekért.  </p>
+<p><strong>Kérdés:</strong> Hogyan változtatja meg a jogi személyiség megléte a társaság működését?<br />
+<strong>Válasz:</strong> A társaság önálló jogi alanyként működik, saját nevében köthet szerződéseket és perelhet, így a tagok személyes vagyona védett.  </p>
+<p><strong>Kérdés:</strong> Miért fontos a jogi személyiség megléte a korlátolt felelősség szempontjából?<br />
+<strong>Válasz:</strong> Mert a jogi személyiség biztosítja, hogy a társaság vagyona elkülönüljön a tagok vagyonától, így a tagok csak a befektetett tőkéjük erejéig felelnek.</p>
+<hr />
+<h4>A tőkebefektetés és a tulajdonosi szerkezet</h4>
+<p>A tőkebefektetés kérdésében is jelentős különbségek vannak a társasági formák között. A kkt. és bt. esetében a tagok személyes vagyonukból finanszíroznak, és a tőke megosztása a tagok között történik. A kft.-ben a tagok törzsbetétet fizetnek be, amely a társaság alapvagyonát képezi. A részvénytársaságban pedig a részvényesek részvényt vásárolnak, amely a társaság alapvagyonát képezi.</p>
+<p>Ez a különbség azonban nem csupán formális. A részvénytársaságban a részvények szabadon kereskedhetők (legalábbis az nyrt. esetében), és a részvényes bármikor eladhatja a részvényét anélkül, hogy a társaság működésében közvetlenül részt kellene vennie. A kft.-ben azonban a tagok törzsbetétje nem szabadon kereskedelhető – az új tag felvétele vagy a meglévő tag kilépése a többi tag jóváhagyásával történik. Ez a különbség alapvetően meghatározza a tőkebevonás lehetőségeit.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen formában történik a tőkebefektetés a kft.-ben?<br />
+<strong>Válasz:</strong> A tagok törzsbetétet fizetnek be, amely a társaság alapvagyonát képezi.  </p>
+<p><strong>Kérdés:</strong> Hogyan különbözik a részvények kereskedhetősége az nyrt. és a kft. esetében?<br />
+<strong>Válasz:</strong> Az nyrt. részvényei szabadon kereskedhetők a nyilvános piacon, míg a kft. törzsbetétje nem szabadon átruházható, a tagok jóváhagyása szükséges.  </p>
+<p><strong>Kérdés:</strong> Mi az előnye a részvénytársaság részvényeinek szabad kereskedhetőségének?<br />
+<strong>Válasz:</strong> Lehetővé teszi a tőke gyors és széles körű bevonását, valamint a részvényesek számára a befektetésük könnyű likvidálását.</p>
+<hr />
+<h4>A tulajdonlás és az irányítás szétválasztása</h4>
+<p>Az egyik legfontosabb különbség a részvénytársaság és a kisebb társaságok között az, hogy a részvénytársaságban az <strong>irányítás és a tulajdonlás szétválik</strong>. A részvénytársaságban a részvényesek (tulajdonosok) nem közvetlenül irányítják a vállalatot. Helyette egy igazgatóság vagy felügyelőbizottság felügyeli a menedzsmentet, amely a napi működésért felel. Ez a szétválasztás lehetővé teszi, hogy a vállalat nagyobb legyen és összetettebb legyen, mint amit egy személyesen irányított szervezet lehetne.</p>
+<p>A kft.-ben azonban ez a szétválasztás nem olyan éles. A kft. tagjai gyakran közvetlenül részt vesznek az irányításban, vagy legalábbis közvetlenül befolyásolják az irányítási döntéseket. A kft. alapító okirata általában szabályozza, hogy a tagok hogyan vesznek részt az irányításban, és milyen döntésekhez szükséges az összes tag vagy a tagok többségének jóváhagyása.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan valósul meg az irányítás és tulajdonlás szétválasztása a részvénytársaságban?<br />
+<strong>Válasz:</strong> A részvényesek nem közvetlenül irányítanak, hanem az igazgatóság és felügyelőbizottság végzi az irányítást és felügyeletet.  </p>
+<p><strong>Kérdés:</strong> Miben különbözik az irányítás a kft.-ben a részvénytársasághoz képest?<br />
+<strong>Válasz:</strong> A kft. tagjai gyakran közvetlenül részt vesznek az irányításban, míg az rt.-ben az irányítás professzionális menedzsment kezében van.  </p>
+<p><strong>Kérdés:</strong> Miért előnyös a tulajdonlás és irányítás szétválasztása nagyvállalatok esetében?<br />
+<strong>Válasz:</strong> Lehetővé teszi a vállalat összetettebb működését és professzionális menedzsment alkalmazását, amely nem feltétlenül azonos a tulajdonosokkal.</p>
+<hr />
+<h4>A részvénytársaság: a zártkörű és nyilvános formák</h4>
+<p>A magyar jog két típusú részvénytársaságot ismer: a <strong>zártkörű részvénytársaságot (zrt.)</strong> és a <strong>nyilvánosan működő részvénytársaságot (nyrt.)</strong>. Ez a különbség alapvetően meghatározza a tőkebevonás lehetőségeit és a szabályozás szigorúságát.</p>
+<p>A zártkörű részvénytársaság (zrt.) részvényei nem kerülhetnek nyilvános forgalomba. Ez azt jelenti, hogy a részvények csak a meglévő részvényesek között cserélhetők, vagy az igazgatóság jóváhagyásával új részvényes léphet be. Ez a korlátozás azt jelenti, hogy a zrt. nem tudja a részvényeit a nyilvános piacon értékesíteni, és így nem tudja a széles körű befektetőktől tőkét gyűjteni. Azonban ez a korlátozás azt is jelenti, hogy a zrt. kevésbé szigorú szabályozásnak van kitéve, mint az nyrt.</p>
+<p>A nyilvánosan működő részvénytársaság (nyrt.) részvényei viszont szabadon kereskedhetők a tőzsdén vagy más nyilvános piacokon. Ez azt jelenti, hogy az nyrt. képes a széles körű befektetőktől tőkét gyűjteni, és a részvényesek bármikor eladhatják a részvényeiket. Ez a nyitottság azonban szigorúbb szabályozást igényel – az nyrt.-ket részletesebb beszámolási és nyilvánosságra vonatkozó követelmények terhelik, hogy megvédjék a befektetőket.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miben különbözik a zrt. és az nyrt. részvényeinek forgalmazhatósága?<br />
+<strong>Válasz:</strong> A zrt. részvényei nem kerülhetnek nyilvános forgalomba, míg az nyrt. részvényei szabadon kereskedhetők a tőzsdén.  </p>
+<p><strong>Kérdés:</strong> Milyen szabályozási különbségek vannak a zrt. és az nyrt. között?<br />
+<strong>Válasz:</strong> Az nyrt.-re szigorúbb beszámolási és nyilvánossági követelmények vonatkoznak, míg a zrt. kevésbé szigorú szabályozás alá esik.  </p>
+<p><strong>Kérdés:</strong> Miért előnyös az nyrt. számára a nyilvános részvénykibocsátás?<br />
+<strong>Válasz:</strong> Mert így széles körű befektetőktől tud tőkét bevonni, ami gyors növekedést tesz lehetővé.</p>
+<hr />
+<h4>A tőkeemelés és a finanszírozási lehetőségek</h4>
+<p>A tőkeemelés kérdésében a részvénytársaság alapvetően eltér a kisebb társaságoktól. A kkt., bt. és kft. esetében a tőkeemelés általában a meglévő tagok közötti megállapodáson alapul, vagy új tagok felvételét igényli. Ez a folyamat viszonylag egyszerű, de korlátozott – a tőke növelése csak a tagok közötti megállapodás útján lehetséges.</p>
+<p>A részvénytársaságban azonban a tőkeemelés egy sokkal rugalmasabb és nagyobb léptékű folyamat. Az nyrt. új részvényeket bocsáthat ki és értékesíthet a nyilvános piacon. Ez az úgynevezett <strong>nyilvános részvénykibocsátás (IPO – Initial Public Offering)</strong> vagy <strong>további részvénykibocsátás (seasoned equity offering)</strong> lehetővé teszi, hogy a vállalat hatalmas mennyiségű tőkét gyűjtsön össze számos befektető közreműködésével. Ez a lehetőség az, amely lehetővé teszi, hogy a nagyvállalatok gyorsan és jelentős mértékben növekedjenek.</p>
+<p>A zrt. azonban nem tudja ezt a lehetőséget kihasználni. A zrt. tőkeemelése csak a meglévő részvényesek közötti megállapodáson alapul, vagy új részvényes felvételét igényli az igazgatóság jóváhagyásával. Ez a korlátozás azt jelenti, hogy a zrt. nem tudja a széles körű befektetőktől tőkét gyűjteni, és így a növekedési lehetőségei korlátozottak.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan történik a tőkeemelés a kft.-ben?<br />
+<strong>Válasz:</strong> A tőkeemelés a meglévő tagok közötti megállapodáson vagy új tagok felvételén alapul, és a tagok jóváhagyása szükséges.  </p>
+<p><strong>Kérdés:</strong> Mi az IPO, és mely társasági forma használja?<br />
+<strong>Válasz:</strong> Az IPO (Initial Public Offering) a nyilvános részvénykibocsátás, amelyet az nyrt. használ a tőke bevonására a nyilvános piacon.  </p>
+<p><strong>Kérdés:</strong> Miért nem tud a zrt. nyilvános részvénykibocsátást végezni?<br />
+<strong>Válasz:</strong> Mert a zrt. részvényei nem kerülhetnek nyilvános forgalomba, és a tőkeemelés csak a meglévő részvényesek közötti megállapodáson alapul.</p>
+<hr />
+<h4>A menedzsment és az irányítási felelősség</h4>
+<p>A menedzsment és az irányítási felelősség kérdésében is jelentős különbségek vannak. A kkt. és bt. esetében az irányítást általában a tagok közvetlenül végzik, vagy a tagok által kijelölt képviselők. Az irányítási felelősség közvetlenül a tagokon nyugszik.</p>
+<p>A kft.-ben az irányítás általában egy vagy több ügyvezető által történik, akiket a tagok választanak meg. Az ügyvezető felelős a napi működésért, de az alapvető döntésekhez (például a tőkeemeléshez vagy az alapító okirat módosításához) a tagok jóváhagyása szükséges.</p>
+<p>A részvénytársaságban azonban az irányítási szerkezet sokkal összetettebb. Az nyrt. esetében általában egy igazgatóság és egy felügyelőbizottság működik. Az igazgatóság felelős a napi működésért, míg a felügyelőbizottság felügyeli az igazgatóságot. A részvényesek az éves közgyűlésen választják meg az igazgatóság és a felügyelőbizottság tagjait, de a napi irányítás az igazgatóságra hárul. Ez a szétválasztás az, amely lehetővé teszi, hogy a nagy vállalatok professzionális menedzsmenttel működjenek, amely nem feltétlenül azonos a tulajdonosokkal.</p>
+<p>Az irányítási felelősség kérdésében is különbségek vannak. A kkt. és bt. tagjai közvetlenül felelnek az irányítási döntésekért. A kft. ügyvezetője felelős az ügyvezető által hozott döntésekért. Az rt. igazgatóságának tagjai pedig felelősek az igazgatóság által hozott döntésekért, és ez a felelősség szigorúbb, mint a kft. ügyvezetőjének felelőssége, mivel az rt. nagyobb és összetettebb szervezet.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Ki felel az irányításért a kkt.-ben?<br />
+<strong>Válasz:</strong> A tagok közvetlenül vagy általuk kijelölt képviselők felelnek az irányításért.  </p>
+<p><strong>Kérdés:</strong> Milyen irányítási szervek működnek általában az nyrt.-ben?<br />
+<strong>Válasz:</strong> Igazgatóság és felügyelőbizottság, ahol az igazgatóság a napi működésért, a felügyelőbizottság pedig az igazgatóság felügyeletéért felel.  </p>
+<p><strong>Kérdés:</strong> Hogyan különbözik az irányítási felelősség a kft. és az rt. között?<br />
+<strong>Válasz:</strong> Az rt. igazgatóságának tagjai szigorúbb felelősséggel tartoznak, mivel nagyobb és összetettebb szervezetet irányítanak, mint a kft. ügyvezetője.</p>
+<hr />
+<h4>A korlátolt és korlátlan felelősség gyakorlati következményei</h4>
+<p>A korlátolt és korlátlan felelősség közötti különbség gyakorlati szempontból rendkívül fontos. A korlátlan felelősség azt jelenti, hogy a vállalkozó személyes vagyona közvetlenül veszélybe kerül, ha a vállalat adósságba kerül. Ez a kockázat különösen magas a kkt. és bt. esetében, ahol a tagok személyesen és egyetemlegesen felelnek.</p>
+<p>A korlátolt felelősség azonban azt jelenti, hogy a befektető személyes vagyona védett. Ez a védelem az, amely a kft. és rt. alapvető vonzerejét magyarázza. A befektető tudja, hogy a legrosszabb esetben is csak a befektetett tőkét veszítheti el – személyes házát, autóját, megtakarításait nem.</p>
+<p>Ez a különbség alapvetően meghatározza a finanszírozási lehetőségeket is. A bankok és más hitelezők sokkal szívesebben nyújtanak kölcsönt egy kft.-nek vagy rt.-nek, mint egy kkt.-nek vagy bt.-nek, mivel a korlátolt felelősség azt jelenti, hogy a hitelezőnek csak a társaság vagyona áll rendelkezésére, és nem számíthat a tagok személyes vagyonára.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen kockázattal jár a korlátlan felelősség a vállalkozó személyes vagyonára nézve?<br />
+<strong>Válasz:</strong> A vállalkozó személyes vagyona közvetlenül veszélybe kerülhet a társaság adósságai miatt.  </p>
+<p><strong>Kérdés:</strong> Miért kedvezőbb a korlátolt felelősség a hitelezők számára?<br />
+<strong>Válasz:</strong> Mert a hitelező csak a társaság vagyonára számíthat, így a kockázat jobban átlátható és kezelhető.  </p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja a felelősség típusa a finanszírozási lehetőségeket?<br />
+<strong>Válasz:</strong> A korlátolt felelősségű társaságok könnyebben jutnak hitelhez, mert a hitelezők csak a társaság vagyonára támaszkodnak.</p>
+<hr />
+<h4>Az adózás és az egyéb költségek</h4>
+<p>Az adózás terén is jelentős különbségek vannak. A kkt. és bt. esetében az adózás a tagok szintjén történik – a tagok személyesen fizetik az adót a jövedelmükre. A kft. és rt. esetében azonban a társaság szintjén történik az adózás – a társaság fizet társasági adót a nyereségből, majd a tagok vagy részvényesek csak az osztalékra fizetnek adót.</p>
+<p>Ez az adózási különbség gyakran azt jelenti, hogy a kft. és rt. adózása kedvezőbb, mint a kkt. vagy bt. adózása, mivel az osztalék adózása gyakran kedvezőbb, mint a teljes nyereség adózása. Azonban ez az előny függ az adózási törvények konkrét szabályaitól, és nem mindig igaz.</p>
+<p>Az alapítási és működtetési költségek terén is különbségek vannak. A kkt. és bt. alapítása viszonylag egyszerű és olcsó. A kft. alapítása már összetettebb és drágább, mivel szükséges egy alapító okirat és egy cégbírósági bejegyzés. Az rt. alapítása pedig a legösszetettebb és legdrágább, mivel szükséges egy alapító okirat, egy cégbírósági bejegyzés, és az nyrt. esetében még szigorúbb szabályozási követelmények is vannak.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hol történik az adózás a kkt. és bt. esetében?<br />
+<strong>Válasz:</strong> A tagok szintjén, személyesen fizetik az adót a jövedelmük után.  </p>
+<p><strong>Kérdés:</strong> Milyen adózási előnye lehet a kft.-nek és rt.-nek a kkt.-hez képest?<br />
+<strong>Válasz:</strong> A társaság szintjén fizetnek társasági adót, az osztalék adózása pedig gyakran kedvezőbb, mint a teljes nyereség adózása.  </p>
+<p><strong>Kérdés:</strong> Hogyan különböznek az alapítási költségek a társasági formák között?<br />
+<strong>Válasz:</strong> A kkt. és bt. alapítása olcsóbb és egyszerűbb, míg a kft. és különösen az rt. alapítása drágább és összetettebb.</p>
+<hr />
+<h4>Az összehasonlítás összefoglalása</h4>
+<p>Az alábbi táblázat összefoglalja a társasági formák közötti legfontosabb különbségeket:</p>
+<table>
+<thead>
+<tr>
+<th>Jellemző</th>
+<th>kkt.</th>
+<th>bt.</th>
+<th>kft.</th>
+<th>zrt.</th>
+<th>nyrt.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Felelősség</td>
+<td>Korlátlan</td>
+<td>Vegyes</td>
+<td>Korlátolt</td>
+<td>Korlátolt</td>
+<td>Korlátolt</td>
+</tr>
+<tr>
+<td>Jogi személyiség</td>
+<td>Nincs</td>
+<td>Nincs</td>
+<td>Van</td>
+<td>Van</td>
+<td>Van</td>
+</tr>
+<tr>
+<td>Tőkebevonás</td>
+<td>Nehéz</td>
+<td>Nehéz</td>
+<td>Közepes</td>
+<td>Közepes</td>
+<td>Könnyű</td>
+</tr>
+<tr>
+<td>Irányítás</td>
+<td>Tagok</td>
+<td>Tagok</td>
+<td>Ügyvezető</td>
+<td>Igazgatóság</td>
+<td>Igazgatóság</td>
+</tr>
+<tr>
+<td>Nyilvános kereskedés</td>
+<td>Nem</td>
+<td>Nem</td>
+<td>Nem</td>
+<td>Nem</td>
+<td>Igen</td>
+</tr>
+<tr>
+<td>Alapítási költség</td>
+<td>Alacsony</td>
+<td>Alacsony</td>
+<td>Közepes</td>
+<td>Magas</td>
+<td>Nagyon magas</td>
+</tr>
+</tbody>
+</table>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mely társasági formák rendelkeznek jogi személyiséggel?<br />
+<strong>Válasz:</strong> A kft., zrt. és nyrt. rendelkeznek jogi személyiséggel.  </p>
+<p><strong>Kérdés:</strong> Mely társasági forma esetében a legkönnyebb a tőkebevonás?<br />
+<strong>Válasz:</strong> Az nyrt.-nél, mivel részvényei nyilvánosan kereskedhetők.  </p>
+<p><strong>Kérdés:</strong> Mely társasági formákban személyesen felelnek a tagok az adósságokért?<br />
+<strong>Válasz:</strong> A kkt.-ben és a bt.-ben (a közkereseti tagok esetében).</p>
+<hr />
+<h4>A gyakorlati választás kritériumai</h4>
+<p>(Az eredeti szöveg ezen a ponton nem tartalmazott további információkat, így a gyakorlati választás kritériumainak részletezése a következő fejezet témája lehet.)</p>
+<p>A társasági forma kiválasztása tehát nem egyszerű döntés. Az alábbi kritériumok alapján lehet dönteni:</p>
+<p><strong>Méret és növekedési potenciál:</strong> Egy kis, helyi vállalkozás számára a kft. megfelelő lehet. Egy nagyobb, nemzetközi ambíciókkal rendelkező vállalat számára az rt. szükséges.</p>
+<p><strong>Tőkebevonás szükségessége:</strong> Ha a vállalat széles körű befektetőktől szeretne tőkét gyűjteni, az nyrt. szükséges. Ha csak a meglévő tagok közötti tőkemegosztás szükséges, a kft. vagy zrt. megfelelő.</p>
+<p><strong>Kockázat szintje:</strong> Ha a vállalat magas kockázatú tevékenységet végez (például szállítás vagy építés), a korlátolt felelősség (kft. vagy rt.) szükséges. Ha az alacsony kockázatú tevékenységet végez, a kkt. vagy bt. is megfelelő lehet.</p>
+<p><strong>Szabályozási terhelés:</strong> Ha a vállalat szeretné minimalizálni a szabályozási terhelést, a kft. jó választás. Ha a vállalat nyilvános befektetőkkel szeretne dolgozni, az nyrt. szükséges, még ha szigorúbb szabályozást is jelent.</p>
+<p><strong>Adózási terhelés:</strong> Az adózási terhelés függ az adózási törvények konkrét szabályaitól, és tanácsadóval érdemes konzultálni.</p>
+<p><figure class="diagram" data-diagram-index="7"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP8nRiCm34LtduBmr09DZr0aSv6fkG1jCwugMIea9e1zYnx1eyUYG8QYcv1xbR8J8qcx20BvFaL-QXaOFUyQax5YGx29lGyOObyhs3hV86YrZxt1q77i9MvHW_QAu-3Lha6LPMH5saA-bX0nn260ZOSzQQhahk3TCTbIIP4SCC2QX9f5c-E7feBspafr25tyqI4EDONn70KRfsdcdrsfOzyX2wiilqr8Yg84P-obmq8UR5qdPHKm-LSoqir8foIQTePNLVpwZrjLBil6Tc6nU89SR_aHxhGAoH23He_Lx_DBnYV4OjsU66J9fmccj6r7GEOS30NGyU2Fdr3GbZGJYnTNT7hm0RfHmbWxdGHTF31BgycuXcetBKPqPnCkjQEqmLgcqMVd_g8weKL2fU4oEDjUqIU_BasOkTcnMswULDNEn--Ya8LTx4HmiNT26MNvPS3gvWlaMROaMydd_0K0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen társasági forma ajánlott egy kis, helyi vállalkozás számára?<br />
+<strong>Válasz:</strong> A kft. (korlátolt felelősségű társaság) megfelelő választás.  </p>
+<p><strong>Kérdés:</strong> Melyik társasági forma szükséges széles körű tőkebevonáshoz?<br />
+<strong>Válasz:</strong> Az nyrt. (nyilvánosan működő részvénytársaság) szükséges.  </p>
+<p><strong>Kérdés:</strong> Milyen társasági formát ajánlunk magas kockázatú tevékenységhez?<br />
+<strong>Válasz:</strong> Kft. vagy rt., mert ezek korlátolt felelősséget biztosítanak.</p>
+<hr />
+<h4>Összegzés</h4>
+<p>A társaságok és részvénytársaságok közötti különbségek alapvetően a felelősség, a tőkebevonás és az irányítás terén mutatkoznak meg. A korlátlan felelősség (kkt., bt.) nagyobb kockázatot jelent a tagok számára, de egyszerűbb szervezeti struktúrát igényel. A korlátolt felelősség (kft., rt.) nagyobb védelmet nyújt a befektetőknek, de összetettebb szervezeti struktúrát igényel. A részvénytársaság – különösen az nyrt. – lehetővé teszi a széles körű tőkebevonást és a professzionális menedzsmentet, amely szükséges a nagyvállalatok számára. A társasági forma kiválasztása tehát alapvetően a vállalat méretétől, növekedési potenciáljától, kockázati szintjétől és finanszírozási szükségleteitől függ.</p>
+<p><figure class="diagram" data-diagram-index="8"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/jP8nRiCm34LtdO8Ny1MAe6k03aOlG3kqQqYM0f4DOBKzH8wWiKE7BXcw4hvNPQTPqcn59txmYuyIgGqBHdaUdP517C6ZviZ8cli1kX17pHRqn9pe2Jbufn-YcT6OrY4pRAt0Ym6em8ReD8j33nqvSlEHMT_xrQD-Ae0uVy8I3fH8rZmwR0jqAiMjrPnGpDk5VFzVu6rtHGvEVfFFRnOIeQQvebiz9TeJtwBNVuMFsEDDyiCKBsm_3UwWsGS6cO-M6Ze4NzQocliOEYhyOKcvWM4aJxl49Pmx5AiFKR-AmAOScK9QQakZPPjLzNfNXc-MCQsw5bF_oEKAncp8xyg7-GO0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen felelősségi formát jelent a kkt. és a bt.?<br />
+<strong>Válasz:</strong> Korlátlan felelősséget a tagok számára.  </p>
+<p><strong>Kérdés:</strong> Milyen előnyei vannak az nyrt.-nek a tőkebevonás szempontjából?<br />
+<strong>Válasz:</strong> Lehetővé teszi a széles körű tőkebevonást nyilvános befektetőktől.  </p>
+<p><strong>Kérdés:</strong> Milyen tényezők befolyásolják a társasági forma kiválasztását?<br />
+<strong>Válasz:</strong> A vállalat mérete, növekedési potenciálja, kockázati szintje és finanszírozási szükségletei.</p>
+<h3>Vállalatok alapítása és megszűnése: jogi aktusok, motivációk (egyéni és szervezeti)…</h3>
+<p>Amikor egy vállalkozó vagy egy csoport úgy dönt, hogy gazdasági tevékenységet kezd, vagy amikor egy meglévő vállalat végleg bezár, ezek az események nem csupán adminisztratív procedúrák. Ezek a gazdaság alapvető alkalmazkodási mechanizmusai, amelyek közvetlenül befolyásolják a munkahelyeket, a fogyasztókat és az egész gazdasági rendszert. Ez a fejezet azt vizsgálja, hogy miként és miért jönnek létre a vállalatok, milyen motivációk hajtják az alapítókat, és hogy milyen folyamatok vezetnek a vállalatok végső megszűnéséhez.</p>
+<h2>A vállalatalapítás mint jogi és gazdasági aktus</h2>
+<p>A vállalat alapítása nem egyetlen pillanat, hanem egy folyamat, amelyet az adott ország társasági törvényei szigorúan szabályoznak. Ez a szabályozás nem véletlenül ilyen részletes – a jog célja, hogy védje az alapítókat, a jövőbeli befektetőket és a hitelezőket egyaránt. Amikor valaki vállalat alapítására készül, az első lépés az, hogy megválasztja a megfelelő jogi formát – egyéni vállalkozás, kft., rt. vagy más forma. Ez a választás, ahogyan az előző fejezetekben láttuk, alapvetően meghatározza a felelősségi viszonyokat és a finanszírozási lehetőségeket.</p>
+<p>A vállalatalapítás azonban nem csak jogi kérdés. A gazdaságpolitika és a piac állapota is kritikus szerepet játszik. Ha a gazdaság recesszióban van, az emberek kevésbé merészek új vállalatok alapítására. Ha viszont a gazdaság virágzik, és új piacok nyílnak meg, az alapítások száma megemelkedik. Az állami gazdaságpolitika is befolyásolja ezt – az adókedvezmények, a támogatások és a szabályozás könnyítése vagy szigorítása mind-mind hatással van arra, hogy hányan merészkednek új vállalat alapítására.</p>
+<p><figure class="diagram" data-diagram-index="9"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0nRiCm34LtdOAZ3VG4zXAWGu4E7RkpDUq8egp0KWL4Mu-G8tZCqCc0Bq3aNgMD1XsA3Xp8h_z8_KDCEAKFpoRPn0IlCZCZOz8woLUIEK8V-8nUHo3N26-qzJeFB0iakOvdAhUBCsP7cUO7uK9HlPDrJ82Gxrpu1SiyoSAjQPx3O1a7y3JqnCItY-wSF8ApcmzZsPvZQsmFrHEM3jKxM72oJjjsIZMa8urGPJkfKgoh3K3p8cicbnMN_twhDSIHe9hedM8iLfRTynXbTOx6VqrZPtlJoATAti9ml-OKs2Rh48wu7miLTh8uwZ8LluNqe5dDFWoxNBUQLZYPW-8q_6y0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért fontos a jogi forma megválasztása vállalat alapításakor?<br />
+<strong>Válasz:</strong> Mert alapvetően meghatározza a felelősségi viszonyokat és a finanszírozási lehetőségeket.</p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja a gazdasági környezet a vállalatok alapítását?<br />
+<strong>Válasz:</strong> Recesszió idején kevesebben alapítanak vállalatot, míg gazdasági virágzáskor nő az alapítások száma.</p>
+<p><strong>Kérdés:</strong> Milyen állami eszközök hatnak a vállalatok alapításának számára?<br />
+<strong>Válasz:</strong> Az adókedvezmények, támogatások és a szabályozás könnyítése vagy szigorítása.</p>
+<h4>Az egyéni és szervezeti motivációk: miért alapítanak emberek vállalatokat?</h4>
+<p>A vállalatalapítás mögött sokféle motiváció húzódhat meg. Ezek a motivációk azonban nem csupán pszichológiai kérdések – alapvetően meghatározzák a vállalat jellegét és jövőjét.</p>
+<p>Az <strong>egyéni motivációk</strong> között az első és legnyilvánvalóbb a <strong>nyereségszerzés</strong>. Az emberek azért alapítanak vállalatokat, hogy pénzt keressenek. Ez azonban nem csupán a pénz szeretete – sokkal inkább az a vágy, hogy az ember saját munkájának gyümölcsét élvezze, és ne egy munkaadónak dolgozzon. Ez a motiváció különösen erős azok között, akik úgy érzik, hogy a munkaadójuk alatt nem keresnek elég pénzt, vagy hogy a munkaadó nem értékeli megfelelően a munkájukat.</p>
+<p>A második egyéni motiváció a <strong>pénzügyi függetlenség</strong>. Sokan azért alapítanak vállalatot, hogy ne kelljen egy munkaadótól függeniük. Ez a függetlenség nem csupán anyagi kérdés – az emberek azt szeretnék, hogy saját sorsuk urai legyenek, és hogy saját döntéseiket hozhassák meg anélkül, hogy egy felettesnek engedelmeskedniük kellene.</p>
+<p>A harmadik motiváció az <strong>önmegvalósulás</strong>. Sok vállalkozó azt szeretné, hogy a saját ötleteit valósítsa meg, hogy valami olyat hozzon létre, ami az ő személyiségét és értékeit tükrözi. Ez a motiváció különösen erős az innovatív és kreatív emberek között.</p>
+<p>A negyedik motiváció a <strong>hatalomvágy</strong>. Egyes emberek azért alapítanak vállalatot, hogy hatalmuk legyen mások felett – hogy vezetőként működhessenek, és hogy mások az ő utasításait kövessék. Ez a motiváció nem feltétlenül negatív – a vezetési képesség és a szervezőkészség értékes tulajdonságok a vállalati világban.</p>
+<p>Az <strong>egyéni motivációk mellett azonban szervezeti és környezeti motivációk is szerepet játszanak</strong>. Az első ilyen motiváció az <strong>elismertség hiánya</strong>. Sokan azért alapítanak vállalatot, mert úgy érzik, hogy a meglévő szervezetben nem ismerik el az érdemeiket. Egy vállalat alapítása lehetőséget ad arra, hogy az ember saját érdemei alapján ismertséget szerezzen.</p>
+<p>A második környezeti motiváció a <strong>hierarchikus lépcsők merevségének érzete</strong>. Sok szervezetben az előléptetés lassú és nehéz. Az emberek azt érzik, hogy még ha jól is dolgoznak, nem tudnak előrehaladni. Egy vállalat alapítása lehetőséget ad arra, hogy az ember gyorsan előrehaladjon, és hogy saját karrierjét alakítsa.</p>
+<p>A harmadik motiváció a <strong>perspektívátlanság</strong>. Sokan azért alapítanak vállalatot, mert úgy érzik, hogy a meglévő szervezetben nincs jövőjük. Az iparág hanyatlik, a vállalat nem fejlődik, vagy az ember egyszerűen nem lát hosszú távú lehetőségeket. Egy új vállalat alapítása új perspektívát kínál.</p>
+<p><figure class="diagram" data-diagram-index="10"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZP6nIWGn48RxFCMmfN3u1dBDWPK8WdrOnrn8DhiaimjPyI5ixBVSuge3Axl1ztAontg2A1OXOVBd_x-PR1FfI7tZ5Ldo23kJUGuMU4wGHem3ZaWMcfRim5Dj-UX03jvhhqbMnmVYARasAeL1F39KgyVtHnKyAO0BkCaOCV5iYlaeAKlrLlGZlvjiuL4sWu8IYcgvvTVGe1cqvsFglQGjrUkItpOIOB9wFgVVVL5VEdwB8V_iO8NPUPiQZ5IIO6zv2bcVl2r67UkzTNq2ptDNfuyN1wB5eOZnH8qnTUY83s9CNWlnP0hABnFORAwWkb-71-VfwKhz3_ilXos61_d7Jm00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Melyik egyéni motiváció nem csupán anyagi természetű?<br />
+<strong>Válasz:</strong> Az önmegvalósulás, amely az egyén kreatív ötleteinek megvalósítására irányul.</p>
+<p><strong>Kérdés:</strong> Miért alapítanak egyesek vállalatot a hierarchikus lépcsők merevsége miatt?<br />
+<strong>Válasz:</strong> Mert a meglévő szervezetben lassú és nehéz az előléptetés, így saját vállalat alapításával gyorsabb karrierlehetőséget keresnek.</p>
+<p><strong>Kérdés:</strong> Hogyan kapcsolódik a hatalomvágy a vállalatalapításhoz?<br />
+<strong>Válasz:</strong> Egyesek azért alapítanak vállalatot, hogy vezetőként hatalmuk legyen mások felett és irányítsák őket.</p>
+<h2>A vállalatok megszűnésének okai és folyamata</h2>
+<p>Ahogyan a vállalatok születnek, úgy szűnnek meg is. Ez a folyamat azonban nem véletlenszerű – a vállalatok megszűnése általában konkrét okok miatt történik, és ezek az okok gyakran megelőzhetők lennének megfelelő vezetés és tervezés esetén.</p>
+<h4>A kereslet hibás felmérése</h4>
+<p>Az egyik leggyakoribb oka a vállalatok megbukásának az, hogy az alapítók <strong>hibásan becsülték meg a piaci keresletet</strong>. Egy vállalkozó azt gondolja, hogy nagy kereslet van egy termékre vagy szolgáltatásra, de amikor a vállalat megnyit, kiderül, hogy a kereslet sokkal kisebb, mint amire számított. Ez a hiba gyakran azért történik meg, mert az alapítók nem végeznek megfelelő piackutatást, vagy túl optimisták az előrejelzéseiket illetően.</p>
+<p>Képzeljünk el egy konkrét példát: egy fiatal vállalkozó azt gondolja, hogy nagy kereslet van egy új típusú kávézóra a városban. Jelentős tőkét fektet be az üzlet megnyitásába, de kiderül, hogy már túl sok kávézó van a környéken, és az emberek nem hajlandók az ő kávézójába járni. Az első év után a vállalat csődbe megy.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az egyik leggyakoribb oka a vállalatok bukásának?<br />
+<strong>Válasz:</strong> A piaci kereslet hibás felmérése, amikor az alapítók túl optimisták vagy nem végeznek megfelelő piackutatást.</p>
+<p><strong>Kérdés:</strong> Milyen következménye lehet a túlzott optimizmusnak a kereslet felmérésében?<br />
+<strong>Válasz:</strong> A vállalat nem tud elegendő vásárlót szerezni, ami pénzügyi nehézségekhez és végül csődhöz vezethet.</p>
+<p><strong>Kérdés:</strong> Miért bukhat meg egy új kávézó a túlzott verseny miatt?<br />
+<strong>Válasz:</strong> Mert a piacon már túl sok hasonló szolgáltatás van, így nem tud elegendő ügyfelet vonzani.</p>
+<h4>A hibás vezetés és a kreatív könyvelés</h4>
+<p>A második gyakori ok a <strong>hibás vezetés</strong>. Ez sokféle formát ölthet. Az egyik forma a <strong>túlzott optimizmus</strong> – a vezetők azt gondolják, hogy a vállalat sokkal gyorsabban fog növekedni, mint ahogy az valójában történik. Ez azt eredményezi, hogy túl sok pénzt költenek el, túl sok embert felvesznek, és túl sok készletet vásárolnak. Amikor a várt növekedés nem következik be, a vállalat hirtelen pénzhiánnyal szembesül.</p>
+<p>A másik forma a <strong>kreatív könyvelés</strong> – a vezetők meghamisítják a pénzügyi kimutatásokat, hogy a vállalat jobban nézzen ki, mint ahogy az valójában van. Ez a gyakorlat rövid ideig működhet, de végül mindig kiderül, és amikor kiderül, a vállalat hirtelen bizalmat veszít a befektetőkben és a hitelezőkben. Ez gyakran a vállalat gyors bukásához vezet.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen következménye lehet a túlzott optimizmusnak a vezetésben?<br />
+<strong>Válasz:</strong> Túlzott kiadásokhoz vezethet, ami pénzhiányt és a vállalat bukását okozhatja.</p>
+<p><strong>Kérdés:</strong> Mi a kreatív könyvelés, és miért veszélyes?<br />
+<strong>Válasz:</strong> A pénzügyi kimutatások meghamisítása, ami rövid távon javíthatja a látszatot, de hosszú távon bizalomvesztéshez és bukáshoz vezet.</p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja a hibás vezetés a vállalat pénzügyi helyzetét?<br />
+<strong>Válasz:</strong> Rossz döntések miatt a vállalat pénzügyi helyzete romlik, ami likviditási problémákhoz vezethet.</p>
+<h4>A hibás expanzió és a balul sikerült fúziók</h4>
+<p>A harmadik gyakori ok a <strong>hibás expanzió</strong>, különösen a <strong>balul sikerült felvásárlások</strong>. Egy vállalat úgy dönt, hogy gyorsan növekedni szeretne, és ezért felvásárol egy másik vállalatot. Azonban a felvásárlás nem sikerül – a két vállalat kultúrája nem kompatibilis, az integrációs folyamat kaotikus, vagy az eredeti felvásárlási ár túl magas volt. Az eredmény az, hogy a vállalat hatalmas veszteséget szenved, és a bukás felé halad.</p>
+<p>Ez a probléma különösen gyakori a gyorsan növekvő technológiai vállalatoknál, amelyek azt gondolják, hogy pénzzel minden megoldható. Azonban a valóságban a fúziók és felvásárlások összetett folyamatok, amelyekben sok minden mehet félre.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért lehet veszélyes a gyors expanzió?<br />
+<strong>Válasz:</strong> Mert a felvásárlások és integrációk sikertelenek lehetnek, ami pénzügyi veszteségekhez vezet.</p>
+<p><strong>Kérdés:</strong> Milyen problémák merülhetnek fel egy balul sikerült fúzió során?<br />
+<strong>Válasz:</strong> Kultúrák össze nem illése, integrációs nehézségek, túl magas felvásárlási ár.</p>
+<p><strong>Kérdés:</strong> Miért különösen gyakori ez a probléma technológiai vállalatoknál?<br />
+<strong>Válasz:</strong> Mert gyakran hiszik, hogy pénzzel minden megoldható, és alábecsülik az integrációs kihívásokat.</p>
+<h2>A fúzió és a felvásárlás: a vállalati szerkezet átalakulása</h2>
+<p>A vállalatok nem csak azért szűnnek meg, mert csődbe mennek. Gyakran szűnnek meg azért, mert más vállalatokkal egyesülnek vagy felvásárlásra kerülnek. Ez a folyamat a gazdaság normális része, és gyakran pozitív kimenetellel jár.</p>
+<h4>A fúzió: két vállalat egyesülése</h4>
+<p>A <strong>fúzió</strong> azt jelenti, hogy két vállalat egyesül egy új vállalatba, és az eredeti vállalatok megszűnnek. Képzeljünk el egy konkrét példát: az A vállalat és a B vállalat úgy dönt, hogy egyesülnek. Az eredmény az, hogy egy új C vállalat jön létre, amely az A és B összes eszközét, alkalmazottját és ügyfelét örökli. Az A és B vállalatok jogi értelemben megszűnnek, de a C vállalat folytatja az üzleti tevékenységet.</p>
+<p>A fúzió mögött általában gazdasági okok húzódnak meg. Az egyik ok az, hogy a két vállalat <strong>szinergiákat</strong> tud létrehozni – vagyis az egyesült vállalat több értéket tud termelni, mint a két külön vállalat. Például az A vállalat jó a termelésben, de gyenge az értékesítésben, míg a B vállalat jó az értékesítésben, de gyenge a termelésben. Az egyesülés után az új C vállalat jó lehet mind a termelésben, mind az értékesítésben.</p>
+<p>A másik ok az, hogy a fúzió <strong>költségeket takaríthat meg</strong>. Az egyesült vállalat kiküszöbölheti a redundáns funkciókat – például nem kell két igazgatóságnak, két számviteli osztálynak vagy két értékesítési szervezetnek lennie. Ez a költségcsökkentés jelentős lehet, és az új vállalat versenyképesebbé válhat.</p>
+<h4>A felvásárlás: egy vállalat tulajdonba vétele</h4>
+<p>A <strong>felvásárlás</strong> azt jelenti, hogy egy vállalat (az acquirer) részleges vagy teljes tulajdonba vesz egy másik vállalatot (a target). Ez azonban nem feltétlenül jelenti az eredeti vállalat jogi értelemben való megszűnését. Az eredeti vállalat továbbra is létezhet, de már nem független – az új tulajdonos irányítja.</p>
+<p>A felvásárlás lehet <strong>barátságos</strong> vagy <strong>ellenséges</strong>. A barátságos felvásárlás azt jelenti, hogy az eredeti vállalat vezetése támogatja a felvásárlást, és együttműködik az acquirerrel. Az ellenséges felvásárlás azt jelenti, hogy az eredeti vállalat vezetése nem támogatja a felvásárlást, és megpróbál ellenállni. Az ellenséges felvásárlások azonban ritkák, és általában csak nagy, nyilvánosan működő vállalatok esetében fordulnak elő.</p>
+<p>A felvásárlás mögött szintén gazdasági okok húzódnak meg. Az egyik ok az, hogy az acquirer <strong>stratégiai előnyöket</strong> szeretne szerezni – például új termékeket, új piacokat, vagy új technológiákat. A másik ok az, hogy az acquirer <strong>finanszírozási előnyöket</strong> szeretne szerezni – például a target vállalat jövedelmezősége vagy eszközei értékesek.</p>
+<p><figure class="diagram" data-diagram-index="11"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP51JiCm44NtFiLNLo3H2tI1caHKOjyBZDg9SUeagZD5IcwJ9GiMY1tgpk9UJ1AHY8gLhVdVp__RsqOeoANqHfnunYv-TIv-8huroDc_nhw9VV2w8AzzIoK96SELkbki4gZ1U_8aAr23P5RI6oMTbMnHS9TFrzsFdcpX7iuN5pXCqCDv5lOKB4_4lHLZ4gpNZyYmmPDjkObNhy5D-k_KA6WKzAHAkp_jp30SnC6qmNE8VTN6TncAanfmug0SOwfQ6C7P5q6TQsGW6HyhHScswRu_AdTwq6aslfUG50Jg4A-TPs7H9aSCZ5lIK0TZjAAspfE5XXRk9jgHns3kDrP12sYhE_t07m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a különbség a fúzió és a felvásárlás között?<br />
+<strong>Válasz:</strong> A fúzió során két vállalat egy új vállalatba olvad össze, az eredeti vállalatok megszűnnek, míg a felvásárlásnál egy vállalat tulajdonába kerül egy másik, amely jogilag továbbra is létezhet.</p>
+<p><strong>Kérdés:</strong> Milyen előnyöket hozhat egy fúzió?<br />
+<strong>Válasz:</strong> Szinergiákat, költségmegtakarítást és versenyképesség növelést.</p>
+<p><strong>Kérdés:</strong> Mi jellemzi az ellenséges felvásárlást?<br />
+<strong>Válasz:</strong> Az eredeti vállalat vezetése nem támogatja a felvásárlást és megpróbál ellenállni.</p>
+<h2>A szövetkezet: a közös vállalkozás sajátos formája</h2>
+<p>Míg a fúziók és felvásárlások a vállalatok közötti hierarchikus kapcsolatokat jellemzik, a <strong>szövetkezet</strong> egy teljesen eltérő modellt képvisel. A szövetkezet olyan szervezet, amelyet több személy vagy szervezet hoz létre azzal a céllal, hogy közösen, egyenlő alapon dolgozzanak egy közös cél érdekében.</p>
+<p>A szövetkezet alapvető jellemzője az <strong>egy tag – egy szavazat elv</strong>. Ez azt jelenti, hogy függetlenül attól, hogy egy tag mennyit fektetett be a szövetkezetbe, vagy hogy mekkora a szövetkezet, minden tagnak egyenlő szavazati joga van. Ez az elv alapvetően eltér a részvénytársaságtól, ahol a szavazati jog a részvények számához kötött.</p>
+<p>A szövetkezet másik jellemzője az, hogy a <strong>tagok aktívan részt vesznek a vezetésben</strong>. A szövetkezet nem egy olyan szervezet, ahol a tagok passzívan befektetnek és várnak az osztalékra. A tagok közvetlenül részt vesznek az irányítási döntésekben, és felelősek a szövetkezet sikeréért.</p>
+<p>A szövetkezetek különösen fontosak az agráriumban, ahol a gazdálkodók szövetkezeteket hoznak létre az inputok közös beszerzésére vagy a termékek közös értékesítésére. De szövetkezetek léteznek a fogyasztói szektorban is, ahol a fogyasztók szövetkezeteket hoznak létre az áruk közös beszerzésére.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az alapelve a szövetkezetek szavazati jogának?<br />
+<strong>Válasz:</strong> Egy tag – egy szavazat elv, függetlenül a befektetés mértékétől.</p>
+<p><strong>Kérdés:</strong> Miben különbözik a szövetkezet a részvénytársaságtól?<br />
+<strong>Válasz:</strong> A szövetkezetben a tagok aktívan részt vesznek a vezetésben, és a szavazati jog egyenlő, míg a részvénytársaságban a szavazati jog a részvények számától függ.</p>
+<p><strong>Kérdés:</strong> Milyen területeken jellemző a szövetkezetek működése?<br />
+<strong>Válasz:</strong> Különösen az agráriumban és a fogyasztói szektorban.</p>
+<h2>A csőd fogalma és a felszámolási eljárások</h2>
+<p>Amikor egy vállalat nem képes pénzügyi kötelezettségeinek eleget tenni, csődbe kerül. A csőd azonban nem egyszerűen azt jelenti, hogy a vállalat bezár – a csőd egy jogi eljárás, amelynek során rendezik a vállalat adósságait.</p>
+<h4>A csőd mint jogi eljárás</h4>
+<p>A <strong>csőd</strong> egy formális jogi eljárás, amelyet az adott ország csődtörvénye szabályoz. Az eljárás célja az, hogy rendezze a vállalat adósságait olyan módon, amely igazságos a hitelezők és az adósok számára egyaránt. A csőd lehet <strong>önkéntes</strong> vagy <strong>nem önkéntes</strong>. Az önkéntes csőd azt jelenti, hogy maga a vállalat kezdeményezi az eljárást, amikor felismeri, hogy nem képes fizetni. A nem önkéntes csőd azt jelenti, hogy a hitelezők kezdeményezik az eljárást, amikor a vállalat nem fizet.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a csőd jogi értelemben?<br />
+<strong>Válasz:</strong> Egy formális jogi eljárást, amely során a vállalat adósságait rendezik.</p>
+<p><strong>Kérdés:</strong> Mi a különbség az önkéntes és a nem önkéntes csőd között?<br />
+<strong>Válasz:</strong> Az önkéntes csődöt maga a vállalat kezdeményezi, míg a nem önkéntes csődöt a hitelezők indítják el.</p>
+<p><strong>Kérdés:</strong> Mi a csőd eljárás célja?<br />
+<strong>Válasz:</strong> Az adósságok igazságos rendezése a hitelezők és az adósok számára.</p>
+<p>Az eljárás során általában egy <strong>csődbiztosot</strong> vagy <strong>felszámolót</strong> neveznek ki, aki felügyeli a vállalat vagyonának értékesítését és az adósságok kifizetését. Az adósságok általában a hitelezők között oszlanak meg a jogszabályok által meghatározott prioritás szerint – a munkaadósok által owed béreket általában előbb fizetik, mint az egyéb adósságokat.</p>
+<p><figure class="diagram" data-diagram-index="12"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP0nJWGn34NxdC8Ns0jCWHQG40ZHRaLZ61EiX0J5tc9oYpt2b5DG8L7HMNilicArH41bsVhV_zbhKIowVOaE7pKNk9JzRdpWgbcEasjMYbJtksD_jqq1SRHtvpenhCvWOtEC654twAUSO80hYlRf9ueCjXIr9P3OMwkYlysdc6QxvIUkf0o7616RVGwey5eu5rQR1QHIuQJknxLgE_gL0znuMz94mPs8_n5TD2uA4BuJ6nXrCOBHkPILeB1_rW7EQu_Kk-xJNpfG-pWSdJYuDQMnVVaB" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Ki felügyeli a vállalat vagyonának értékesítését a csőd eljárás során?<br />
+<strong>Válasz:</strong> A csődbiztos vagy felszámoló.  </p>
+<p><strong>Kérdés:</strong> Hogyan oszlanak meg az adósságok a hitelezők között?<br />
+<strong>Válasz:</strong> A jogszabályok által meghatározott prioritás szerint.  </p>
+<p><strong>Kérdés:</strong> Mely adósságokat fizetik ki általában előbb?<br />
+<strong>Válasz:</strong> A munkaadósok által owed béreket.  </p>
+<hr />
+<h4>A felszámolási eljárások és az átrendezés lehetősége</h4>
+<p>Fontos megjegyezni, hogy a csőd nem feltétlenül jelenti a vállalat <strong>felszámolását</strong> – vagyis a vállalat teljes likvidálását és a vagyonának értékesítését. A csőd lehet <strong>felszámolási csőd</strong> vagy <strong>átrendezési csőd</strong>.</p>
+<p>A <strong>felszámolási csőd</strong> azt jelenti, hogy a vállalat vagyonát értékesítik, és az adósságokat a bevételből fizetik. Ez az eljárás általában azt jelenti, hogy a vállalat végleg bezár.</p>
+<p>Az <strong>átrendezési csőd</strong> (vagy "reorganizáció") azt jelenti, hogy a vállalat továbbra is működik, de belső átrendezésre kerül sor. Az adósságok csökkentésre kerülnek, az üzleti modell módosul, és a vállalat megpróbál újrakezdeni. Ez az eljárás lehetőséget ad a vállalatnak arra, hogy túléljen és újra nyereséges legyen.</p>
+<p>Az átrendezési csőd különösen fontos a nagyobb vállalatok számára, amelyeknek számos alkalmazottja van és számos hitelezője. A teljes likvidálás helyett az átrendezés lehetővé teszi, hogy a munkahelyek megmaradjanak, és hogy a vállalat újra működőképes legyen.</p>
+<p><figure class="diagram" data-diagram-index="13"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP4nRiCm34LtduB8MkGAHOe2FK9srM9SLPGLYCmGfnbwXAn55uyUCXG1SW72zwfi0u7HPfA0H_x_IQvOJ99Te69hIcygXCKpzoSBekVjZgDVmA40ACammmiIDzg6IDgoc-e62l2mDjK-rg1T4kqyifxpopZ19wiNPcshwC6xZMjm1jVQ4Xao0g-OnLEMDfaSRwxwAGbhcs7tr_JM6leVhrSxgC8cqbwCwCKw_z-_PBrwZ_KiWNutXE8WH8j4479d70UOaWmLN-_9U6m60o1yG-bFh5s5Oz1ZKTpRp7BvyGZZjxWpmeokCieN-0K0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a felszámolási csőd?<br />
+<strong>Válasz:</strong> A vállalat vagyonának értékesítését és az adósságok kifizetését, ami általában a vállalat végleges bezárását jelenti.  </p>
+<p><strong>Kérdés:</strong> Mi a fő célja az átrendezési csődnek?<br />
+<strong>Válasz:</strong> A vállalat működésének folytatása, az adósságok csökkentése és az üzleti modell módosítása annak érdekében, hogy a vállalat újra nyereséges legyen.  </p>
+<p><strong>Kérdés:</strong> Miért fontos az átrendezési csőd a nagyobb vállalatok számára?<br />
+<strong>Válasz:</strong> Mert lehetővé teszi a munkahelyek megőrzését és a vállalat működőképes állapotának fenntartását likvidálás helyett.</p>
+<h2>A gazdasági alkalmazkodás és a vállalati szerkezet változásai</h2>
+<p>A vállalatok alapítása, fúziója, felvásárlása és felszámolása nem véletlenszerű események – ezek a gazdaság <strong>alkalmazkodási mechanizmusai</strong>. A gazdaság folyamatosan alkalmazkodik a fogyasztói igények, a technológiai fejlődés és a piaci körülmények változásához.</p>
+<p>Amikor új fogyasztói igények jelennek meg, új vállalatok alapítódnak ezeknek az igényeknek a kielégítésére. Amikor a technológia megváltozik, a régi vállalatok vagy alkalmazkodnak az új technológiához, vagy felszámolódnak. Amikor a piaci körülmények megváltoznak, a vállalatok fúziókat vagy felvásárlásokat hajtanak végre, hogy versenyképesek maradjanak.</p>
+<p>Ez a folyamat – bár gyakran fájdalmas azok számára, akik munkahelyüket vesztik – alapvetően szükséges a gazdaság egészségéhez. Az olyan vállalatok, amelyek nem tudnak alkalmazkodni, helyét az új, rugalmasabb vállalatok veszik át. Ez az ún. <strong>kreatív destrukció</strong> – a régi, nem hatékony szervezetek helyét az új, hatékony szervezetek veszik át.</p>
+<p>A vállalati szerkezet változásai azonban nem csak az egyedi vállalatok szintjén történnek. Az egész iparágak átalakulhatnak. Az olyan iparágak, amelyek technológiailag elavultak, hanyatlanak, míg az új technológiákon alapuló iparágak növekednek. Ez a folyamat hosszú távon a gazdaság produktivitásának és versenyképességének növekedéséhez vezet.</p>
+<p>Összegzésül: a vállalatok alapítása és megszűnése, a fúziók és felvásárlások, valamint a szövetkezetek és csődeljárások nem csupán adminisztratív procedúrák. Ezek a gazdaság alapvető alkalmazkodási mechanizmusai, amelyek biztosítják, hogy a gazdaság dinamikus, versenyképes és a fogyasztói igényekhez alkalmazkodó maradjon.</p>
+<p><figure class="diagram" data-diagram-index="14"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP4zRW8n44Pxds9Ak08KeKhQ557w0MRDuB6Di47QFKewIeeK4LAAADqezyeie12KdzBhD-_xF3if5TTr4yLLha9mXzqSY-uy0qf0YTY5FDTTWIPBYn4hEdUSSIDzMjfNtsBfgXuOsEi-jHGWab-IKD9zeR7Z1WOzkjMT20fMC-DAdwjPyMO8TK491kmf3Ht0w4zqx4WAmI1H73fASswS6ptGR96owC4pyd6kvixeK-pZDy_NOpZy3Bs0yUCbwAj1KBFffjEhs2kqiGlBYXP_gdVkTCyuOp3BMjybddTogOQdRhVwrh4UO8k-xLK6sDxNlUkVVZa0-PQAcLDllHxEaZ3yjgTIyyfDx61_-XC0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az a kreatív destrukció a gazdasági alkalmazkodásban?<br />
+<strong>Válasz:</strong> A kreatív destrukció azt jelenti, hogy a régi, nem hatékony szervezetek helyét az új, hatékonyabb vállalatok veszik át.</p>
+<p><strong>Kérdés:</strong> Milyen tényezők befolyásolják a vállalatok alapítását és megszűnését?<br />
+<strong>Válasz:</strong> A fogyasztói igények változása, a technológiai fejlődés és a piaci körülmények változása.</p>
+<p><strong>Kérdés:</strong> Hogyan hat a vállalati szerkezet változása az iparágakra?<br />
+<strong>Válasz:</strong> Az elavult iparágak hanyatlanak, míg az új technológiákon alapuló iparágak növekednek, ami növeli a gazdaság produktivitását és versenyképességét.</p>
+<hr />
+<h3>A vállalatkormányzás lényege: tulajdonosok, menedzserek és munkavállalók szerepe…</h3>
+<p>A vállalatkormányzás – vagy ahogyan az angol nyelvterületen szokás nevezni: corporate governance – a modern gazdaság egyik legfontosabb, mégis gyakran félreértett fogalma. Nem csupán egy jogi vagy adminisztratív rendszer, hanem egy alapvető gazdasági mechanizmus, amely meghatározza, hogy a vállalatok hogyan működnek, kinek az érdekeit szolgálják, és hogy a különböző szereplők – a tulajdonosok, a menedzserek és a munkavállalók – hogyan tudnak együttműködni vagy éppen konfliktusba kerülni. Ahhoz, hogy megértsük a vállalatkormányzás valódi lényegét, szükséges, hogy megvizsgáljuk azokat az alapvető feszültségeket, amelyek a vállalati szervezetben rejlenek.</p>
+<h4>A három fő szereplő és az érdekek ütközése</h4>
+<p>Képzeljünk el egy nagyobb vállalatot. Ennek a vállalatnak vannak tulajdonosai – akik a tőkét befektették, és a nyereségből részesülni szeretnének. Vannak menedzserek – akik a vállalat napi működéséért felelősek, és akiknek a célja a vállalat sikere, de saját karrierjük és jövedelmük előmozdítása is. És vannak munkavállalók – akik az értékteremtésben közvetlenül részt vesznek, és akiknek a célja a biztos munkahelyük és a megfelelő bér.</p>
+<p>Ez a három csoport nem feltétlenül azonos érdekeket követi. A tulajdonosok azt szeretnék, hogy a vállalat minél több nyereséget termeljen, hogy az osztalék magas legyen. A menedzserek azt szeretnék, hogy a vállalat növekedjék – mert a nagyobb vállalat nagyobb fizetést és nagyobb presztízst jelent számukra. A munkavállalók pedig azt szeretnék, hogy a vállalat biztonságos legyen, és hogy a nyereség egy része béremeléssel vagy munkahelyteremtéssel térjen vissza hozzájuk.</p>
+<p>Ez az érdekek ütközése nem valamiféle erkölcsi hiányosság – ez a vállalati szervezet természetes velejárója. A vállalatkormányzás feladata az, hogy ezeket az ütköző érdekeit olyan módon kezelje, amely hosszú távon fenntartható és mindenkire nézve elfogadható.</p>
+<p><figure class="diagram" data-diagram-index="15"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RPAnRi8m48PtFyKzG7Y131MjrB6TK7VJ7C7OiP5ze98tw9X7oCZ0K5NArCtAU_LY0GcbWwNOkVl_xtvx7aXwsbL6a2A3y0Zxs1eZZIJjV1LRUwXZ6s3LDn1gzBWrVQCW7WClNw169OHy9-TXiJDoKpZhmldW1IqMTK1_sU-ibcVv-2t4s02psGEyNOmXXqNVQ8Gbhb0J4hjX1lR0zY4UIq33AfwnfBXwt4cyogs2gl_IiIjOWFjZjsVU8h5teQROsNgG5hTWTqhfTmPBLPEp8RPb6d_9yuCguv6vxcOPiN9uDWPjt_WwKIW_P1fFnFX_w2SQEJnXuE0hPxWkWu9PXnZMhfOapN_4Kyi5cWr7TQ9gmCi0oqFy8HhJ4C8wGl2gN1EurJYk08YVwLurS0kNfuXoFfzD0FFnDYhveIff5DCEhAdmof9FKyz0I-yLluTKSpD2FeatIzaAj0KCb6BEN_n2Vm40" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Kik a vállalatkormányzás három fő szereplője?<br />
+<strong>Válasz:</strong> A tulajdonosok, a menedzserek és a munkavállalók.</p>
+<p><strong>Kérdés:</strong> Milyen érdekek ütköznek a vállalaton belül?<br />
+<strong>Válasz:</strong> A tulajdonosok a nyereség maximalizálását, a menedzserek a vállalat növekedését és saját karrierjüket, a munkavállalók pedig a munkahelybiztonságot és megfelelő bért szeretnék.</p>
+<p><strong>Kérdés:</strong> Mi a vállalatkormányzás feladata az érdekek ütközésével kapcsolatban?<br />
+<strong>Válasz:</strong> Az, hogy az ütköző érdekeket hosszú távon fenntartható és mindenki számára elfogadható módon kezelje.</p>
+<hr />
+<h4>A megbízó-ügynök probléma: az információs aszimmetria gyökere</h4>
+<p>Az egyik legfontosabb probléma, amely a vállalatkormányzásban felmerül, az úgynevezett <strong>megbízó-ügynök probléma</strong>. Ez a probléma abból adódik, hogy a tulajdonosok (akiket a közgazdászok "megbízónak" neveznek) és a menedzserek (az "ügynökök") között alapvetően aszimmetrikus az információ.</p>
+<p>Konkrétan: a menedzserek sokkal több információval rendelkeznek a vállalat valódi helyzetéről, mint a tulajdonosok. A menedzserek tudják, hogy mely projektek ígéretesek, mely ügyfeleknek van problémájuk, mely alkalmazottak teljesítenek jól, és mely területeken vannak rejtett költségek. A tulajdonosok azonban csak azt látják, amit a menedzserek közölnek velük – általában a negyedéves vagy éves pénzügyi kimutatásokat.</p>
+<p>Ez az információs aszimmetria lehetőséget ad a menedzsereknek arra, hogy a tulajdonosok érdekeit sértő döntéseket hozzanak. Például egy menedzser dönthet úgy, hogy a vállalat nyereségét nem az osztalékban osztja fel, hanem a vállalat fejlesztésére fordítja – ami hosszú távon jó lehet, de rövid távon csökkenti a tulajdonosok bevételét. Vagy egy menedzser dönthet úgy, hogy túlzott fizetést ad magának, vagy hogy túlzott költségvetést biztosít a saját irodájának. A tulajdonosok ezt nem tudják közvetlenül ellenőrizni, mert nem rendelkeznek elegendő információval.</p>
+<p>Ez a probléma nem azért létezik, mert a menedzserek rosszak vagy becsületlenek. Sokkal inkább azért, mert az emberi természet az, hogy az emberek saját érdekeit előnyben részesítik. Ha egy menedzser tudja, hogy magasabb fizetést adhat magának anélkül, hogy a tulajdonosok ezt észrevennék, akkor nagy a csábítás arra, hogy ezt megtegye.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az a megbízó-ügynök probléma a vállalatkormányzásban?<br />
+<strong>Válasz:</strong> Az a helyzet, amikor a tulajdonosok (megbízók) és a menedzserek (ügynökök) között információs aszimmetria van, és a menedzserek a tulajdonosok érdekeit sértő döntéseket hozhatnak.</p>
+<p><strong>Kérdés:</strong> Miért van információs aszimmetria a tulajdonosok és menedzserek között?<br />
+<strong>Válasz:</strong> Mert a menedzserek több információval rendelkeznek a vállalat valódi helyzetéről, míg a tulajdonosok csak a menedzserek által közölt adatokat ismerik.</p>
+<p><strong>Kérdés:</strong> Miért nem feltétlenül a menedzserek rossz szándéka okozza a megbízó-ügynök problémát?<br />
+<strong>Válasz:</strong> Mert az emberi természetből fakad, hogy az emberek saját érdekeiket előnyben részesítik, így a menedzserek is ösztönözve vannak saját hasznuk előtérbe helyezésére.</p>
+<hr />
+<h4>Az információs aszimmetria kezelésének mechanizmusai</h4>
+<p>A vállalatkormányzás feladata az, hogy ezt az információs aszimmetriát csökkentse. Ennek számos módja van, és ezek a módok különböző szinteken működnek.</p>
+<p>Az első szint az <strong>ellenőrzés és a beszámoltathatóság</strong>. A tulajdonosok igazgatóságot vagy felügyelőbizottságot választanak, amely felügyeli a menedzsmentet. Ez a felügyelőbizottság rendszeres beszámolókat kér a menedzsmentől, és ellenőrzi, hogy a menedzserek a tulajdonosok érdekeit követik-e. Az igazgatóság vagy felügyelőbizottság tagjai azonban gyakran maguk is információs aszimmetriával szembesülnek – nem tudnak minden részletre rálátni, és a menedzserek tudják, hogy mely információkat közöljenek és melyeket ne.</p>
+<p>A második szint az <strong>ösztönzési rendszerek</strong>. A vállalatok gyakran összekapcsolják a menedzserek fizetését a vállalat teljesítményével. Például a menedzser kaphat részvényt vagy részvényi opciót, amely értéke a vállalat sikerétől függ. Ez az ötlet az, hogy ha a menedzser személyesen profitál a vállalat sikeréből, akkor a menedzser érdekeltsége összhangba kerül a tulajdonosok érdekeltsége. Azonban ez a megoldás nem tökéletes – a menedzserek rövid távú teljesítményre ösztönözhetik magukat, még ha ez hosszú távon káros a vállalatnak.</p>
+<p>A harmadik szint az <strong>információ nyilvánosságra hozatala</strong>. A nyilvánosan működő részvénytársaságok szigorú szabályok alá esnek, amelyek megkövetelik, hogy részletes pénzügyi kimutatásokat közöljenek a nyilvánossággal. Ez az információ nyilvánosságra hozatala csökkenti az információs aszimmetriát, és lehetővé teszi a befektetőknek, hogy megalapozott döntéseket hozzanak.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen három fő mechanizmus csökkenti az információs aszimmetriát a vállalatkormányzásban?<br />
+<strong>Válasz:</strong> Az ellenőrzés és beszámoltathatóság, az ösztönzési rendszerek, valamint az információ nyilvánosságra hozatala.</p>
+<p><strong>Kérdés:</strong> Hogyan segítik az ösztönzési rendszerek a megbízó-ügynök probléma kezelését?<br />
+<strong>Válasz:</strong> Azáltal, hogy a menedzserek fizetését a vállalat teljesítményéhez kötik, így érdekeltté válnak a vállalat sikerében.</p>
+<p><strong>Kérdés:</strong> Mi a korlátja az igazgatóság vagy felügyelőbizottság szerepének az információs aszimmetria kezelésében?<br />
+<strong>Válasz:</strong> Ők maguk is információs aszimmetriával szembesülnek, nem látnak rá minden részletre, és a menedzserek szelektíven közölhetik az információkat.</p>
+<hr />
+<h4>A tőkepiac mint ellenőrzési mechanizmus</h4>
+<p>A tőkepiac – vagyis a részvénypiac – egy rendkívül fontos szerepet játszik a vállalatkormányzásban, bár ezt gyakran nem ismerik fel. A tőkepiac azért fontos, mert <strong>objektív visszajelzést ad a menedzsment teljesítményéről</strong>.</p>
+<p>Képzeljünk el egy konkrét példát. Egy vállalat menedzsmentje azt állítja, hogy a vállalat jól teljesít, és hogy az osztalék növekedni fog. Ha azonban a tőzsdén a vállalat részvényeinek ára csökken, ez azt jelenti, hogy a befektetők nem hisznek a menedzsmentnek. Ez a csökkenés visszajelzés a menedzsmentnek, hogy valamit rosszul csinál. Fordítva, ha a részvény ára nő, ez azt jelenti, hogy a befektetők bíznak a menedzsmentben, és hogy a menedzsment valószínűleg jó döntéseket hoz.</p>
+<p>Ez a visszajelzési mechanizmus rendkívül erős. A menedzserek tudják, hogy ha rosszul teljesítenek, a részvény ára csökken, és ez veszélyt jelent a vállalat számára – a vállalat könnyebben lehet felvásárlás vagy ellenséges átvétel tárgya, ha az ára alacsony. Ez az ösztönzés arra, hogy a menedzserek jól teljesítsenek.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért fontos a tőkepiac a vállalatkormányzásban?<br />
+<strong>Válasz:</strong> Mert objektív visszajelzést ad a menedzsment teljesítményéről a részvényárfolyam változásán keresztül.</p>
+<p><strong>Kérdés:</strong> Mit jelez a részvényárfolyam csökkenése a menedzsmenttel kapcsolatban?<br />
+<strong>Válasz:</strong> A befektetők nem bíznak a menedzsmentben, és úgy vélik, hogy rosszul teljesítenek.</p>
+<p><strong>Kérdés:</strong> Hogyan ösztönzi a tőkepiac a menedzsereket a jó teljesítményre?<br />
+<strong>Válasz:</strong> Az alacsony részvényár veszélyezteti a vállalatot, például ellenséges felvásárlás révén, ezért a menedzserek igyekeznek jól teljesíteni.</p>
+<hr />
+<h4>A menedzserpiac: a vezetők közötti verseny</h4>
+<p>Az információs aszimmetria és a megbízó-ügynök probléma kezelésének másik fontos mechanizmusa az úgynevezett <strong>menedzserpiac</strong>. Ez a fogalom azt jelenti, hogy a menedzserek között verseny van a legjobb pozíciókért.</p>
+<p>Ha egy menedzser rosszul teljesít az egyik vállalatban, akkor más vállalatok nem akarnak őt felfogadni. Fordítva, ha egy menedzser jól teljesít, akkor sok vállalat szeretné őt felfogadni, és a menedzser magasabb fizetést követelhet. Ez a verseny arra ösztönzi a menedzsereket, hogy jól teljesítsenek, még akkor is, ha az adott vállalat nem tudja őket közvetlenül ellenőrizni.</p>
+<p>A menedzserpiac azonban nem tökéletes. Az információs aszimmetria itt is jelen van – a potenciális munkaadók nem tudják pontosan, hogy egy menedzser valóban jó-e vagy csak szerencsés volt. Ezért a menedzserek gyakran túlzottan hangsúlyozzák a saját teljesítményüket, és elhallgatják a kudarcaikat. Azonban még ezzel a tökéletlenséggel is a menedzserpiac egy fontos ösztönzési mechanizmus.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a menedzserpiac szerepe a vállalatkormányzásban?<br />
+<strong>Válasz:</strong> A menedzserek közötti verseny ösztönzi őket a jó teljesítményre, mert a rosszul teljesítőket nem alkalmazzák más vállalatok.</p>
+<p><strong>Kérdés:</strong> Milyen korlátai vannak a menedzserpiacnak?<br />
+<strong>Válasz:</strong> Az információs aszimmetria miatt a munkaadók nem mindig tudják megítélni a menedzser valódi képességeit, így a menedzserek túlértékelhetik magukat.</p>
+<p><strong>Kérdés:</strong> Hogyan ösztönzi a menedzserpiac a menedzsereket?<br />
+<strong>Válasz:</strong> Azáltal, hogy a jó teljesítmény magasabb fizetést és jobb pozíciókat eredményez, míg a rossz teljesítmény elbocsátáshoz vezethet.</p>
+<hr />
+<h4>A munkavállalók szerepe a vállalatkormányzásban</h4>
+<p>Míg a vállalatkormányzás gyakran a tulajdonosok és menedzserek közötti kapcsolatra összpontosít, a munkavállalók szerepe gyakran figyelmen kívül marad. Azonban a munkavállalók alapvető szerepet játszanak a vállalat sikerében, és érdekeltségük is van a vállalat jó kormányzásában.</p>
+<p>A munkavállalók érdekeltsége abban áll, hogy a vállalat biztonságos legyen – vagyis hogy ne menjen csődbe, és hogy munkahelyük megmaradjon. A munkavállalók azt is szeretnék, hogy a vállalat jól teljesítsen, mert ez magasabb béreket és jobb munkakörülményeket jelent. Azonban a munkavállalók gyakran nem rendelkeznek elegendő információval a vállalat valódi helyzetéről, és nem tudnak közvetlenül befolyásolni a menedzsment döntéseit.</p>
+<p>Egyes vállalatkormányzási rendszerekben a munkavállalók képviselői részt vesznek az igazgatóságban vagy a felügyelőbizottságban. Ez a gyakorlat – amely különösen elterjedt Németországban – lehetővé teszi a munkavállalók számára, hogy közvetlenül befolyásolják a vállalat irányát. Azonban ez a megoldás is kompromisszumokkal jár – a munkavállalók képviselői gyakran nem rendelkeznek elegendő pénzügyi vagy üzleti ismerettel ahhoz, hogy hatékonyan tudjanak döntéseket hozni.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért fontos a munkavállalók szerepe a vállalatkormányzásban?<br />
+<strong>Válasz:</strong> Mert ők közvetlenül hozzájárulnak a vállalat sikeréhez, és érdekeltek a vállalat biztonságában és jó teljesítményében.</p>
+<p><strong>Kérdés:</strong> Hogyan vehetnek részt a munkavállalók a vállalat irányításában?<br />
+<strong>Válasz:</strong> Egyes rendszerekben a munkavállalók képviselői részt vesznek az igazgatóságban vagy felügyelőbizottságban.</p>
+<p><strong>Kérdés:</strong> Milyen nehézségek merülnek fel a munkavállalói képviselet kapcsán?<br />
+<strong>Válasz:</strong> A munkavállalói képviselők gyakran nem rendelkeznek elegendő pénzügyi vagy üzleti ismerettel a hatékony döntéshozatalhoz.</p>
+<hr />
+<h4>A vállalatelméletek: különböző perspektívák a vállalat természetéről</h4>
+<p>A vállalatkormányzás megértéséhez szükséges, hogy megértsük, hogy a közgazdászok és szervezetelméleti kutatók hogyan gondolkodnak a vállalat természetéről. Három fő elmélet van, amelyek alapvetően eltérő perspektívákat kínálnak.</p>
+<p><strong>A magatartási elmélet</strong> azt állítja, hogy a vállalat nem egy egységes szervezet, hanem egy <strong>koalíció</strong> – vagyis különböző szereplők csoportja, akiknek eltérő érdekeltsége van. A tulajdonosok, menedzserek, munkavállalók, szállítók és ügyfelek mind-mind a vállalat koalíciójának részei, és mindegyiknek van saját célja. A vállalat működése az, hogy ezek az eltérő célok között egyensúlyt teremtsen. A magatartási elmélet szerint a vállalat nem feltétlenül a nyereség maximalizálására törekszik – sokkal inkább arra, hogy az összes koalíciótagot megelégedettnek tartsa.</p>
+<p><strong>A tranzakciós költség elmélet</strong> azt állítja, hogy a vállalat azért létezik, mert a <strong>piaci tranzakciók költségesek</strong>. Ha minden gazdasági tevékenységet a piacon keresztül kellene lebonyolítani – vagyis ha minden alkalmazott független vállalkozó lenne, és minden munka szerződés útján történne – az nagyon költséges lenne. A vállalat azért jön létre, mert a hosszú távú, hierarchikus szervezet költséghatékonyabb, mint a piaci tranzakciók. Azonban a vállalat mérete és szerkezete az optimális pont, ahol a szervezeti költségek és a piaci tranzakciós költségek összege minimális.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit állít a magatartási elmélet a vállalatról?<br />
+<strong>Válasz:</strong> Hogy a vállalat egy koalíció, amelyben különböző szereplők eltérő érdekeit kell összehangolni.</p>
+<p><strong>Kérdés:</strong> Miért létezik a vállalat a tranzakciós költség elmélet szerint?<br />
+<strong>Válasz:</strong> Mert a piaci tranzakciók költségesek, és a vállalat hierarchikus szervezete költséghatékonyabb.</p>
+<p><strong>Kérdés:</strong> Mi határozza meg a vállalat méretét és szerkezetét a tranzakciós költség elméletben?<br />
+<strong>Válasz:</strong> Az a pont, ahol a szervezeti költségek és a piaci tranzakciós költségek összege minimális.</p>
+<p><strong>Az erőforrás alapú elmélet</strong> azt állítja, hogy a vállalat <strong>ritka és nehezen másolható erőforrások</strong> gyűjteménye. A vállalat versenyelőnye nem az abból adódik, hogy jó terméket gyárt vagy jó szolgáltatást nyújt – sokkal inkább abból, hogy olyan erőforrásokkal rendelkezik, amelyeket a versenytársak nem tudnak könnyen másolni. Ez lehet egy tehetséges menedzsment csapat, egy erős márka, egy egyedi technológia, vagy egy jól szervezett szervezeti kultúra. A vállalatkormányzás feladata az, hogy ezeket az erőforrásokat megvédje és fejlessze.</p>
+<p><figure class="diagram" data-diagram-index="16"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PP0nZi9034NxEOMLQXUKWfOgpROKWEX7n9kCnfb8jhDIik8G785oQphQ4VVQIOA449Mjvo__RnUYbhLho1p9Yi0XNeWiMOLV0v33rgctW7m_VxVCyIAjd_W6QnmmG3CYggt6wvjg2GTamT0ZtS-X__Wq9_Em-NfA9wCbxDD2bVXNeK230Sj1Kj5fDgfbj69lPr3rM3fGFDQXfNYjtCnt0_9FogKEV4SQRsn7p-THsIg3HPv3jiXUCgo1CPH87WVdJP7wz99_" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi adja a vállalat versenyelőnyét az erőforrás alapú elmélet szerint?<br />
+<strong>Válasz:</strong> Olyan ritka és nehezen másolható erőforrások, amelyeket a versenytársak nem tudnak könnyen lemásolni.</p>
+<p><strong>Kérdés:</strong> Milyen példák vannak az erőforrásokra, amelyek versenyelőnyt biztosítanak?<br />
+<strong>Válasz:</strong> Tehetséges menedzsment csapat, erős márka, egyedi technológia, jól szervezett szervezeti kultúra.</p>
+<p><strong>Kérdés:</strong> Mi a vállalatkormányzás feladata az erőforrás alapú elmélet szerint?<br />
+<strong>Válasz:</strong> Megvédeni és fejleszteni a vállalat ritka és nehezen másolható erőforrásait.</p>
+<hr />
+<h4>Az összefüggések és a gyakorlati implikációk</h4>
+<p>Ezek az elméletek nem egymást kizáró – sokkal inkább egymást kiegészítő perspektívák. A magatartási elmélet segít megérteni, hogy a vállalat egy összetett szervezet, amelyben különböző szereplőknek eltérő érdekeltsége van. A tranzakciós költség elmélet segít megérteni, hogy a vállalat miért létezik, és hogy miért nem lehet minden gazdasági tevékenységet a piacon keresztül lebonyolítani. Az erőforrás alapú elmélet segít megérteni, hogy a vállalat versenyelőnye honnan adódik, és hogy a vállalatkormányzás feladata az, hogy ezeket az erőforrásokat megvédje.</p>
+<p>A gyakorlatban ez azt jelenti, hogy a vállalatkormányzás nem egyszerűen a tulajdonosok érdekeit kell, hogy szolgálja – sokkal inkább az összes szereplő érdekeit kell, hogy figyelembe vegye. A vállalat hosszú távú sikere attól függ, hogy a tulajdonosok, menedzserek, munkavállalók és egyéb szereplők között egyensúly van-e. Ha a menedzserek túlzottan a saját érdekeit követik, és a tulajdonosok érdekeit sértik, akkor a tulajdonosok elvesztik a bizalmukat, és a vállalat értéke csökken. Ha a vállalat a munkavállalókat túlzottan kizsákmányolja, akkor a munkavállalók motivációja csökken, és a termelékenység csökken. Ha a vállalat az ügyfeleit túlzottan kizsákmányolja, akkor az ügyfelek más vállalathoz fordulnak.</p>
+<p>A vállalatkormányzás feladata az, hogy ezt az egyensúlyt fenntartsa, és hogy a vállalat hosszú távon sikeres és fenntartható maradjon.</p>
+<p><figure class="diagram" data-diagram-index="17"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZP4nRiCm34LtdOB8r0ovGf6bG9TkGNSsfjrKD0M8iW4xo05oXouUFMVBoejLWPCW7LeO423fwttgKrfhmfYQcXrkKuYmQHY_YY11hy8R2HMzKhpj6_7Osi2CRAUhQDzLLzh8paNQ9fIA2HRl4uJ9XrZR85rlWovWx-3X5bYjdk79Zh4WJnxANTKHK_r1hOqfhvQPlaUO1V_ADyTn2p-7pUC_OYhnacLHEtC79ObS7ZXtZXV_dsUJypMezdQ6hBLvqftFJTkeT_OJavtKXchf3cvDKkIV-m40" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen szereplők érdekeit kell figyelembe vennie a vállalatkormányzásnak?<br />
+<strong>Válasz:</strong> A tulajdonosok, menedzserek, munkavállalók és egyéb szereplők érdekeit.</p>
+<p><strong>Kérdés:</strong> Mi történik, ha a menedzserek túlzottan a saját érdekeiket követik?<br />
+<strong>Válasz:</strong> A tulajdonosok elvesztik a bizalmukat, és a vállalat értéke csökken.</p>
+<p><strong>Kérdés:</strong> Mi a vállalatkormányzás feladata a szereplők érdekeinek összehangolásában?<br />
+<strong>Válasz:</strong> Fenntartani az egyensúlyt a szereplők érdekei között, hogy a vállalat hosszú távon sikeres és fenntartható legyen.</p>
+<section class="case-studies">
+<h2>Hibakeresési esettanulmányok</h2>
+<p class="case-intro">Az alábbi helyzetek szándékosan hibásak. Olvasd el a szituációt, gondold végig a választ, és csak utána nyisd ki a megoldást.</p>
+<details class="case-study"><summary><span class="case-number">1. eset</span> <span class="case-title">Helytelen felelősség-megosztás kft.-ben</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy kisvállalkozás kft.-ként működik, de a társasági szerződésben a tagok korlátlan személyes felelősségét rögzítették, ami ellentmond a kft. jogi természetének. A bank hitelkérelmét elutasította, mert a felelősségi szabályozás nem felel meg a jogszabályoknak. A tagok nem értik, miért nem fogadják el a szerződésüket, és miért nem védett a személyes vagyonuk.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A kft. alapvető jellemzője, hogy a tagok felelőssége korlátozott a törzsbetétjük erejéig, személyes vagyonuk nem érintett. A társasági szerződésben nem lehet korlátlan személyes felelősséget előírni, mert az ellentmond a jogi személyiség és a korlátolt felelősség alapelveinek. A hiba abból adódik, hogy a szerződés nem a jogszabályoknak megfelelően készült. A javítás érdekében a társasági szerződést módosítani kell úgy, hogy a tagok felelőssége kizárólag a törzsbetétjükre korlátozódjon. Ez biztosítja a jogszabályi megfelelést, a személyes vagyon védelmét és a banki hitelkérelem elfogadását. Általános tanulság, hogy a társasági szerződést mindig a hatályos jogszabályoknak megfelelően kell megalkotni, különösen a felelősségi szabályokat illetően.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">2. eset</span> <span class="case-title">Hiányzó jogi személyiség kezelése kkt.-ben</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy közkereseti társaság (kkt.) tagjai nem különítik el a társaság vagyonát a személyes vagyonuktól. Egy szerződést a társaság nevében a tagok magánszemélyként írtak alá, és a társaság nevében nem történt bejegyzés. Amikor a társaság adósságot halmoz fel, a tagok személyes vagyonát is igénybe veszik, de a tagok azt állítják, hogy a társaság önálló jogi személy, és nem érinti őket a tartozás.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A kkt. nem rendelkezik jogi személyiséggel, ezért a társaság és a tagok jogilag nem különülnek el. A szerződéseket a tagok saját nevükben, a társaság nevében közvetlenül nem köthetik meg, ezért a tagok személyes felelőssége korlátlan és egyetemleges. A hiba az, hogy a tagok tévesen tekintik a kkt.-t jogi személynek, és nem különítik el a vagyonokat. A javítás érdekében a tagoknak tisztázniuk kell a jogi helyzetet, és a szerződéseket a tagok nevében, a társaságot képviselve kell megkötniük. Emellett érdemes mérlegelni a társasági forma megváltoztatását olyan jogi személyiséggel rendelkező társaságra (pl. kft.), amely elkülöníti a személyes és társasági vagyont. Általános tanulság, hogy a jogi személyiség megléte vagy hiánya alapvetően befolyásolja a felelősséget és a vagyonkezelést.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">3. eset</span> <span class="case-title">Tőkebefektetés hiánya egyéni vállalkozásban</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalkozó egyéni vállalkozóként indít egy új szolgáltatást, de nem különít el saját megtakarításokat vagy tőkét a vállalkozás számára. A vállalkozás gyorsan növekszik, de a vállalkozó személyes pénzügyi helyzete instabillá válik, és a bank nem hajlandó hitelt adni, mert az egyéni vállalkozás nem tud külön tőkét igazolni. A vállalkozó nem érti, miért nem tudja bővíteni a vállalkozását, és miért kockázatos a személyes vagyonára támaszkodni.</p></div><div class="case-solution"><h4>Megoldás</h4><p>Az egyéni vállalkozásban a vállalkozó és a vállalkozás jogilag azonos személy, így nincs elkülönített tőke vagy vagyon. Ez rugalmasságot ad, de korlátlan személyes felelősséget is jelent. A hiba az, hogy a vállalkozó nem különítette el a vállalkozás számára szükséges tőkét, és nem gondoskodott a kockázatok kezeléséről. A banki finanszírozás nehézsége abból ered, hogy a vállalkozás nem rendelkezik elkülönített vagyonnal, és a bank a személyes vagyonra támaszkodik, ami kockázatos. A javítás érdekében a vállalkozónak mérlegelnie kell a vállalkozási forma megváltoztatását (pl. kft. alapítása), amely elkülöníti a vállalkozás vagyonát a személyes vagyontól, és megkönnyíti a tőkebevonást. Általános tanulság, hogy az egyéni vállalkozás egyszerűsége mellett a tőkebefektetés és a felelősség kezelése korlátozott, ezért nagyobb növekedés esetén érdemes jogi formát váltani.</p></div></div></details>
+</section>
+</article>
+<footer class="doc-footer">Generálva: 2026-12-12 11:50</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+<script>
+(function () {
+    var server = "https://www.plantuml.com/plantuml/svg";
+    var diagrams = ["@startuml\nclass Társaság {\n  -tagok: Több személy\n  -szerződés: Társasági szerződés\n  +közös vállalkozás()\n  +felelősség megosztása()\n}\n\nclass EgyéniVállalkozás {\n  -vállalkozó: Egy személy\n  +teljes felelősség()\n  +önálló döntés()\n}\n\nTársaság <|-- Kkt : közkereseti társaság\nTársaság <|-- Bt : betéti társaság\nTársaság <|-- Kft : korlátolt felelősségű társaság\nTársaság <|-- Rt : részvénytársaság\n\nEgyéniVállalkozás ..|> VállalkozásiForma\nTársaság ..|> VállalkozásiForma\n@enduml", "@startuml\nactor Részvényes\nactor Igazgatóság\nactor Menedzsment\n\nRészvényes --> Igazgatóság : választás, felügyelet\nIgazgatóság --> Menedzsment : irányítás, döntések\nMenedzsment --> Vállalat : napi működés\n\nnote right of Részvényes\n  Tulajdonosi jogok\n  Nincs közvetlen irányítás\nend note\n\nnote right of Menedzsment\n  Felelős a napi működésért\nend note\n@enduml", "@startuml\nactor Vállalkozó\nentity \"Egyéni vállalkozás\" as EV\nentity \"Korlátolt felelősségű társaság (kft.)\" as KFT\nentity \"Részvénytársaság (rt.)\" as RT\n\nVállalkozó --> EV : Korlátlan felelősség\\n(személyes vagyon is veszélyben)\nVállalkozó --> KFT : Felelősség csak a befektetett tőkéig\nVállalkozó --> RT : Felelősség csak a befektetett tőkéig\n\nEV --> \"Személyes vagyon\" : Kártérítés fedezése\nKFT --> \"Személyes vagyon\" : Védelem\nRT --> \"Személyes vagyon\" : Védelem\n@enduml", "@startuml\nentity \"Egyéni vállalkozó\" as EV\nentity \"Társaság\" as T\n\nEV --> \"Bevétel\" : Teljes bevétel\nEV --> \"Adóhatóság\" : Szja + járulékok\nT --> \"Nyereség\" : Társasági adó\nT --> \"Tagok\" : Osztalék\nTagok --> \"Adóhatóság\" : Osztalékadó\n\nnote right: Egyéni vállalkozó adózása közvetlen,\\n társaság esetén kettős adózás van\n@enduml", "@startuml\nentity \"Egyéni vállalkozás\" as EV\nentity \"Közkereseti társaság (kkt.)\" as KKT\nentity \"Betéti társaság (bt.)\" as BT\nentity \"Korlátolt felelősségű társaság (kft.)\" as KFT\nentity \"Részvénytársaság (rt.)\" as RT\n\nEV --> KKT : Egyszerűbb szervezet\\nKorlátlan felelősség\nEV --> BT : Egyszerűbb szervezet\\nRészleges korlátlan felelősség\nEV --> KFT : Komplexebb szervezet\\nKorlátolt felelősség\nEV --> RT : Nagy szervezet\\nKorlátolt felelősség\n\nnote right of EV\n  Választás alapja:\n  - Vállalkozás mérete\n  - Kockázat szintje\nend note\n@enduml", "@startuml\ntitle Felelősségi különbségek a társasági formák között\n\nclass Kkt {\n  - Tagok: személyesen és egyetemlegesen felelősek\n  - Kockázat: korlátlan\n}\n\nclass Bt {\n  - Közkereseti tag: korlátlan felelősség\n  - Betéti tag: felelősség a betét erejéig\n}\n\nclass Kft {\n  - Tagok: felelősség csak a befektetett tőkéig\n  - Kockázat: korlátolt\n}\n\nclass Rt {\n  - Részvényesek: felelősség csak a befektetett tőkéig\n  - Kockázat: korlátolt\n}\n\nKkt --> Bt : személyes felelősség\nBt --> Kft : korlátolt felelősség\nKft --> Rt : részvényesi felelősség\n\n@enduml", "@startuml\ntitle Jogi személyiség és felelősség kapcsolata\n\nentity \"Kkt. / Bt.\" as KT {\n  + Nincs jogi személyiség\n  + Tagok közvetlen felelőssége\n  + Vagyon: tagok közös tulajdona\n}\n\nentity \"Kft. / Rt.\" as KRT {\n  + Van jogi személyiség\n  + Társaság felel\n  + Vagyon: társaság tulajdona\n}\n\nKT --> KRT : Jogi személyiség megléte\n\n@enduml", "@startuml\ntitle Társasági forma kiválasztásának kritériumai\n\nentity \"Méret és növekedési potenciál\" as Meret\nentity \"Tőkebevonás szükségessége\" as Toke\nentity \"Kockázat szintje\" as Kockazat\nentity \"Szabályozási terhelés\" as Szabaly\nentity \"Adózási terhelés\" as Ado\n\nMeret --> \"kft. (kisvállalkozás)\"\nMeret --> \"rt. (nagyvállalat)\"\nToke --> \"nyrt. (széles körű befektetők)\"\nToke --> \"kft., zrt. (tagok közötti tőkemegosztás)\"\nKockazat --> \"kft., rt. (magas kockázat)\"\nKockazat --> \"kkt., bt. (alacsony kockázat)\"\nSzabaly --> \"kft. (alacsony terhelés)\"\nSzabaly --> \"nyrt. (szigorúbb szabályozás)\"\nAdo --> \"tanácsadás szükséges\"\n\n@enduml", "@startuml\ntitle Társasági formák összehasonlítása\n\nclass Kkt {\n  - korlátlan felelősség\n  - egyszerű szervezet\n  - alacsony kockázat\n}\n\nclass Bt {\n  - korlátlan felelősség\n  - egyszerű szervezet\n  - alacsony kockázat\n}\n\nclass Kft {\n  - korlátolt felelősség\n  - összetettebb szervezet\n  - közepes kockázat\n}\n\nclass Rt {\n  - korlátolt felelősség\n  - összetettebb szervezet\n  - magas kockázat\n}\n\nclass Nyrt {\n  - nyilvános tőkebevonás\n  - professzionális menedzsment\n  - szigorú szabályozás\n}\n\nKkt --|> Bt\nKft --|> Rt\nRt --|> Nyrt\n\n@enduml", "@startuml\ntitle Vállalatalapítás folyamata és befolyásoló tényezők\n\nstart\n:Vállalkozó dönt a vállalat alapításáról;\n:Jogilag megfelelő forma kiválasztása;\nif (Gazdasági környezet) then (virágzik)\n  :Növekvő vállalatalapítás;\nelse (recesszió)\n  :Csökkenő vállalatalapítás;\nendif\n:Állami gazdaságpolitika hatása (adókedvezmény, támogatás);\nstop\n@enduml", "@startuml\ntitle Egyéni és szervezeti motivációk vállalatalapításkor\n\nentity \"Egyéni motivációk\" {\n  * Nyereségszerzés\n  * Pénzügyi függetlenség\n  * Önmegvalósulás\n  * Hatalomvágy\n}\n\nentity \"Szervezeti/környezeti motivációk\" {\n  * Elismertség hiánya\n  * Hierarchikus lépcsők merevsége\n  * Perspektívátlanság\n}\n\n\"Egyéni motivációk\" --> \"Vállalat alapítása\"\n\"Szervezeti/környezeti motivációk\" --> \"Vállalat alapítása\"\n@enduml", "@startuml\ntitle Fúzió és felvásárlás folyamata\n\nentity \"A vállalat\" as A\nentity \"B vállalat\" as B\nentity \"C vállalat (fúzió)\" as C\nentity \"Acquirer\" as Acq\nentity \"Target\" as Tgt\n\nA --> C : Egyesülés\nB --> C : Egyesülés\n\nAcq --> Tgt : Felvásárlás\nTgt --> Acq : Irányítás alá kerül\n\nnote right of C\n  A és B megszűnik,\n  C folytatja az üzletet\nend note\n\nnote right of Tgt\n  Tgt jogilag létezik,\n  de Acq irányítja\nend note\n@enduml", "@startuml\nactor Csődbiztos\nactor Hitelező\nactor Munkaadó\n\nCsődbiztos -> VállalatVagyon : Felügyeli értékesítést\nCsődbiztos -> Hitelező : Kifizeti adósságokat prioritás szerint\nHitelező --> Csődbiztos : Igények\nMunkaadó --> Csődbiztos : Bérek kifizetése prioritással\n\nnote right: Az adósságok kifizetése\\nprioritás szerint történik\n@enduml", "@startuml\npackage \"Csőd típusok\" {\n  class FelszámolásiCsőd {\n    +Vagyon értékesítése\n    +Adósságok kifizetése\n    +Vállalat bezárása\n  }\n  class ÁtrendezésiCsőd {\n    +Vállalat működése folytatódik\n    +Adósságok csökkentése\n    +Üzleti modell módosítása\n    +Újrakezdés lehetősége\n  }\n}\n\nFelszámolásiCsőd --|> Csőd\nÁtrendezésiCsőd --|> Csőd\n@enduml", "@startuml\ntitle Gazdasági alkalmazkodás folyamata\n\nstart\n:Új fogyasztói igények megjelenése;\nif (Új vállalat alapítása?) then (igen)\n  :Új vállalat alapítása;\nelse (nem)\nendif\n\n:Technológiai változás;\nif (Vállalat alkalmazkodik?) then (igen)\n  :Vállalat működik tovább;\nelse (nem)\n  :Vállalat felszámolása;\nendif\n\n:Piaci körülmények változása;\nif (Fúzió vagy felvásárlás?) then (igen)\n  :Vállalatok egyesülnek vagy felvásárolnak;\nelse (nem)\nendif\n\nstop\n@enduml", "@startuml\ntitle A vállalatkormányzás fő szereplői és érdekei\n\nactor Tulajdonos\nactor Menedzser\nactor Munkavállaló\n\nTulajdonos --> Vállalat : Tőke befektetése, nyereség elvárása\nMenedzser --> Vállalat : Napi működés, növekedés ösztönzése\nMunkavállaló --> Vállalat : Munka, biztonság és bér igénye\n\nTulajdonos --> Menedzser : Ellenőrzés, irányítás\nMenedzser --> Tulajdonos : Beszámolás, döntéshozatal\nMunkavállaló --> Menedzser : Teljesítmény, együttműködés\n\nnote right of Vállalat\n  Érdekek ütközése:\n  - Tulajdonos: nyereségmaximalizálás\n  - Menedzser: növekedés, karrier\n  - Munkavállaló: biztonság, bér\nend note\n@enduml", "@startuml\nclass Vállalat {\n  - Ritka erőforrások\n  - Nehezen másolható erőforrások\n  + Versenyelőny()\n}\n\nclass Erőforrás {\n  + Tehetséges menedzsment\n  + Erős márka\n  + Egyedi technológia\n  + Szervezeti kultúra\n}\n\nVállalat \"1\" *-- \"*\" Erőforrás : rendelkezik\n@enduml", "@startuml\nactor Tulajdonos\nactor Menedzser\nactor Munkavállaló\nactor Ügyfél\n\nrectangle \"Vállalatkormányzás\" {\n  Tulajdonos --> (Érdekek figyelembevétele)\n  Menedzser --> (Érdekek figyelembevétele)\n  Munkavállaló --> (Érdekek figyelembevétele)\n  Ügyfél --> (Érdekek figyelembevétele)\n  \n  (Érdekek figyelembevétele) --> (Egyensúly fenntartása)\n  (Egyensúly fenntartása) --> (Hosszú távú siker és fenntarthatóság)\n}\n@enduml"];
+
+    function renderWithEncoder(source, image) {
+        try {
+            if (window.plantumlEncoder && window.plantumlEncoder.encode) {
+                var encoded = window.plantumlEncoder.encode(source);
+                image.src = server + "/" + encoded;
+                return true;
+            }
+        } catch (e) {
+            /* fall back to the server side URL */
+        }
+        return false;
+    }
+
+    diagrams.forEach(function (source, index) {
+        var figure = document.querySelector(
+            'figure.diagram[data-diagram-index="' + index + '"]'
+        );
+        if (!figure) {
+            return;
+        }
+        var image = figure.querySelector("img");
+        var ok = renderWithEncoder(source, image);
+        if (!ok && image.getAttribute("data-fallback-src")) {
+            image.src = image.getAttribute("data-fallback-src");
+        }
+        image.onerror = function () {
+            figure.innerHTML =
+                '<figcaption>A diagram nem tölthető be (PlantUML szerver hiba).</figcaption>';
+        };
+    });
+})();
+</script>
+</body>
+</html>
