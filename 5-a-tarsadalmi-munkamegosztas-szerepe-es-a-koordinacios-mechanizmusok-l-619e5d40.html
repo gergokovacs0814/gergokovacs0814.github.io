@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5. A társadalmi munkamegosztás szerepe, és a koordinációs mechanizmusok lényege. Piaci, etikai, adminisztratív és agresszív koordinációs mechanizmusok. A piaci és adminisztratív koordináció (a piacgazdaság és a tervgazdaság) összehasonlítása.</title>
+<style>
+:root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1d2430;
+    --muted: #5a6472;
+    --accent: #2f5d8a;
+    --accent-soft: #e8eef6;
+    --border: #dfe4ea;
+    --code-bg: #f2f4f7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+}
+header.doc-header {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+header.doc-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+}
+header.doc-header .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+article.doc-body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 34px 44px;
+}
+article.doc-body h1 { font-size: 1.7rem; margin-top: 1.4em; }
+article.doc-body h2 {
+    font-size: 1.4rem;
+    margin-top: 1.8em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+article.doc-body h3 { font-size: 1.15rem; margin-top: 1.5em; color: var(--accent); }
+article.doc-body h4 {
+    font-size: 1rem;
+    margin-top: 1.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+article.doc-body p { margin: 0.85em 0; }
+article.doc-body ul, article.doc-body ol { padding-left: 1.4em; }
+article.doc-body li { margin: 0.25em 0; }
+article.doc-body code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+article.doc-body pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+}
+article.doc-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+figure.diagram {
+    margin: 26px 0;
+    padding: 16px;
+    background: #fbfcfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+figure.diagram img { max-width: 100%; height: auto; }
+figure.diagram figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ---- Debugging case studies ---- */
+section.case-studies {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 3px solid var(--accent-soft);
+}
+section.case-studies h2 {
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+.case-intro {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+}
+details.case-study {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fbfcfd;
+    overflow: hidden;
+}
+details.case-study[open] {
+    border-color: var(--accent);
+}
+details.case-study summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+}
+details.case-study summary::-webkit-details-marker { display: none; }
+details.case-study summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+}
+details.case-study[open] summary::before { transform: rotate(90deg); }
+.case-number {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+}
+.case-title { color: var(--ink); }
+.case-question {
+    display: block;
+    margin-top: 4px;
+    padding-left: 1.1em;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.88rem;
+}
+.case-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+}
+.case-scenario {
+    background: #fff;
+    border-left: 4px solid #d98324;
+    border-radius: 4px;
+    padding: 2px 14px;
+    margin: 14px 0;
+}
+.case-solution {
+    background: #f0f6f2;
+    border-left: 4px solid #2f8a5d;
+    border-radius: 4px;
+    padding: 2px 14px;
+}
+.case-solution h4 {
+    color: #2f8a5d;
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+}
+footer.doc-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    article.doc-body { padding: 20px 18px 30px; }
+    .page { padding: 18px 10px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc-header">
+    <h1>5. A társadalmi munkamegosztás szerepe, és a koordinációs mechanizmusok lényege. Piaci, etikai, adminisztratív és agresszív koordinációs mechanizmusok. A piaci és adminisztratív koordináció (a piacgazdaság és a tervgazdaság) összehasonlítása.</h1>
+    <div class="subtitle">Államvizsga tétel &mdash; interaktív tananyag</div>
+</header>
+<article class="doc-body">
+<h3>A társadalmi munkamegosztás jelentősége a gazdaságban: specializáció, hatékonyság…</h3>
+<p>A gazdaság alapvető kérdése, amellyel minden társadalom szembesül, az, hogy hogyan lehet hatékonyan előállítani az emberek által szükséges javakat és szolgáltatásokat. A válasz egy olyan mechanizmusban rejlik, amely az emberiség történetének kezdete óta működik: a munkamegosztásban. Ez nem csupán egy szervezési technika, hanem a modern gazdaság alapkövét képezi, amely lehetővé teszi, hogy milliárd ember igényeit kielégítsék.</p>
+<h4>A specializáció logikája és előnyei</h4>
+<p>Képzeljük el egy egyszerű helyzetet: egy kézműves, aki egyedül él egy szigeten. Neki magának kell cipőt készítenie, kenyeret sütnie, házat építenie és még számos más feladatot elvégeznie. Mindegyik tevékenységben bizonyos szintű készségre tesz szert, de egyik sem válik teljesen tökéletessé. Most képzeljünk el egy másik forgatókönyvet: ugyanez a sziget, de két ember lakik rajta. Az egyik felfedezi, hogy különösen jó cipőt tud készíteni, a másik pedig kiváló kenyeret süt. Ha ezután az első ember csak cipőkészítésre, a második csak kenyérsütésre koncentrál, és egymás között cserélik a termékeket, mindketten jobban járnak. A cipőkészítő több cipőt tud előállítani, mint korábban, és a pék több kenyeret. Ez a specializáció alapelve.</p>
+<p>A specializáció hatékonysága abból fakad, hogy az emberek különbözőek. Más-más képességeik, készségeik és érdeklődésük van. Amikor valaki azt a tevékenységet végzi, amelyhez a legjobban ért, vagy amely a legjobban kamatoztatja erőforrásait, akkor nagyobb termelékenységet ér el. Ez nem csak egyéni szinten igaz, hanem a vállalatok és az egész gazdaság szintjén is. A specializáció tehát nem luxus, hanem a gazdasági hatékonyság alapfeltétele.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a specializáció alapelve egy kétfős szigeten?<br />
+<strong>Válasz:</strong> Az egyik ember a cipőkészítésre, a másik a kenyérsütésre specializálódik, majd egymás között cserélik a termékeket, így mindketten hatékonyabban termelnek.</p>
+<p><strong>Kérdés:</strong> Miért növeli a specializáció a termelékenységet?<br />
+<strong>Válasz:</strong> Mert az emberek a legjobban értett tevékenységre koncentrálnak, így jobban kihasználják képességeiket és erőforrásaikat.</p>
+<p><strong>Kérdés:</strong> Hol érvényesül a specializáció hatása?<br />
+<strong>Válasz:</strong> Egyéni, vállalati és gazdasági szinten is növeli a hatékonyságot.</p>
+<h4>A tevékenységcsere és az intézmények szerepe</h4>
+<p>Azonban a specializáció önmagában nem elég. Szükséges egy olyan rendszer, amely lehetővé teszi az emberek közötti cserét. Az ősgazdaságban ez közvetlen csere volt: a cipőkészítő cipőt adott a péknek, a pék pedig kenyeret adott a cipőkészítőnek. A modern gazdaságban azonban ezt a funkciót a pénz és a piacok veszik át. A pénz lehetővé teszi, hogy az emberek nem csak azokkal tudjanak kereskedni, akiknek éppen szükségük van az ő termékeire, hanem bárki mással. Ez a rugalmasság a gazdaság skálázhatóságának alapja.</p>
+<p>A vállalatok ebben a rendszerben központi szerepet játszanak. Egy vállalat lényegében egy szervezet, amely különböző emberek és erőforrások munkáját koordinálja egy közös cél – termékek vagy szolgáltatások előállítása – érdekében. A vállalat tehát a munkamegosztás egy magasabb szintű megvalósulása. Egy autógyár például nem egyetlen ember munkájának eredménye, hanem több ezer ember speciális feladatainak koordinált összehangolása. Az egyik mérnök a motort tervezi, a másik az elektromos rendszert, a harmadik a karosszériát. A termelősor dolgozói pedig ezeket az alkatrészeket szerelgetik össze. Mindez egy vállalat keretein belül történik, amely biztosítja, hogy a különböző feladatok összhangban működjenek.</p>
+<p><figure class="diagram" data-diagram-index="0"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/SoWkIImgAStDuKfCBialKl0-lB8gz-Z6ijHYg430uPNPN4MfoIM9UUavgGfAteUtLPMbbkIavYaa5wSMfIefL7Cf86bJqDMr0sjIi59mpYmuEX4e2-Q2n96KMIbuf-PL7bvPn5MBRBnlVafgKPv2Uc9LIcBnuONfM8rN0XgOLwK4DCCr9p7byC9Ye1AO69BrOK2PmmkBSY0Au8uWf1l5aSXcr78vfEQb0CCA0000" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi váltotta fel az ősgazdaság közvetlen cseréjét a modern gazdaságban?<br />
+<strong>Válasz:</strong> A pénz és a piacok rendszere, amely lehetővé teszi a rugalmas cserét bárkivel.</p>
+<p><strong>Kérdés:</strong> Mi a vállalat szerepe a munkamegosztásban?<br />
+<strong>Válasz:</strong> A vállalat koordinálja a különböző emberek és erőforrások munkáját egy közös cél érdekében.</p>
+<p><strong>Kérdés:</strong> Hogyan valósul meg a specializáció egy autógyárban?<br />
+<strong>Válasz:</strong> Több ezer ember speciális feladatokat lát el, például mérnökök terveznek különböző alkatrészeket, a dolgozók pedig összeszerelik azokat.</p>
+<h4>Társadalmi és gazdasági beágyazottság</h4>
+<p>A vállalatok azonban nem szigetelt gazdasági egységek. Beágyazódnak a társadalmi és gazdasági rendszerbe. Ez azt jelenti, hogy működésüket nem csupán a piaci logika határozza meg, hanem a társadalmi normák, törvények, kulturális értékek és az emberek közötti bizalom is. Egy vállalat nem működhet hosszú ideig, ha az alkalmazottai nem bíznak a vezetésben, vagy ha a fogyasztók nem bíznak a termékeiben. A társadalmi beágyazottság azt is jelenti, hogy a vállalatok nem csak gazdasági szereplők, hanem társadalmi intézmények is.</p>
+<h4>A vállalatok társadalmi funkciói</h4>
+<p>Ez vezethet bennünket a vállalatok társadalmi funkcióinak megértéséhez. Egy vállalat elsődleges feladata ugyan a termékelőállítás és az értékteremtés, de közben számos társadalmi funkciót is betölt. Munkahelyeket teremt, amelyeken keresztül az emberek megélhetést biztosítanak maguknak és családjaiknak. Képzést és fejlődési lehetőségeket nyújt az alkalmazottaknak. Adókat fizet az államnak, amely közszolgáltatások finanszírozására fordítja azokat. Számos vállalat közösségi projektekben is részt vesz, támogatja a helyi kultúrát vagy az oktatást. Ezek a funkciók azt mutatják, hogy a gazdaság és a társadalom szorosan összefonódnak, és a vállalatok ebben az összefonódásban központi szerepet játszanak.</p>
+<p>A társadalmi munkamegosztás tehát nem csupán egy gazdasági mechanizmus, hanem az a rendszer, amely lehetővé teszi az emberek közötti együttműködést, a gazdasági fejlődést és végső soron a modern civilizáció létezését.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért nem működhet egy vállalat hosszú távon bizalom nélkül?<br />
+<strong>Válasz:</strong> Mert az alkalmazottak és fogyasztók bizalma nélkül nem tudja fenntartani működését és piaci pozícióját.</p>
+<p><strong>Kérdés:</strong> Milyen társadalmi funkciókat töltenek be a vállalatok a termelés mellett?<br />
+<strong>Válasz:</strong> Munkahelyteremtés, képzés, adófizetés, közösségi projektek támogatása.</p>
+<p><strong>Kérdés:</strong> Mit jelent a vállalatok társadalmi beágyazottsága?<br />
+<strong>Válasz:</strong> Hogy működésüket nem csak piaci logika, hanem társadalmi normák, törvények és bizalom is befolyásolja.</p>
+<hr />
+<h3>Koordinációs mechanizmusok részletes ismertetése Kornai (1983) alapján: piaci…</h3>
+<p>János Kornai 1983-as munkája a gazdasági koordináció kérdésével foglalkozik, és egy olyan keretrendszert nyújt, amely segít megérteni, hogyan szerveződik a gazdasági élet a különböző társadalmakban. Kornai alapvetően azt vizsgálja, hogy amikor emberek és szervezetek egymással kapcsolatba lépnek, milyen mechanizmusok szabályozzák ezeket az interakciókat. Ez a kérdés azért fontos, mert a gazdaság végső soron emberek közötti cseréről szól – és ezek a cserék nem véletlenül, hanem valamilyen rendszer szerint történnek.</p>
+<p>Kornai négy alapvető koordinációs mechanizmust azonosít: a piaci, a bürokratikus, az etikai és az agresszív koordinációt. Ezek mindegyike más logika szerint működik, és más típusú kapcsolatokat hoz létre az emberek között. A valódi gazdaságok azonban nem tiszta formában működnek – helyette ezek a mechanizmusok keverednek, és általában egy vagy kettő dominál.</p>
+<p><figure class="diagram" data-diagram-index="1"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP8nRiCm34LtduB8xWjaAD82dRhq2gpCsAfaAH1f0rQRG-G87ZDaAf2fcv1xrKxS9Cx8B_9zyaCh5WpIr3RRe39O4YpUl0-5TgbNElqmrAGgT3hM3NkpWAyCG5baXdUDIfzhW1pIqQLzACXCjKb7gtXKZmnaJplNJI-rTpIOwfXwAs1mezXR53zERg_qb_GRl0aesZHyTQaq1GogqZW9ZI2dWwIU9-7JbzfY2HpnOp3eVFGYC_BhWCJRugtcw9rdJdrvkoMIM7AWc2oPDkt_yOxg-G4pz7CPY3ccGtl5cxHt7KSAKqtXj5iFsOpo9At9TLIIN5n6sYNQFFz-UiXX2OPQ2bIuSz1tVTDL3mtpwNFZtOvBgCXs949ZXXM9phRPYbmn_8S_" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Melyek Kornai négy alapvető koordinációs mechanizmusai?<br />
+<strong>Válasz:</strong> Piaci, bürokratikus, etikai és agresszív koordináció.</p>
+<p><strong>Kérdés:</strong> Milyen kapcsolat van a koordinációs mechanizmusok között a valós gazdaságokban?<br />
+<strong>Válasz:</strong> Ezek keverednek, és általában egy vagy két mechanizmus dominál.</p>
+<p><strong>Kérdés:</strong> Mi történik, ha egyik koordinációs mechanizmus sem működik megfelelően?<br />
+<strong>Válasz:</strong> Megjelenik az agresszív koordináció, amely az utolsó menedék a koordinációs vákuum elkerülésére.</p>
+<h4>A piaci koordináció: az önérdek és a kölcsönös előny</h4>
+<p>A piaci koordináció alapja az egyenlőség és az önkéntesség. Képzeljük el egy egyszerű piaci helyzetet: egy vásáron egy zöldséges és egy vevő találkozik. Egyik sem köteles a másikkal üzletet kötni. A zöldséges azért áll ott, mert reméli, hogy pénzhez jut. A vevő azért jön, mert szüksége van zöldségre. Amikor megállapodnak az árban, mindketten úgy érzik, hogy jól jártak – a vevő azt hiszi, hogy a zöldség többet ér, mint az általa fizetett pénz, a zöldséges pedig azt gondolja, hogy a pénz többet ér, mint az általa eladott zöldség. Ez a kölcsönös előny az, ami a piaci koordinációt működteti.</p>
+<p>A piaci koordináció kulcsfontosságú jellemzője, hogy a kapcsolatok monetarizáltak – vagyis pénzügyi alapon szerveződnek. A pénz lehetővé teszi, hogy az emberek ne csak azokkal tudjanak kereskedni, akiknek szükségük van az ő termékeire, hanem bárki mással. Ez a rugalmasság a piaci koordináció nagy erőssége. Továbbá, a piaci koordinációban a szabályok közös érdekre épülnek – mindkét fél számára előnyös, hogy az ügyletek tisztességesen és megbízhatóan zajlanak.</p>
+<p>A piaci koordináció modern gazdaságainkban a vállalatok közötti kapcsolatok alapja. Amikor egy autógyár alkatrészeket vásárol egy beszállítótól, vagy amikor egy bank hitelt nyújt egy vállalkozónak, ezek mind piaci koordinációs helyzetek. Az ilyen kapcsolatok formalizálódnak szerződésekben, amelyek rögzítik az árakat, a mennyiségeket és a teljesítés feltételeit.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a piaci koordináció alapja?<br />
+<strong>Válasz:</strong> Az egyenlőség, önkéntesség és a kölcsönös előny.</p>
+<p><strong>Kérdés:</strong> Miért fontos a pénz a piaci koordinációban?<br />
+<strong>Válasz:</strong> Mert lehetővé teszi a rugalmas cserét bárkivel, nem csak közvetlen partnerekkel.</p>
+<p><strong>Kérdés:</strong> Hogyan formalizálódnak a piaci koordinációs kapcsolatok?<br />
+<strong>Válasz:</strong> Szerződésekben, amelyek rögzítik az árakat, mennyiségeket és feltételeket.</p>
+<h4>A bürokratikus koordináció: a hierarchia és az utasítás</h4>
+<p>A bürokratikus koordináció teljesen más logika szerint működik. Itt a szereplők nem egyenrangúak – helyette alá- és fölérendeltségi viszonyok szabályozzák a kapcsolatokat. Gondoljunk egy államigazgatási szervezetre vagy egy nagy vállalat belső szervezetére. Az igazgató utasítást ad az osztályvezető számára, az osztályvezető utasítást ad az alkalmazottaknak, és így tovább. Az utasítások jogilag szabályozottak – vagyis pontosan meghatározzák, hogy ki mit kell, hogy tegyen, és milyen mértékben.</p>
+<p>A bürokratikus koordináció nem feltétlenül monetarizált – bár gyakran az. Egy állami intézmény alkalmazottja például bért kap, de az ő munkáját nem piacként szervezik meg. Az alkalmazott nem „eladja" munkáját az intézménynek, hanem egy hierarchikus viszonyban áll vele. Az utasítások alapján végzi el a feladatait, függetlenül attól, hogy az adott nap mennyire termelékeny vagy kevésbé termelékeny.</p>
+<p>A bürokratikus koordináció nagy előnye, hogy képes nagy, összetett szervezeteket irányítani. Egy autógyárban több tízezer ember dolgozik, és mindegyikük tudja, hogy mit kell tennie. Ez az utasítások és a hierarchia révén lehetséges. Azonban a bürokratikus koordináció hátránya, hogy merev és lassú lehet. Ha valami megváltozik a piacon, a bürokratikus szervezet nehezebben alkalmazkodik, mint egy piaci szereplő.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen viszony szabályozza a bürokratikus koordinációt?<br />
+<strong>Válasz:</strong> Alá- és fölérendeltségi viszonyok, hierarchia.</p>
+<p><strong>Kérdés:</strong> Mi a bürokratikus koordináció előnye?<br />
+<strong>Válasz:</strong> Nagy, összetett szervezetek irányítására alkalmas.</p>
+<p><strong>Kérdés:</strong> Mi a hátránya a bürokratikus koordinációnak?<br />
+<strong>Válasz:</strong> Merev és lassú, nehezen alkalmazkodik a változásokhoz.</p>
+<h4>Az etikai koordináció: a viszonosság és az önzetlen cselekvés</h4>
+<p>Az etikai koordináció egy harmadik logika szerint működik. Itt a szereplők egyenrangúak és önszántukból vesznek részt, de a pénz közvetlenül nem játszik szerepet. Az etikai koordináció alapja a viszonosság elve vagy az egyoldalú jótékonyság. Gondoljunk egy családra: a szülők gondoskodnak a gyermekekről, nem azért, mert pénzt kapnak érte, hanem mert szeretik őket. A gyermekek később gondoskodnak az idős szülőkről, nem azért, mert szerződésben rögzítve van, hanem mert az etikai normák ezt diktálják.</p>
+<p>Az etikai koordináció a civil közösségekben, az önkéntesek munkájában és a közösségi projektekben jelenik meg. Egy szomszédság közösen felújít egy játszóteret, nem azért, mert pénzt kapnak érte, hanem mert közös érdekük, hogy szép legyen a környezetük. Az etikai koordináció adomány formájában is megjelenhet – amely lehet pénzformájú, de nem az a lényege.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az etikai koordináció alapja?<br />
+<strong>Válasz:</strong> A viszonosság elve és az önzetlen cselekvés.</p>
+<p><strong>Kérdés:</strong> Hol jelenik meg leginkább az etikai koordináció?<br />
+<strong>Válasz:</strong> Családban, civil közösségekben, önkéntes munkában és közösségi projektekben.</p>
+<p><strong>Kérdés:</strong> Játszik-e szerepet a pénz az etikai koordinációban?<br />
+<strong>Válasz:</strong> Nem közvetlenül, bár adomány formájában megjelenhet.</p>
+<h4>Az agresszív koordináció: a kényszer és az erőfölény</h4>
+<p>Az agresszív koordináció a negyedik mechanizmus, és ez a legkevésbé kívánatos. Itt a szereplők nem egyenrangúak, és a „koordinátor" nyers erőfölényére épül. Az agresszív koordináció fenyegetés és kényszer alkalmazásával működik. Gondoljunk egy maffia-szituációra: egy kereskedő „védelmet" vásárol egy bűnöző szervezettől, nem azért, mert szeretne, hanem mert félni kell. Az agresszív koordináció nem feltétlenül törvénytelen – például egy erős vállalat kényszeríthet egy gyengébbet egy kedvezőtlen szerződésre, vagy egy diktátor erővel kényszeríti az embereket engedelmességre.</p>
+<p>Az agresszív koordináció pénzzel is járhat (a maffia például „védelmi pénzt" szed), de nem szükségszerű. Az erőfölény önmagában elegendő. A normálisan működő társadalmakban az agresszív koordináció nem vagy csak nyomokban jelenik meg, mert az állam és a jogi rendszer megakadályozzák.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi az agresszív koordinációt?<br />
+<strong>Válasz:</strong> Kényszer, fenyegetés és erőfölény.</p>
+<p><strong>Kérdés:</strong> Lehet-e az agresszív koordináció törvényes?<br />
+<strong>Válasz:</strong> Igen, például egy erős vállalat vagy diktátor kényszeríthet jogszerűen.</p>
+<p><strong>Kérdés:</strong> Miért ritka az agresszív koordináció normálisan működő társadalmakban?<br />
+<strong>Válasz:</strong> Mert az állam és a jogi rendszer megakadályozzák.</p>
+<h4>A koordinációs mechanizmusok kölcsönhatása és dominanciája</h4>
+<p>Az igazi gazdaságok azonban nem tiszta formában működnek. Minden társadalomban a négy koordinációs mechanizmus keveréke jelenik meg. Azonban általában egy vagy kettő domináns. A modern kapitalizmusban a piaci koordináció dominál a vállalatok közötti kapcsolatokban, míg az állami intézmények a bürokratikus koordinációt képviselik. Az etikai koordináció a civil közösségekben és a családban erős, az agresszív koordináció pedig normálisan működő társadalmakban alig vagy egyáltalán nem jelenik meg.</p>
+<p>Kornai egy fontos megfigyelést tesz: koordinációs vákuum nem létezik. Ha egyik mechanizmus sem működik megfelelően, az agresszív koordináció jelenik meg helyette. Például, ha egy ország jogállamisága összeomlott, és a bürokratikus koordináció már nem működik, akkor az erőszak és a kényszer válik az elsődleges koordinációs eszközzé. Ez azt mutatja, hogy a koordinációs mechanizmusok között egy fajta hierarchia van – az agresszív koordináció az utolsó menedék, amikor semmi más nem működik.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen mechanizmusok dominálnak a modern kapitalizmusban?<br />
+<strong>Válasz:</strong> A piaci koordináció a vállalatok között, a bürokratikus koordináció az állami intézményekben.</p>
+<p><strong>Kérdés:</strong> Mi történik koordinációs vákuum esetén?<br />
+<strong>Válasz:</strong> Megjelenik az agresszív koordináció, amely az utolsó menedék.</p>
+<p><strong>Kérdés:</strong> Milyen hierarchia van a koordinációs mechanizmusok között Kornai szerint?<br />
+<strong>Válasz:</strong> Az agresszív koordináció az utolsó menedék, ha a többi nem működik.</p>
+<p>Az etikai és agresszív mechanizmusok általában időlegesen és helyenként jelennek meg, de gyorsan átalakulnak piaci vagy bürokratikus mechanizmusokká. Például, egy katasztrófa után az emberek etikai alapon segítik egymást, de amint a helyzet stabilizálódik, a piaci vagy bürokratikus koordináció visszatér. Hasonlóképpen, az agresszív koordináció sem maradhat hosszú ideig stabil – vagy a jogállamiság helyreáll, vagy az agresszív koordináció maga szerveződik át bürokratikus vagy piaci formákba.</p>
+<p><figure class="diagram" data-diagram-index="2"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP4nRiCm34LtdOB8M20No50a1GeKpTAzwC3OgaD8jW6H3b1jFOeEaCbhDrwiTcqdJc1qvN-VUWAtB1YaARqH4czXNzSXfqfJHjeob3OxOaMnRBXse4dGesky9aPZkgfOM3qBEIHmy-OAa6489cnN1CiSzNnQGCUGJXFzHfWjxVoRJz2J_eJQ1UpUQNW1licDUN_uWFNwSVI23UnHaAC4RJyH6j5KcJ7hiK5X0o_MVqKhq3rw84zHazSs9pTdRqt-wLmaBZ_kFOAU8_5nA9bhDDTuhOjkYyUIM5C1FHniFxdZxrNq-teqOxQsohjh_m80" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen koordinációs mechanizmusok jelennek meg időlegesen katasztrófa után?<br />
+<strong>Válasz:</strong> Etikai koordináció, amely idővel piaci vagy bürokratikus koordinációvá alakul át.</p>
+<p><strong>Kérdés:</strong> Mi történik az agresszív koordinációval hosszú távon?<br />
+<strong>Válasz:</strong> Vagy a jogállamiság helyreáll, vagy az agresszív koordináció átalakul bürokratikus vagy piaci formává.</p>
+<p><strong>Kérdés:</strong> Miért nem maradhat stabil az agresszív koordináció?<br />
+<strong>Válasz:</strong> Mert vagy a jogállamiság helyreáll, vagy az agresszív koordináció átalakul más, stabilabb koordinációs formákká.</p>
+<hr />
+<h4>A tranzakciós költségek szerepe</h4>
+<p>Kornai keretrendszerében fontos szerepet játszanak a tranzakciós költségek. Ezek a tevékenységcsere végrehajtásához szükséges kapcsolatok megteremtésének és fenntartásának költségei. Például, ha egy vállalat egy beszállítótól szeretne alkatrészeket vásárolni, meg kell keresnie a beszállítót, meg kell tárgyalnia az árról, meg kell írnia a szerződést, és meg kell szerveznie a szállítást. Mindez költséggel jár – ezek a tranzakciós költségek.</p>
+<p>A gazdasági intézményrendszer hatékonysága érdekében a tranzakciós költségeket a lehető legalacsonyabb szinten kell tartani. Ez az egyik oka annak, hogy a vállalatok léteznek. Egy vállalaton belül a tevékenységcsere bürokratikus koordináció révén történik, amely gyakran olcsóbb, mint a piaci csere. A vállalatok addig terjesztik tevékenységüket, amíg a tranzakciós költségek a piaci cserénél alacsonyabbak. Amikor azonban a vállalat túl nagy lesz, és a belső bürokratikus koordináció költségei megemelkednek, a vállalat újra a piaci cserére támaszkodik.</p>
+<p>Ez a megállapítás segít megérteni, miért működnek a gazdaságok úgy, ahogy működnek. A piaci és bürokratikus koordináció a modern társadalmak stabil szabályozói, mert ezek a leghatékonyabbak a tranzakciós költségek csökkentésében. Az etikai koordináció bizonyos területeken (család, közösség) hatékony, az agresszív koordináció pedig csak akkor jelenik meg, amikor a többi mechanizmus kudarcot vall.</p>
+<p><figure class="diagram" data-diagram-index="3"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0nQWCn44LxdM9A6v8Bk0YEJv0Yf4epgvsiXRGIZCQ6tLla22gtS6LmvMx8lQ8bmM4DgOO_7ytxNziio7BeWn4dWU2LCOxehTDp1g-N85cdZZpeL7LAtBgevSV-IDnhySQWbSJmfYK432Y_UaTvd5Tw4ZqRSxFXyMdfmGQUWqVXoXZ14rDbPde0qSBTW45BNZx_4nlOwPMJPnJd3tSHOTLGo5-VQnEJ4B3hzZApqEOK1smQa7_gliUciY7gvKYUsZq9HEm6w7LYagXJM1IgaLuSsffc7WvihYLWrME7USRSBjzVMHkpfTZM__y6" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mik a tranzakciós költségek?<br />
+<strong>Válasz:</strong> A tevékenységcsere végrehajtásához szükséges kapcsolatok megteremtésének és fenntartásának költségei.</p>
+<p><strong>Kérdés:</strong> Miért léteznek vállalatok a tranzakciós költségek szempontjából?<br />
+<strong>Válasz:</strong> Mert a vállalaton belüli bürokratikus koordináció gyakran olcsóbb, mint a piaci csere, így csökkentik a tranzakciós költségeket.</p>
+<p><strong>Kérdés:</strong> Mi történik, ha egy vállalat túl nagyra nő?<br />
+<strong>Válasz:</strong> A belső bürokratikus koordináció költségei megemelkednek, ezért a vállalat újra a piaci cserére támaszkodik.</p>
+<h3>Tranzakciós költségek elmélete és jelentősége a koordinációban: Coase és Williamson…</h3>
+<p>A gazdaság működésének megértéséhez szükséges egy olyan perspektíva, amely túlmegy a puszta termelési folyamatokon. Ronald Coase 1937-ben egy olyan kérdést vetett fel, amely azóta alapvetően megváltoztatta a közgazdaságtan gondolkodásmódját: miért léteznek egyáltalán a vállalatok? Ha a piac olyan hatékony koordinációs mechanizmus, mint azt a klasszikus közgazdaságtan sugallja, akkor miért nem egyszerűen piaci szereplők között történik minden csere? Coase válasza a tranzakciós költségek fogalmára vezetett, amely később Oliver Williamson munkájában teljes elméleti rendszerré fejlődött. Ez az elmélet nem csupán egy közgazdaságtani kuriózum – hanem a modern gazdaság szerkezetének megértésének kulcsa.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért vetette fel Ronald Coase a vállalatok létezésének kérdését?<br />
+<strong>Válasz:</strong> Mert meg akarta érteni, hogy ha a piac hatékony koordinációs mechanizmus, akkor miért nem minden csere piaci szereplők között történik.  </p>
+<p><strong>Kérdés:</strong> Mi a tranzakciós költségek fogalma?<br />
+<strong>Válasz:</strong> Olyan költségek, amelyek a gazdasági szereplők közötti csere végrehajtásához szükségesek, például információkeresés, tárgyalás, szerződéskötés és ellenőrzés.  </p>
+<p><strong>Kérdés:</strong> Ki fejlesztette tovább Coase elméletét?<br />
+<strong>Válasz:</strong> Oliver Williamson, aki a tranzakciós költségek elméletét teljes elméleti rendszerré fejlesztette.  </p>
+<hr />
+<h4>A tranzakciós költségek fogalma és jelentősége</h4>
+<p>A tranzakciós költségek lényegében azok a költségek, amelyek a gazdasági szereplők közötti csere végrehajtásához szükségesek. Képzeljük el, hogy egy vállalat egy alkatrészt szeretne vásárolni. Ez nem csupán az alkatrész ára – hanem sokkal több. Először is, meg kell keresni a megfelelő beszállítót. Ez időt és erőforrásokat igényel: információkeresés, telefonhívások, levelezés. Ezután meg kell tárgyalni az árról, a mennyiségről, a szállítási feltételekről. Ezt követően egy szerződést kell írni, amely rögzíti az összes feltételt. Végül pedig szükséges a szállítás szervezése, a minőség ellenőrzése, és a fizetés feldolgozása. Mindezek a tevékenységek költségekkel járnak – ezek a tranzakciós költségek.</p>
+<p>A tranzakciós költségek nem láthatóak olyan könnyen, mint a termelési költségek, de valóságosak és jelentősek. Egy nagy vállalat beszerzési osztálya lényegében azért létezik, hogy csökkentse ezeket a költségeket. Az osztály alkalmazottai tapasztalattal rendelkeznek a beszállítók megtalálásában, az árak tárgyalásában és a szerződések kezelésében. Ez a specializáció csökkenti az egyes tranzakciók költségeit.</p>
+<p><figure class="diagram" data-diagram-index="4"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PL51JWCn3Bpd5TQUG5e-q0Ega43YZCGzwheXn9j5YK5gVh5FsECUUgh41wpz5mugq9QRxHdFZ9DrPflulITZDpmaU9Q9o9BbOt-7kTIHx5aEnlp2S7CBpMFS3gcNQUFb431XbZati0BVBMCBc9PHyIHJFjyxqrGwovJSpf8IuKhh5dgCSUTLphMmHMAP6Gd3zON_Ky5Kbh5Jso2VV7JFVrCLShAl2Uo_rPy4QbgPI8Hn6LCvKVd0scaShqXDSqgw47pm1Mk2chSRo0sbkZR6n84HadSll8BxWW4iaCnlIjLQbJlWP6EneRvY1Zs4-Dih8CEhdXqP8mQpnjZfFtq1" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen tevékenységek tartoznak a tranzakciós költségek közé?<br />
+<strong>Válasz:</strong> Információkeresés, tárgyalás, szerződéskötés, szállítás szervezése, minőségellenőrzés és fizetés feldolgozása.  </p>
+<p><strong>Kérdés:</strong> Miért létezik a vállalatok beszerzési osztálya?<br />
+<strong>Válasz:</strong> Hogy csökkentse a tranzakciós költségeket a specializáció és tapasztalat révén.  </p>
+<p><strong>Kérdés:</strong> Láthatóak-e könnyen a tranzakciós költségek?<br />
+<strong>Válasz:</strong> Nem, nem olyan könnyen láthatóak, mint a termelési költségek, de valóságosak és jelentősek.  </p>
+<hr />
+<h4>Coase és Williamson hozzájárulása</h4>
+<p>Ronald Coase 1937-es munkájában azt az alapvető felismerést tette, hogy a gazdaság nem csupán piaci cserékből áll. A vállalatok azért jönnek létre, mert bizonyos körülmények között a belső szervezés – a bürokratikus koordináció – olcsóbb, mint a piaci csere. Egy vállalaton belül az igazgató utasítást ad az alkalmazottaknak, és ezek az utasítások helyettesítik a piaci szerződéseket. Ez olcsóbb lehet, mert nem kell minden egyes tevékenységhez külön tárgyalásokat és szerződéseket írni.</p>
+<p>Oliver Williamson ezt az elgondolást fejlesztette tovább az 1970-es és 1980-as években. Williamson részletesen megvizsgálta, hogy milyen tényezők határozzák meg, hogy egy adott tevékenység a piacon vagy a szervezeten belül történjen-e. Ő azt az elvet fogalmazta meg, hogy a vállalatok addig terjesztik ki tevékenységüket, amíg a vállalaton belüli tranzakciók költségei alacsonyabbak a piaci cserénél. Azonban, amikor a vállalat túl nagy lesz, és a belső bürokratikus koordináció költségei megemelkednek, a vállalat újra a piaci cserére támaszkodik. Ez az elv segít megérteni, miért vannak a vállalatok olyan méretűek, amilyenek.</p>
+<p><figure class="diagram" data-diagram-index="5"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/JP0nJiH034NxdCBQVYyG8RI8YWu92OfL2fEOxEmuCz6Cjs0GXyWHKgQWYiG5hDoB2Le5EilV__ql7w9Wa4l7HO-rnPPWzwmZCpBA3ZuAWED3Ywb5qRc2_VuMZdTiaJjCNWHj1ILS1AD-YOxHs-Ap-2Cz6gola7Kq41C5wdaPik_c5_QKDsaP6fqYsMfrEoy4J6zImht7I2LiXU2LE2u3MEz3OvoEjT7vZ70YVYSHMbiOGEYti0rDSYK7qvuo-iKm6-oYT__vdKw1yf7lnNJ89cL5vyRO39M0Bg5T8oDO_MQ9EhMK9SR-hACh3kIQ_CaV" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért jönnek létre a vállalatok Coase szerint?<br />
+<strong>Válasz:</strong> Mert bizonyos körülmények között a belső szervezés olcsóbb, mint a piaci csere.  </p>
+<p><strong>Kérdés:</strong> Mit jelent Williamson elve a vállalatok méretéről?<br />
+<strong>Válasz:</strong> A vállalatok addig terjesztik ki tevékenységüket, amíg a belső tranzakciós költségek alacsonyabbak, mint a piaci költségek; túl nagy méret esetén a belső költségek nőnek, és a vállalat visszatér a piaci cseréhez.  </p>
+<p><strong>Kérdés:</strong> Hogyan helyettesíti a vállalat belső koordinációja a piaci szerződéseket?<br />
+<strong>Válasz:</strong> Az igazgató utasításokat ad az alkalmazottaknak, így nem kell minden tevékenységhez külön tárgyalásokat és szerződéseket kötni.  </p>
+<hr />
+<h4>Az optimális koordinációs pont</h4>
+<p>A piaci és szervezeti koordináció közötti választás nem egy egyszerű bináris döntés. Helyette egy olyan pont létezik, ahol a tranzakciós költségek egyensúlyba kerülnek – ezt nevezzük az optimális koordinációs pontnak. Ez a pont nem statikus; a technológia, a piac szerkezete és az intézmények változásával mozog.</p>
+<p>Gondoljunk egy konkrét példára: az 1980-as évek előtt a szoftvergyártók általában nagy, vertikálisan integrált vállalatok voltak, amelyek szinte mindent maguk végeztek. Azonban az információs technológia fejlődésével és az internetes kommunikáció megjelenésével a tranzakciós költségek drasztikusan csökkentek. Manapság a szoftvergyártás sokkal jobban szétfragmentálódott – különböző cégek különböző komponenseket készítenek, és ezeket piaci alapon összekapcsolják. Az optimális koordinációs pont tehát az idővel eltolódott a szervezeti koordináció felől a piaci koordináció felé.</p>
+<p>Az optimális pont megtalálása nem egy tudatos, matematikai folyamat. Helyette a vállalatok folyamatosan kísérleteznek: próbálnak tevékenységeket kiszervezni, és ha az drágábbnak bizonyul, visszahozzák őket. Ez az evolúciós folyamat végül az optimális szerkezethez vezet – vagy legalábbis egy olyan szerkezethez, amely a vállalat számára jól működik.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az optimális koordinációs pont?<br />
+<strong>Válasz:</strong> Az a pont, ahol a piaci és szervezeti koordináció tranzakciós költségei egyensúlyba kerülnek.  </p>
+<p><strong>Kérdés:</strong> Hogyan változott az optimális koordinációs pont a szoftvergyártásban az 1980-as évek óta?<br />
+<strong>Válasz:</strong> Az információs technológia fejlődésével és az internet megjelenésével a tranzakciós költségek csökkentek, így az optimális pont eltolódott a piaci koordináció felé.  </p>
+<p><strong>Kérdés:</strong> Hogyan találják meg a vállalatok az optimális koordinációs pontot?<br />
+<strong>Válasz:</strong> Folyamatos kísérletezéssel, kiszervezéssel és visszahozással, egy evolúciós folyamat során.  </p>
+<hr />
+<h4>Piaci és szervezeti koordináció összehasonlítása</h4>
+<p>A piaci és szervezeti koordináció között alapvető különbségek vannak, amelyek meghatározzák, hogy melyik hatékonyabb egy adott helyzetben.</p>
+<p>A <strong>piaci koordináció</strong> alapja az ár. Az ár egy csodálatos információs eszköz – egyetlen szám, amely összefoglalja az összes releváns információt egy termékről vagy szolgáltatásról. Ha az ár emelkedik, az azt jelzi, hogy a termék kereslete nőtt vagy a kínálata csökkent, és a termelők automatikusan több terméket gyártanak. Az ár tehát koordinálja az emberek viselkedését anélkül, hogy központi tervező szükséges lenne. Továbbá, a piaci koordináció rugalmas – az emberek szabadon beléphetnek és kiléphetnek a piacról, és a vállalatok könnyen válthatnak beszállítókat.</p>
+<p>A <strong>szervezeti koordináció</strong> ezzel szemben utasításokon alapul. Az igazgató azt mondja az alkalmazottaknak, hogy mit kell tenniük, és az alkalmazottak ezt teszik. Ez merev lehet – az alkalmazottak nem tudnak könnyen elhagyni a szervezetet, és az utasítások nem olyan rugalmasak, mint az ár. Azonban a szervezeti koordináció előnye, hogy képes hosszú távú, összetett projekteket koordinálni. Egy autógyárban több tízezer ember dolgozik, és mindegyikük tudja, hogy mit kell tennie. Ez az utasítások révén lehetséges, és nem működne, ha minden egyes tevékenységhez külön piaci szerződésre lenne szükség.</p>
+<p>A szervezeti koordináció másik előnye, hogy csökkenti az opportunizmus lehetőségét. A piacon az emberek hajlamosak arra, hogy megtévesszenek vagy kihasználjanak másokat, ha erre lehetőségük van. Egy szervezeten belül azonban a hosszú távú kapcsolatok és a hierarchia csökkentik ezt a veszélyt. Az alkalmazott tudja, hogy ha becsapja a vállalatot, azt felfedezik és kirúgják. Ez a fenyegetés elegendő ahhoz, hogy az alkalmazottak őszintén dolgozzanak.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az alapja a piaci koordinációnak?<br />
+<strong>Válasz:</strong> Az ár, amely összefoglalja az összes releváns információt egy termékről vagy szolgáltatásról.  </p>
+<p><strong>Kérdés:</strong> Milyen előnyei vannak a szervezeti koordinációnak a piaccal szemben?<br />
+<strong>Válasz:</strong> Képes hosszú távú, összetett projekteket koordinálni, és csökkenti az opportunizmus lehetőségét a hierarchia és hosszú távú kapcsolatok révén.  </p>
+<p><strong>Kérdés:</strong> Miért lehet merevebb a szervezeti koordináció?<br />
+<strong>Válasz:</strong> Mert az alkalmazottak nem tudnak könnyen elhagyni a szervezetet, és az utasítások nem olyan rugalmasak, mint az ár.  </p>
+<hr />
+<h4>A vállalat határai</h4>
+<p>A tranzakciós költségek elmélete közvetlenül megmagyarázza, hogy miért vannak a vállalatok olyan határai, amilyenek. A vállalat határai nem természeti törvények – hanem a tranzakciós költségek optimalizálásának eredménye. Egy vállalat akkor terjeszti ki tevékenységét, amikor a belső szervezés olcsóbb, mint a piaci csere. Azonban, amikor a vállalat túl nagy lesz, és a belső koordináció költségei megemelkednek, a vállalat újra a piaci cserére támaszkodik.</p>
+<p>Ez azt jelenti, hogy a vállalat határai nem véglegesek. Az idő múlásával, a technológia és az intézmények változásával a vállalat határai is változnak. Egy vállalat, amely ma vertikálisan integrált, holnap kiszervezheti egyes tevékenységeit. Vagy fordítva – egy vállalat, amely ma számos beszállítóra támaszkodik, holnap felvásárolhat egyes beszállítókat, ha az olcsóbbnak bizonyul.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi határozza meg a vállalat határait a tranzakciós költségek elmélete szerint?<br />
+<strong>Válasz:</strong> Az, hogy mikor olcsóbb a belső szervezés, mint a piaci csere, illetve mikor nő meg a belső koordináció költsége.  </p>
+<p><strong>Kérdés:</strong> Változhatnak-e a vállalat határai az idő múlásával?<br />
+<strong>Válasz:</strong> Igen, a technológia és intézmények változásával a vállalat határai is változnak.  </p>
+<p><strong>Kérdés:</strong> Mit jelent a vertikális integráció a vállalat határai szempontjából?<br />
+<strong>Válasz:</strong> Hogy a vállalat maga végzi el a tevékenységeket, nem pedig külső beszállítókra támaszkodik.  </p>
+<hr />
+<h4>Az OECD statisztikák és a nemzetközi különbségek</h4>
+<p>A tranzakciós költségek nem egyenlően oszlanak meg a világban. Az OECD statisztikái világosan mutatják, hogy az ingatlanügyletek tranzakciós költségei jelentősen eltérnek az egyes országok között. Ez az eltérés nem véletlenül történik – hanem az egyes országok jogi rendszereinek és intézményi szerkezetének tükrözése.</p>
+<p>Dánia a leghatékonyabb: az ingatlan értékének mindössze 2,05%-a tranzakciós költség. Ez azt mutatja, hogy Dánia jogi rendszere és intézményei rendkívül hatékonyak az ingatlanügyletek lebonyolításában. Az ügyletek gyorsan és olcsón zajlanak, mert a szükséges információk könnyen elérhetőek, és a szerződések egyszerűek és világosak.</p>
+<p>Ezzel szemben Dél-Korea a másik véglet: az ingatlan értékének 22,08%-a tranzakciós költség. Ez azt jelzi, hogy az ingatlanügyletek Dél-Koreában sokkal bonyolultabbak és költségesebbek. Ennek oka lehet az összetett jogi rendszer, a szükséges dokumentáció mennyisége, vagy az ügyletek lebonyolításához szükséges idő.</p>
+<p>Magyarország a felső középmezőnyben helyezkedik el 10,58%-kal. Ez azt mutatja, hogy Magyarország intézményei nem olyan hatékonyak, mint Dánia, de nem olyan problematikusak, mint Dél-Korea. A szomszédos országok közül Csehország 9,2%-kal, Lengyelország 6,61%-kal, Szlovákia pedig 3,1%-kal teljesít.</p>
+<p>Érdekes minta figyelhető meg a jogrendszer alapján. A francia jogrendszerű országok – amelyekhez Magyarország is tartozik – átlagosan magasabb tranzakciós díjakat mutatnak (14,2%), mint a német vagy skandináv jogrendszerű országok. Ez azt sugallja, hogy a jogrendszer szerkezete jelentősen befolyásolja a tranzakciós költségeket. A francia jogrendszer általában írott törvényekre támaszkodik, amely összetettebb lehet, mint a közös jog rendszerei.</p>
+<p>Ezek az eltérések nem csupán statisztikai érdekességek. Közvetlenül befolyásolják a gazdasági hatékonyságot. Egy ország, ahol az ingatlanügyletek költségesek, kevesebb ingatlanügyletet fog tapasztalni, és ez csökkenti a gazdasági dinamizmust. Ezzel szemben egy ország, ahol az ügyletek olcsók, több gazdasági aktivitást fog tapasztalni. Ez az egyik oka annak, hogy az intézmények fejlesztése olyan fontos a gazdasági fejlődéshez.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen eltérések figyelhetők meg az ingatlanügyletek tranzakciós költségeiben az OECD országai között?<br />
+<strong>Válasz:</strong> Jelentős eltérések vannak, például Dánia 2,05%, Dél-Korea 22,08%, Magyarország 10,58%.  </p>
+<p><strong>Kérdés:</strong> Milyen tényezők befolyásolják az országok tranzakciós költségeit?<br />
+<strong>Válasz:</strong> Az országok jogi rendszere és intézményi szerkezete.  </p>
+<p><strong>Kérdés:</strong> Miért fontosak ezek az eltérések a gazdasági hatékonyság szempontjából?<br />
+<strong>Válasz:</strong> Mert a magas tranzakciós költségek csökkentik az ingatlanügyletek számát és a gazdasági dinamizmust.  </p>
+<hr />
+<h4>Koordinációs formák és stratégiai szövetségek</h4>
+<p>A vállalatok nem csupán két lehetőség közül választanak – a teljes piaci csere vagy a teljes szervezeti integráció. Helyette számos köztes forma létezik, amelyek különböző mértékben kombinálják a piaci és szervezeti koordinációt.</p>
+<p>Az <strong>egyedi piaci kapcsolat</strong> a legegyszerűbb forma – egy vállalat egy másik vállalattól vásárol egy terméket vagy szolgáltatást, és az ügyletet egy szerződés szabályozza. Ez a forma akkor hatékony, amikor az ügyletek egyszerűek és nem igényelnek hosszú távú együttműködést.</p>
+<p>A <strong>kooperáció</strong> egy lépéssel összetettebb – több vállalat közösen dolgozik egy projekt vagy termék fejlesztésén, de megtartják függetlenségüket. Ez a forma akkor hatékony, amikor az ügyletek összetettebb, de még nem igényelnek teljes integrációt.</p>
+<p>A <strong>stratégiai szövetség</strong> egy hosszú távú megállapodás, amely több évre vagy akár évtizedre szól. Egy jó példa a MasterCard International és az ABN Amro Bank közötti szövetség, amely hosszú távú megállapodást hozott létre a bankkártya-üzletágban. Ez a forma akkor hatékony, amikor az ügyletek hosszú távúak és összetettek, de a felek még nem akarnak teljes integrációba menni.</p>
+<p>A <strong>közös vállalkozás</strong> egy olyan szervezet, amelyet két vagy több vállalat közösen alapít. Ez a forma akkor hatékony, amikor az ügyletek nagyon összetettek és hosszú távúak, de a felek még nem akarnak teljes integrációba menni.</p>
+<p>Az <strong>összeolvadás vagy felvásárlás</strong> a legintenzívebb forma – egy vállalat egy másik vállalatot vesz fel, vagy két vállalat összeolvad. Ez a forma akkor hatékony, amikor az ügyletek olyan összetettek és hosszú távúak, hogy a teljes szervezeti integráció szükséges.</p>
+<p>Ezek a formák nem véglegesek – egy vállalat idővel az egyik formából a másikba mozoghat. Például, egy stratégiai szövetség idővel közös vállalkozássá vagy akár felvásárlássá fejlődhet, ha az ügyletek egyre összetettebbekké válnak.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen koordinációs formák léteznek a piaci és szervezeti koordináció között?<br />
+<strong>Válasz:</strong> Egyedi piaci kapcsolat, kooperáció, stratégiai szövetség, közös vállalkozás, összeolvadás vagy felvásárlás.  </p>
+<p><strong>Kérdés:</strong> Mikor hatékony egy stratégiai szövetség?<br />
+<strong>Válasz:</strong> Amikor az ügyletek hosszú távúak és összetettek, de a felek nem akarnak teljes integrációt.  </p>
+<p><strong>Kérdés:</strong> Változhatnak-e a koordinációs formák idővel?<br />
+<strong>Válasz:</strong> Igen, például egy stratégiai szövetség közös vállalkozássá vagy felvásárlássá alakulhat.  </p>
+<hr />
+<h4>Fogyasztói igények és a koordináció célja</h4>
+<p>Végül, fontos megjegyezni, hogy a koordináció végső célja a fogyasztói igények kielégítése. A vállalatok nem azért koordinálnak, mert szeretik a koordinációt – hanem azért, mert a fogyasztók igényei ezt igénylik. A fogyasztók fizetőképes keresletét fejezik ki a piacon, és a vállalatok ezt az igényt próbálják kielégíteni. A koordináció tehát nem öncél – hanem az értékteremtés eszköze.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a koordináció végső célja a vállalatok számára?<br />
+<strong>Válasz:</strong> A fogyasztói igények kielégítése.  </p>
+<p><strong>Kérdés:</strong> Miért koordinálnak a vállalatok?<br />
+<strong>Válasz:</strong> Mert a fogyasztók igényei ezt igénylik, és a koordináció az értékteremtés eszköze.  </p>
+<p><strong>Kérdés:</strong> Mit fejez ki a fogyasztók piaci magatartása?<br />
+<strong>Válasz:</strong> A fizetőképes keresletet, amelyet a vállalatok kielégítenek.</p>
+<p>Ez azt jelenti, hogy a koordináció hatékonysága végső soron a fogyasztók által ítélhető meg. Ha egy vállalat jó termékeket gyárt alacsony áron, az azt jelzi, hogy a koordinációja hatékony. Ha egy vállalat rossz termékeket gyárt magas áron, az azt jelzi, hogy a koordinációja nem hatékony. Ez az a visszacsatolási mechanizmus, amely a gazdaságot a hatékonyság felé hajtja.</p>
+<p><figure class="diagram" data-diagram-index="6"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/JP0z3eCm38NtdC9xuG8C5LE7ZbNLgOkLHf2I7oasbQ3gOHYPEK8kLiC2YsFflVSzApKn9kwzKwWv9hZ4Pa0QEI_A1BOym2DFpg53Xgy2EC4rBy0c-JntfYj054qn392djEctI3GU7HuRf4t-gHqFPNa-iAjr9p4vUGhuM87WsxWnpwHssnewC2guxpqInaw5o0QIRLeMv4RHX1nNh0LlT8l1ZhwdPsYH9IcdIsq3GadI9TEeseINVCaV" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan ítélhető meg a koordináció hatékonysága?<br />
+<strong>Válasz:</strong> A fogyasztók ítélik meg a koordináció hatékonyságát a termékek minősége és ára alapján.</p>
+<p><strong>Kérdés:</strong> Mit jelez, ha egy vállalat jó termékeket gyárt alacsony áron?<br />
+<strong>Válasz:</strong> Ez azt jelzi, hogy a vállalat koordinációja hatékony.</p>
+<p><strong>Kérdés:</strong> Mi a szerepe a visszacsatolási mechanizmusnak a gazdaságban?<br />
+<strong>Válasz:</strong> A visszacsatolási mechanizmus a gazdaságot a hatékonyság felé hajtja.</p>
+<hr />
+<p>A tranzakciós költségek elmélete tehát nem csupán egy absztrakt közgazdaságtani koncepció. Ez a gyakorlatban működő gazdaságok szerkezetét magyarázza meg, és segít megérteni, miért működnek a vállalatok úgy, ahogy működnek. Az elmélet azt mutatja, hogy a gazdaság nem egy központi terv vagy a véletlen eredménye – hanem egy olyan rendszer, amely az egyéni érdekek és a tranzakciós költségek optimalizálása révén alakul ki.</p>
+<p><figure class="diagram" data-diagram-index="7"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XP4zJWGn38NxdCBQUfS3KA2bG5m0qR0KriQ4A3ypIhmZJLOSPigK28aBMDoB3A0jW87EycU_zonlCsFYG_2gnxr3Gx2wng8nosHMS5G0TrTcb1ejI4sQ7BdxkNcJC1PqUoil6PoyUivIpHUybSbxzCYTW_3stB2Mckc3dTGX5qgE2d43Jqhzz87Dvk8FiUKC_oqkaS-ztnEgs361fmS-Xqimfvb8OVOkVHVP0bCQO40pmY3L4tkAwrryn7aA2z2t4rkHWHVEsCMkPnlGszBoojJi8ZgWH3eqbP7Er9QYRhzx1m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit magyaráz meg a tranzakciós költségek elmélete?<br />
+<strong>Válasz:</strong> Megmagyarázza a gyakorlatban működő gazdaságok szerkezetét és a vállalatok működését.</p>
+<p><strong>Kérdés:</strong> Mi nem jellemzi a gazdaság kialakulását az elmélet szerint?<br />
+<strong>Válasz:</strong> Nem központi terv vagy véletlen eredmény.</p>
+<p><strong>Kérdés:</strong> Milyen tényezők alakítják a gazdaságot az elmélet szerint?<br />
+<strong>Válasz:</strong> Az egyéni érdekek és a tranzakciós költségek optimalizálása.</p>
+<h3>A piaci, etikai, adminisztratív és agresszív koordinációs mechanizmusok gyakorlati…</h3>
+<p>A vállalatok nem szigetelt gazdasági egységek. Működésük során folyamatosan kapcsolatba lépnek számos külső szereplővel – fogyasztókkal, szállítókkal, versenytársakkal, állami intézményekkel, civil szervezetekkel és még a természeti környezettel is. Ezek a kapcsolatok nem véletlenül alakulnak ki, hanem meghatározott koordinációs mechanizmusok szerint szerveződnek. Az előző fejezetekben megismert piaci, bürokratikus, etikai és agresszív koordináció nem csupán elméleti kategóriák – hanem a valós gazdasági élet alapvető szervezőerői. Ebben a fejezetben azt vizsgáljuk meg, hogy ezek a mechanizmusok hogyan jelennek meg a vállalatok és érintettjeik közötti kapcsolatokban, és hogyan alakítják a fogyasztóvédelmet, az új fogyasztói mozgalmakat és a vállalati felelősséget.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen szereplőkkel lépnek kapcsolatba a vállalatok működésük során?<br />
+<strong>Válasz:</strong> Fogyasztókkal, szállítókkal, versenytársakkal, állami intézményekkel, civil szervezetekkel és a természeti környezettel.  </p>
+<p><strong>Kérdés:</strong> Milyen koordinációs mechanizmusokat ismerünk a vállalatok kapcsolataiban?<br />
+<strong>Válasz:</strong> Piaci, bürokratikus, etikai és agresszív koordinációs mechanizmusokat.  </p>
+<p><strong>Kérdés:</strong> Mi a célja ennek a fejezetnek?<br />
+<strong>Válasz:</strong> Megvizsgálni, hogyan jelennek meg a koordinációs mechanizmusok a vállalatok és érintettjeik közötti kapcsolatokban, valamint ezek hatását a fogyasztóvédelemre, az új fogyasztói mozgalmakra és a vállalati felelősségre.</p>
+<hr />
+<h4>Az érintettcsoportok és a koordinációs mechanizmusok összekapcsolódása</h4>
+<p>Ahhoz, hogy megértsük, hogyan működik a koordináció a gyakorlatban, először azonosítanunk kell azokat az érintettcsoportokat, amelyekkel a vállalatok kapcsolatba lépnek. Ezek az érintettcsoportok nem egyformák – más-más koordinációs logika szerint szerveződik a velük való kapcsolat.</p>
+<p>A <strong>fogyasztók, szállítók, versenytársak és stratégiai partnerek</strong> főként a piaci mechanizmuson keresztül kerülnek kapcsolatba a vállalattal. Gondoljunk egy autógyárra: a fogyasztók pénzért autókat vásárolnak, a szállítók alkatrészeket adnak el, a versenytársak hasonló termékeket kínálnak, és a stratégiai partnerek közös projektekben dolgoznak. Ezekben az esetekben az alapvető logika az egyenlőség és az önkéntesség: egyik fél sem köteles a másikkal üzletet kötni, és mindketten azt remélik, hogy kölcsönös előnyre tehetnek szert. Az ár a koordináció fő eszköze – az ár meghatározza, hogy ki mit vásárol és kit.</p>
+<p>Az <strong>állami intézmények</strong> ezzel szemben a bürokratikus koordináció képviselői. Amikor egy vállalat adót fizet, munkaügyi jogszabályokat betart, vagy környezetvédelmi előírásokat követi, az nem piaci csere – hanem hierarchikus utasítások követése. Az állam nem egyenlő partnerként lép fel, hanem a jogszabályok által meghatalmazott felsőbb hatalom. A vállalat nem választhat, hogy fizet-e adót vagy sem – az törvény által előírt kötelezettség.</p>
+<p>A <strong>civil közösségek és a természeti környezet</strong> az etikai koordináció hordozói. Amikor egy vállalat támogatja egy helyi közösségi projektet, vagy amikor csökkenti a szennyezést a környezet védelme érdekében, az nem piaci csere és nem is bürokratikus utasítás – hanem az etikai normák és a viszorosság elve alapján történik. A vállalat nem azért teszi ezt, mert pénzt kap érte vagy mert törvény kötelezi, hanem mert azt gondolja, hogy ez a helyes dolog. Az etikai koordináció alapja az önszántúság és a közös értékek.</p>
+<p>Az <strong>agresszív koordináció</strong> normálisan működő társadalmakban nem vagy csak nyomokban jelenik meg. Azonban bizonyos helyzetekben előfordulhat – például amikor egy erős vállalat kényszerít egy gyengébbet egy kedvezőtlen szerződésre, vagy amikor a szervezett bűnözés „védelmi pénzt" szed a vállalkozóktól. Az agresszív koordináció jelenlétét általában az intézmények gyengesége vagy a jogállamiság hiánya jelzi.</p>
+<p><figure class="diagram" data-diagram-index="8"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XLCxRiCm3Drr2XsWkK27eX-aNGkqw6gmCM6ebgM0L0pOMu_G8tZqa2b0fcv2xrNATP0WCTp9mYFV4n-VVCi1A6mggs0LFEb7NpJ0ROYx4NXfOsTjt1wHDoH6ruJO4H-Q0a68VM70P6lHSqXZ9NvQ2vN9Z9DwMyNUDMFbmTJ6PcNSjt7FBEGHVqMIDcunc5Gbrw2Sn-AIVhuugzD8OE60FZNe2Zo1rT66NYnkzBE1bQXvJxbniLiPmQ-rzBEOiF9H9pPd661B29IcqsWXJyJJRSpTzTUc9ZOrmngtezVaFx0CM2eriT11u3v-aoz5t9GRlX3Y5jx5OEF59bzf6NsNJafTf328BKK5BiSHavKlPFwauRpar9LgEgyvcMDN7ViSBLPAdGKxqEyAGkOsRki92V4jTr9Ah6Tr_WB-uuE4NcF048QNTuikbt_W5m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mely érintettcsoportok kapcsolódnak a vállalathoz piaci koordináció révén?<br />
+<strong>Válasz:</strong> Fogyasztók, szállítók, versenytársak és stratégiai partnerek.  </p>
+<p><strong>Kérdés:</strong> Mi jellemzi az állami intézmények és vállalatok közötti koordinációt?<br />
+<strong>Válasz:</strong> Bürokratikus koordináció, ahol az állam hierarchikus utasításokat ad, és a vállalat köteles betartani a jogszabályokat.  </p>
+<p><strong>Kérdés:</strong> Milyen alapelveken nyugszik az etikai koordináció?<br />
+<strong>Válasz:</strong> Önkéntességen, önszántúságon és közös értékeken.</p>
+<hr />
+<h4>A fogyasztóvédelem: a klasszikus megközelítés és annak korlátai</h4>
+<p>A fogyasztóvédelem a vállalatok és fogyasztók közötti kapcsolat szabályozásának egyik legfontosabb aspektusa. Azonban a fogyasztóvédelem nem egyetlen, statikus koncepció – hanem az idő múlásával fejlődik, és különböző koordinációs mechanizmusokat tükröz.</p>
+<p>A <strong>klasszikus fogyasztóvédelem</strong> alapvetően a piaci koordináció logikájára épül. Ennek az alapelve az ár-érték arány: a termelő és a fogyasztó között egy egyensúlyi helyzetet kell biztosítani, ahol mindkét fél tisztességes üzletet köt. A klasszikus fogyasztóvédelem azt várja el, hogy a termék vagy szolgáltatás magas minőségű, biztonságos és egészséges legyen. A termelővel szemben pedig azt, hogy tartsa be a jogi előírásokat – például a termék összetételét pontosan jelölje meg, ne használjon veszélyes anyagokat, és ha a termék hibás, akkor cserélje ki vagy térítse meg az árat.</p>
+<p>Ez a megközelítés a 20. század nagy részében volt domináns. Az állam fogyasztóvédelmi szervezeteket hozott létre, amelyek ellenőrizték a termékek minőségét, és ha szükséges, büntetéseket szabtak ki a megsértő vállalatokra. Ez a bürokratikus koordináció egy formája – az állam a jogszabályok által meghatalmazott felsőbb hatalom, amely kikényszeríti a szabályok betartását.</p>
+<p>A klasszikus fogyasztóvédelem azonban korlátokkal rendelkezik. Egyrészt, az ellenőrzés költséges és lassú – az állami szervezetek nem tudnak minden terméket ellenőrizni. Másrészt, a klasszikus fogyasztóvédelem csak a közvetlen termékbiztonságra és minőségre fókuszál, és figyelmen kívül hagyja a termelés folyamatát és a szélesebb társadalmi hatásokat.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen alapelvre épül a klasszikus fogyasztóvédelem?<br />
+<strong>Válasz:</strong> Az ár-érték arány elvére, amely biztosítja a tisztességes üzletet a termelő és a fogyasztó között.  </p>
+<p><strong>Kérdés:</strong> Milyen szerepet játszik az állam a klasszikus fogyasztóvédelemben?<br />
+<strong>Válasz:</strong> Az állam bürokratikus koordinációval szabályoz, ellenőriz és büntet, hogy biztosítsa a szabályok betartását.  </p>
+<p><strong>Kérdés:</strong> Milyen korlátai vannak a klasszikus fogyasztóvédelemnek?<br />
+<strong>Válasz:</strong> Az ellenőrzés költséges és lassú, valamint csak a termék közvetlen minőségére fókuszál, nem veszi figyelembe a termelés folyamatát és társadalmi hatásokat.</p>
+<hr />
+<h4>Az új fogyasztói mozgalmak: a fenntarthatóság és az etikai koordináció</h4>
+<p>Az elmúlt két-három évtizedben egy új típusú fogyasztói mozgalom jelent meg, amely alapvetően eltér a klasszikus fogyasztóvédelemtől. Ez az új mozgalom nem csupán az ár-érték arányt vizsgálja, hanem a <strong>fenntarthatóság</strong> elvét helyezi a középpontba. A fenntarthatóság azt jelenti, hogy annyit és úgy termeljünk és fogyasszunk, hogy az ne korlátozza a jövő nemzedékek fogyasztási lehetőségeit.</p>
+<p>Az új fogyasztói mozgalmak képviselői az érintettcsoportok szélesebb körét képviselik – nem csupán a jelenlegi fogyasztókat, hanem a jövő nemzedékeket, a természeti környezetet, és még az állatokat is. Ez az etikai koordináció egy formája: az alapvető logika nem az ár-érték arány, hanem az etikai normák és a közös értékek. Az új fogyasztói mozgalmak azt várják el, hogy a termék és a gyártási folyamat legyen öko- és energiahatékony, valamint társadalmilag hasznos. A termelővel szemben pedig azt, hogy kövessen környezetileg és társadalmilag felelős működési gyakorlatot.</p>
+<p>Konkrét példákat nézve: az <strong>organikus élelmiszer mozgalom</strong> azt követeli meg, hogy az élelmiszereket olyan módszerrel termeljék, amely nem szennyezi a talajt és a vizet, és nem használ veszélyes vegyi anyagokat. Az <strong>fair trade mozgalom</strong> azt követeli meg, hogy a termelők – különösen a fejlődő országokban – tisztességes béreket kapjanak és jó munkakörülmények között dolgozzanak. A <strong>klímavédelem mozgalom</strong> azt követeli meg, hogy a vállalatok csökkentsék szén-dioxid kibocsátásukat és támogassák a megújuló energiákat. Az <strong>állatjóléti mozgalom</strong> pedig azt követeli meg, hogy az állatok emberi módon legyenek kezelve az élelmiszer-termelésben.</p>
+<p>Ezek a mozgalmak nem az állam által kikényszerített szabályok – hanem az etikai normák által motivált fogyasztói választások. Egy fogyasztó, aki organikus élelmiszereket vásárol, nem azért teszi ezt, mert törvény kötelezi, hanem mert azt gondolja, hogy ez a helyes dolog. Ez az etikai koordináció gyakorlati megjelenése: az önszántúság és a közös értékek alapján történik.</p>
+<p>Azonban az új fogyasztói mozgalmak nem maradnak tisztán etikai szinten. Ahogy nőnek és erősebbé válnak, az állam is kezd reagálni. Az Európai Unió például számos szabályozást vezetett be az organikus élelmiszerekre, az energiahatékonyságra és az emissziócsökkentésre vonatkozóan. Ez azt jelenti, hogy az etikai koordináció fokozatosan átalakul bürokratikus koordinációvá – az etikai normák törvényi előírásokká válnak. Ez a folyamat természetes és szükséges: az etikai normák, amelyeket az emberek támogatnak, végül az intézmények részévé válnak.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miben különböznek az új fogyasztói mozgalmak a klasszikus fogyasztóvédelmtől?<br />
+<strong>Válasz:</strong> Az új mozgalmak a fenntarthatóságot és az etikai normákat helyezik előtérbe, nem csak az ár-érték arányt.  </p>
+<p><strong>Kérdés:</strong> Milyen érintettcsoportokat képviselnek az új fogyasztói mozgalmak?<br />
+<strong>Válasz:</strong> A jelenlegi fogyasztókat, a jövő nemzedékeket, a természeti környezetet és az állatokat.  </p>
+<p><strong>Kérdés:</strong> Hogyan alakul át az etikai koordináció az új fogyasztói mozgalmak hatására?<br />
+<strong>Válasz:</strong> Az etikai normák fokozatosan törvényi előírásokká válnak, így az etikai koordináció bürokratikus koordinációvá alakul.</p>
+<hr />
+<h4>A vállalati felelősség: a koordinációs mechanizmusok összefonódása</h4>
+<p>A vállalati felelősség fogalma az elmúlt évtizedekben drasztikusan megváltozott. Korábban a vállalatok felelőssége egyszerűen az volt, hogy nyereséges legyenek és betartsák a törvényeket. Ma azonban a vállalati felelősség sokkal szélesebb fogalom – amely magában foglalja a környezetvédelmet, a társadalmi felelősséget és az etikai üzleti gyakorlatot.</p>
+<p>Ez a változás a koordinációs mechanizmusok összefonódásának eredménye. Egyrészt, az <strong>etikai koordináció</strong> erősödik: az új fogyasztói mozgalmak és a civil szervezetek nyomást gyakorolnak a vállalatokra, hogy működjenek felelősen. Másrészt, a <strong>bürokratikus koordináció</strong> is erősödik: az állam egyre több szabályozást vezet be a vállalatok felelős működésére vonatkozóan. Harmadrészt, a <strong>piaci koordináció</strong> is változik: a fogyasztók egyre inkább hajlandóak többet fizetni azokért a termékekért, amelyeket felelősen gyártottak.</p>
+<p>Konkrét példákat nézve: a <strong>Patagonia</strong> egy amerikai ruházati vállalat, amely a vállalati felelősség előfutára. A vállalat az 1970-es évek óta támogatja a környezetvédelmet, és az összes nyereségének 1%-át környezetvédelmi szervezeteknek adományozza. Ez az etikai koordináció egy formája – a vállalat nem azért teszi ezt, mert törvény kötelezi, hanem mert azt gondolja, hogy ez a helyes dolog. Azonban a Patagonia felfedezett egy érdekes piaci mechanizmust is: a fogyasztók hajlandóak többet fizetni azokért a termékekért, amelyeket felelősen gyártottak. Ez azt jelenti, hogy a vállalati felelősség nem csupán etikai kérdés – hanem piaci előny is lehet.</p>
+<p>Az <strong>Unilever</strong> egy másik jó példa. Ez a multinacionális vállalat számos fenntarthatósági programot indított, amelyek célja a szén-dioxid kibocsátás csökkentése, a víz felhasználás csökkentése és a hulladék csökkentése. Ezek a programok részben az etikai koordináció eredménye – a vállalat vezetői azt gondolják, hogy ez a helyes dolog. Azonban részben a bürokratikus koordináció eredménye is – az Európai Unió szabályozásai ezt követelik meg. És részben a piaci koordináció eredménye is – a fogyasztók egyre inkább támogatják az olyan vállalatokat, amelyek felelősen működnek.</p>
+<p><figure class="diagram" data-diagram-index="9"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/bP6n2i8m48RtFCNHlQyWHN1owQ9BwN2aPpsI9fAa7HGVmaVewEpg5dmlApY8BONEz_t_TyTbFg0BRQF52QN2cY3PMkigDh6N71yU6f97D7nkMczL0XS1K6m2AsHGlsG9QRg2OXzxhL5ZO3YG9lswUH_lTVc9hUFJMUM6cMhzudJEA1Swhq8KEGQihM7ymfExZx4fsz2sCwof8pTVzaVDtJs29yKPcMfuqXi0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen koordinációs mechanizmusok fonódnak össze a vállalati felelősségben?<br />
+<strong>Válasz:</strong> Etikai, bürokratikus és piaci koordináció.  </p>
+<p><strong>Kérdés:</strong> Miért tekinthető a vállalati felelősség piaci előnynek?<br />
+<strong>Válasz:</strong> Mert a fogyasztók hajlandóak többet fizetni a felelősen gyártott termékekért.  </p>
+<p><strong>Kérdés:</strong> Milyen példákat említ a szöveg a vállalati felelősségre?<br />
+<strong>Válasz:</strong> A Patagonia és az Unilever fenntarthatósági és társadalmi felelősségvállalási programjai.</p>
+<hr />
+<h4>A társadalmi normák és a koordináció dinamikája</h4>
+<p>A vállalatok és érintettjeik közötti kapcsolatok végső soron a társadalmi normák által szabályozódnak. A társadalmi normák azok az informális szabályok, amelyeket az emberek követnek, mert azt gondolják, hogy ez a helyes dolog, vagy mert félnek a társadalmi megítéléstől. A társadalmi normák nem törvények – de gyakran olyan erősek, mint a törvények.</p>
+<p>Az elmúlt évtizedekben a társadalmi normák jelentősen megváltoztak a vállalatok felelőssége tekintetében. Korábban az volt a norma, hogy a vállalatok csupán nyereségesek legyenek és betartsák a törvényeket. Ma azonban az az új norma, hogy a vállalatok felelősen működjenek és támogassák a társadalmi és környezetvédelmi célokat. Ez a normaváltás az új fogyasztói mozgalmak és a civil szervezetek nyomásának eredménye.</p>
+<p>Azonban a társadalmi normák nem egyenletes ütemben változnak. Egyes szektorokban és országokban a normaváltás gyorsabb, másokban lassabb. Például, az Észak-Európában a vállalati felelősség normája erősebb, mint Dél- vagy Kelet-Európában. Ez azt jelenti, hogy a vállalatok különböző koordinációs nyomásokkal szembesülnek különböző helyeken.</p>
+<p>A vállalatok számára ez azt jelenti, hogy nem elegendő csupán a törvényeket betartani. Figyelembe kell venniük az etikai koordinációt is – az új fogyasztói mozgalmak és a civil szervezetek által képviselt normákat. Azok a vállalatok, amelyek ezt figyelmen kívül hagyják, hosszú távon veszíthetnek piaci részesedést és reputációt. Azok a vállalatok azonban, amelyek proaktívan reagálnak az etikai koordinációra, versenyképes előnyre tehetnek szert.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi szabályozza végső soron a vállalatok és érintettjeik közötti kapcsolatokat?<br />
+<strong>Válasz:</strong> A társadalmi normák, amelyek informális szabályokként működnek.  </p>
+<p><strong>Kérdés:</strong> Hogyan változtak meg a társadalmi normák a vállalati felelősség tekintetében?<br />
+<strong>Válasz:</strong> Az új norma az, hogy a vállalatok felelősen működjenek és támogassák a társadalmi és környezetvédelmi célokat.  </p>
+<p><strong>Kérdés:</strong> Mi történik azokkal a vállalatokkal, amelyek figyelmen kívül hagyják az etikai koordinációt?<br />
+<strong>Válasz:</strong> Hosszú távon piaci részesedést és reputációt veszíthetnek.</p>
+<hr />
+<h4>Az agresszív koordináció és az intézmények szerepe</h4>
+<p>Végül, fontos megjegyezni, hogy az agresszív koordináció nem teljesen hiányzik a modern gazdaságból – csupán ritkábban jelenik meg. Az agresszív koordináció akkor jelenik meg, amikor az intézmények gyengék vagy nem működnek megfelelően. Például, egyes fejlődő országokban az erős vállalatok kényszeríthetnek gyengébb beszállítókat kedvezőtlen szerződésekre. Vagy egyes szektorokban a szervezett bűnözés „védelmi pénzt" szedhet a vállalkozóktól.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mikor jelenik meg az agresszív koordináció?<br />
+<strong>Válasz:</strong> Amikor az intézmények gyengék vagy nem működnek megfelelően.  </p>
+<p><strong>Kérdés:</strong> Milyen példákat említ a szöveg az agresszív koordinációra?<br />
+<strong>Válasz:</strong> Erős vállalatok kényszerítik gyengébb beszállítókat kedvezőtlen szerződésekre, illetve szervezett bűnözés „védelmi pénzt" szed a vállalkozóktól.  </p>
+<p><strong>Kérdés:</strong> Milyen társadalmi állapotot jelez az agresszív koordináció jelenléte?<br />
+<strong>Válasz:</strong> Az intézmények gyengeségét vagy a jogállamiság hiányát.</p>
+<p>Az agresszív koordináció jelenlétét általában az intézmények fejlesztésével lehet csökkenteni. Ha az állam erős és független bíróságok, valamint hatékony rendőrség és ügyészség révén biztosítja a jogállamiságot, akkor az agresszív koordináció nem tud hosszú ideig fennmaradni. Ez az egyik oka annak, hogy az intézmények fejlesztése olyan fontos a gazdasági fejlődéshez.</p>
+<p><figure class="diagram" data-diagram-index="10"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XL4xJWCn4ErzYb7wN045419GSWFlPh0ixzfenY2jEuwG8sovnLQHgEX6kHUsAU94I5IMthpVZ7SSDSNtSL3HnW7XoKTPqYYBdz019oHyGz09j25aJh9-W0k1zjRBt5ivGi_ovHmM7SlIeLTAzp4GoESmw54Hzb5xaxqt3tGwC6GUlCgtCPW3FNIoaXnPPXFS1ZJ3NGEqwaUT8rpm4n3w_Ub0ESvKjsmsvJSLe5gyd0cjmtCmCfTIjhX3PrCCB6kKcNNLNH9QwUr_w-Tyh1xtPq2ftnl0TdjpkLQ3jrrRJXrU5MguVuslzYkCjiqkg_DF_m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen intézmények fejlesztése segít csökkenteni az agresszív koordinációt?<br />
+<strong>Válasz:</strong> Erős és független bíróságok, valamint hatékony rendőrség és ügyészség fejlesztése.  </p>
+<p><strong>Kérdés:</strong> Miért fontos az intézmények fejlesztése a gazdasági fejlődés szempontjából?<br />
+<strong>Válasz:</strong> Mert az intézmények fejlesztése biztosítja a jogállamiságot, amely megakadályozza az agresszív koordináció hosszú távú fennmaradását.  </p>
+<p><strong>Kérdés:</strong> Milyen szerepet játszik az állam az agresszív koordináció csökkentésében?<br />
+<strong>Válasz:</strong> Az állam biztosítja a jogállamiságot erős bíróságok és hatékony rendőrség, ügyészség révén, ami csökkenti az agresszív koordinációt.  </p>
+<hr />
+<p>Összegzésként, a vállalatok és érintettjeik közötti kapcsolatok a piaci, bürokratikus, etikai és agresszív koordináció összefonódásának eredménye. Az elmúlt évtizedekben az etikai koordináció erősödött az új fogyasztói mozgalmak és a civil szervezetek nyomásának eredménye. Ez a normaváltás azt jelenti, hogy a vállalatok számára már nem elegendő csupán a törvényeket betartani – figyelembe kell venniük az etikai normákat is. Azok a vállalatok, amelyek ezt megértik és proaktívan reagálnak, hosszú távon sikeresek lesznek.</p>
+<p><figure class="diagram" data-diagram-index="11"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VPA_JWCn3CRtF8NLcRu00oeW9YJ4n7Bgu5xT8qqkgHBtf1xYHTXkxC1KYQcRNmoVg0H2QOT8LhwV_yJvPfanyRRrXYrxWiSOqz866MehXmohc5eP721qCdYF7Zawa7tMasnWObwJTU1mK-UeAje51cCsM3ji22RbUXDuCm3LiyNQWlkBpCVxEpccw1AoTTjSq1zKm5BYRPCevru-k__Ykp75TZ2Tta3rylkukRdOliGNnoc1PyShmAQIZxNkgzbXxbaE5jhOD-XRT2Uyl8NgtdRMG-ufTTGJqsNSXCW4oJQl375rVhLF-d4uUe1boDSGg0Noic_K6InVgPDzs9631OrsKWIlD8b-YeMJYLQssP6dTa6AiqOwfHnTrZAK3OKbZCEOcKPgo6y0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen koordinációs formák fonódnak össze a vállalatok és érintettjeik kapcsolataiban?<br />
+<strong>Válasz:</strong> Piaci, bürokratikus, etikai és agresszív koordináció.  </p>
+<p><strong>Kérdés:</strong> Miért erősödött az etikai koordináció az elmúlt évtizedekben?<br />
+<strong>Válasz:</strong> Az új fogyasztói mozgalmak és civil szervezetek nyomásának eredményeként.  </p>
+<p><strong>Kérdés:</strong> Mit jelent a normaváltás az etikai koordináció erősödésével kapcsolatban?<br />
+<strong>Válasz:</strong> Hogy a vállalatoknak nem elég csupán a törvényeket betartaniuk, hanem figyelembe kell venniük az etikai normákat is.</p>
+<h3>A piaci és adminisztratív koordináció összehasonlítása: piacgazdaság és tervgazdaság…</h3>
+<p>A gazdaság alapvető kérdése nem az, hogy mit termeljenek az emberek, hanem az, hogy <strong>hogyan</strong> szervezzenek meg milliárdnyi egyéni döntést úgy, hogy azok összhangban működjenek. Ez a szervezés nem történik véletlenül – hanem két alapvetően eltérő koordinációs logika szerint, amelyek a modern gazdaság szerkezetét alakítják: a piaci és az adminisztratív (bürokratikus) koordináció. Ezek a mechanizmusok nem csupán elméleti kategóriák, hanem a valós gazdasági élet alapvető szervezőerői, amelyek meghatározzák, hogy a vállalatok hogyan működnek, hogyan kapcsolódnak egymáshoz, és hogyan reagálnak a globális kihívásokra.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a gazdaság alapvető kérdése a koordináció szempontjából?<br />
+<strong>Válasz:</strong> Az, hogy hogyan szervezzenek meg milliárdnyi egyéni döntést úgy, hogy azok összhangban működjenek.  </p>
+<p><strong>Kérdés:</strong> Mely két koordinációs logika alakítja a modern gazdaság szerkezetét?<br />
+<strong>Válasz:</strong> A piaci és az adminisztratív (bürokratikus) koordináció.  </p>
+<p><strong>Kérdés:</strong> Miért fontosak ezek a koordinációs mechanizmusok a gazdasági életben?<br />
+<strong>Válasz:</strong> Mert meghatározzák, hogy a vállalatok hogyan működnek, hogyan kapcsolódnak egymáshoz, és hogyan reagálnak a globális kihívásokra.  </p>
+<h2>A piaci koordináció működési logikája</h2>
+<p>A piaci koordináció alapja az egyenlőség és az önkéntesség. Képzeljük el egy egyszerű helyzetet: egy termelő és egy fogyasztó találkozik egy piacon. Egyik sem köteles a másikkal üzletet kötni. A termelő azért van ott, mert reméli, hogy pénzhez jut. A fogyasztó azért jön, mert szüksége van a termékre. Amikor megállapodnak az árban, mindketten úgy érzik, hogy jól jártak – a fogyasztó azt gondolja, hogy a termék többet ér, mint az általa fizetett pénz, a termelő pedig azt gondolja, hogy a pénz többet ér, mint az általa eladott termék. Ez a kölcsönös előny az, ami a piaci koordinációt működteti.</p>
+<p>Az ár ebben a rendszerben csodálatos információs eszköz. Egyetlen szám, amely összefoglalja az összes releváns információt egy termékről. Ha az ár emelkedik, az azt jelzi, hogy a termék kereslete nőtt vagy a kínálata csökkent, és a termelők automatikusan több terméket gyártanak. Az ár tehát koordinálja az emberek viselkedését anélkül, hogy központi tervező szükséges lenne. Ez a koordináció rugalmas és decentralizált – az emberek szabadon beléphetnek és kiléphetnek a piacról, és a vállalatok könnyen válthatnak beszállítókat vagy fogyasztókat.</p>
+<p>A piaci koordináció a vállalatok közötti kapcsolatok alapja. Amikor egy autógyár alkatrészeket vásárol egy beszállítótól, vagy amikor egy bank hitelt nyújt egy vállalkozónak, ezek mind piaci koordinációs helyzetek. Az ilyen kapcsolatok formalizálódnak szerződésekben, amelyek rögzítik az árakat, a mennyiségeket és a teljesítés feltételeit. A szerződés lényege, hogy mindkét fél tudja, mit vár el a másiktól, és milyen következményei vannak az ígéretek megsértésének.</p>
+<p><figure class="diagram" data-diagram-index="12"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP0nJiH034NxEOLBLe8Bf41RRKE311Um4XDcC_4WZxVOwJZ27Y5b2ggLk82rzo8J25bHKDf-__lRswGeUkY3mrgZm3D9J-5o-YbtiJrYocfdvvOHtDt3eyUwcc4RE-ZiWsq8g6xbL-g1X58WTQKixSMe0dkNFOLiOu8RpozniXjgR-VDBxiQ_aTVHxjMF6MIV3ariyG6kOMUc8y-sTXk_eHTK-ry9fqapd5K0l7jgrRpCHww6ANn_BqOCE3R7W4ps2TtDh9IAjvG5fRki2HsM-9cUlCN" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az alapja a piaci koordinációnak?<br />
+<strong>Válasz:</strong> Az egyenlőség és az önkéntesség.  </p>
+<p><strong>Kérdés:</strong> Milyen szerepet játszik az ár a piaci koordinációban?<br />
+<strong>Válasz:</strong> Az ár információs eszközként működik, amely összefoglalja a termék keresletét és kínálatát, és koordinálja a termelők és fogyasztók viselkedését.  </p>
+<p><strong>Kérdés:</strong> Hogyan formalizálódnak a piaci kapcsolatok a vállalatok között?<br />
+<strong>Válasz:</strong> Szerződésekben, amelyek rögzítik az árakat, mennyiségeket és a teljesítés feltételeit.  </p>
+<h2>Az adminisztratív koordináció és a hierarchia</h2>
+<p>Az adminisztratív koordináció teljesen más logika szerint működik. Itt a szereplők nem egyenrangúak – helyette alá- és fölérendeltségi viszonyok szabályozzák a kapcsolatokat. Gondoljunk egy államigazgatási szervezetre vagy egy nagy vállalat belső szervezetére. Az igazgató utasítást ad az osztályvezető számára, az osztályvezető utasítást ad az alkalmazottaknak, és így tovább. Az utasítások jogilag szabályozottak – vagyis pontosan meghatározzák, hogy ki mit kell, hogy tegyen, és milyen mértékben.</p>
+<p>Az adminisztratív koordináció nagy előnye, hogy képes nagy, összetett szervezeteket irányítani. Egy autógyárban több tízezer ember dolgozik, és mindegyikük tudja, hogy mit kell tennie. Ez az utasítások és a hierarchia révén lehetséges. Az adminisztratív koordináció azonban merev és lassú lehet. Ha valami megváltozik a piacon, a bürokratikus szervezet nehezebben alkalmazkodik, mint egy piaci szereplő. Az adminisztratív szervezetben az információ felfelé és lefelé áramlik a hierarchián keresztül, amely időigényes és információveszteséggel járhat.</p>
+<p>A vállalatok belső szervezete alapvetően adminisztratív koordináción alapul. Az igazgató nem „vásárol" munkát az alkalmazottaktól – hanem utasítást ad nekik. Az alkalmazottak nem szabadon választhatnak, hogy mit csinálnak – hanem azt teszik, amit az utasítás meghatároz. Ez a merevség azonban szükséges az összetett projektek koordinálásához. Egy új autómodell fejlesztése nem működne, ha minden egyes mérnök és munkás piaci alapon egyezkedne egymással.</p>
+<p><figure class="diagram" data-diagram-index="13"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP0n3eCm34NtdC8Nw0KwL31sQfTsTo5A0e58Za5gRj4ZC38mzGXHxzM0K4KP_V-p_UtCCn9tZHLOi2CuAmmAERxN-k83ny4-UnaaVrwhcjiQROF1CGlnQu73QSyVuSReuvGqBtRUZ6y6_Q4RVSQkv2fP9-GUHqLIOxLGedKiWOpIoSe3ODcOrgGjbE9CFTJEKMdQE1GcfTD64bAXJTrvYAE7oYbZKO4F-9XpkUMUJBPb-iSN" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen viszonyok szabályozzák az adminisztratív koordinációt?<br />
+<strong>Válasz:</strong> Alá- és fölérendeltségi viszonyok.  </p>
+<p><strong>Kérdés:</strong> Mi az adminisztratív koordináció előnye és hátránya?<br />
+<strong>Válasz:</strong> Előnye, hogy képes nagy, összetett szervezeteket irányítani; hátránya, hogy merev és lassú lehet az alkalmazkodásban.  </p>
+<p><strong>Kérdés:</strong> Hogyan működik az adminisztratív koordináció a vállalatok belső szervezetében?<br />
+<strong>Válasz:</strong> Az igazgató utasítást ad az alkalmazottaknak, akik nem választhatnak szabadon, hanem az utasításokat követik.  </p>
+<h2>A tranzakciós költségek: a koordináció ára</h2>
+<p>A piaci és adminisztratív koordináció közötti választás nem egy egyszerű ideológiai kérdés – hanem a <strong>tranzakciós költségek</strong> optimalizálásáról szól. Ronald Coase 1937-ben azt a kérdést vetette fel, amely azóta alapvetően megváltoztatta a közgazdaságtan gondolkodásmódját: miért léteznek egyáltalán a vállalatok? Ha a piac olyan hatékony koordinációs mechanizmus, akkor miért nem egyszerűen piaci szereplők között történik minden csere?</p>
+<p>A válasz a tranzakciós költségekben rejlik. Ezek azok a költségek, amelyek a gazdasági szereplők közötti csere végrehajtásához szükségesek. Képzeljük el, hogy egy vállalat egy alkatrészt szeretne vásárolni. Ez nem csupán az alkatrész ára – hanem sokkal több. Először is, meg kell keresni a megfelelő beszállítót. Ez időt és erőforrásokat igényel: információkeresés, telefonhívások, levelezés. Ezután meg kell tárgyalni az árról, a mennyiségről, a szállítási feltételekről. Ezt követően egy szerződést kell írni, amely rögzíti az összes feltételt. Végül pedig szükséges a szállítás szervezése, a minőség ellenőrzése, és a fizetés feldolgozása. Mindezek a tevékenységek költségekkel járnak – ezek a tranzakciós költségek.</p>
+<p>Oliver Williamson ezt az elgondolást fejlesztette tovább az 1970-es és 1980-as években. Ő azt az elvet fogalmazta meg, hogy a vállalatok addig terjesztik ki tevékenységüket, amíg a vállalaton belüli tranzakciók költségei alacsonyabbak a piaci cserénél. Azonban, amikor a vállalat túl nagy lesz, és a belső bürokratikus koordináció költségei megemelkednek, a vállalat újra a piaci cserére támaszkodik. Ez az elv segít megérteni, miért vannak a vállalatok olyan méretűek, amilyenek.</p>
+<p>Az OECD statisztikái világosan mutatják, hogy a tranzakciós költségek nem egyenlően oszlanak meg a világban. Az ingatlanügyletek tranzakciós költségei például Dánia esetében az ingatlan értékének mindössze 2,05%-a, míg Dél-Korea esetében 22,08%. Magyarország a felső középmezőnyben helyezkedik el 10,58%-kal. Ez az eltérés nem véletlenül történik – hanem az egyes országok jogi rendszereinek és intézményi szerkezetének tükrözése. A francia jogrendszerű országok – amelyekhez Magyarország is tartozik – átlagosan magasabb tranzakciós díjakat mutatnak (14,2%), mint a német vagy skandináv jogrendszerű országok. Ez azt sugallja, hogy a jogrendszer szerkezete jelentősen befolyásolja a tranzakciós költségeket.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a tranzakciós költség?<br />
+<strong>Válasz:</strong> A gazdasági szereplők közötti csere végrehajtásához szükséges költségek, mint például az információkeresés, tárgyalás, szerződéskötés és ellenőrzés.  </p>
+<p><strong>Kérdés:</strong> Mit mond Oliver Williamson a vállalatok méretéről a tranzakciós költségek alapján?<br />
+<strong>Válasz:</strong> A vállalatok addig terjesztik ki tevékenységüket, amíg a vállalaton belüli tranzakciós költségek alacsonyabbak, mint a piaci csere költségei; ha a belső költségek nőnek, visszatérnek a piaci csere használatához.  </p>
+<p><strong>Kérdés:</strong> Milyen tényezők befolyásolják a tranzakciós költségek országonkénti eltérését?<br />
+<strong>Válasz:</strong> Az országok jogi rendszere és intézményi szerkezete.  </p>
+<h2>A koordinációs formák spektruma</h2>
+<p>A vállalatok nem csupán két lehetőség közül választanak – a teljes piaci csere vagy a teljes szervezeti integráció. Helyette számos köztes forma létezik, amelyek különböző mértékben kombinálják a piaci és adminisztratív koordinációt.</p>
+<p>Az <strong>egyedi piaci kapcsolat</strong> a legegyszerűbb forma – egy vállalat egy másik vállalattól vásárol egy terméket vagy szolgáltatást, és az ügyletet egy szerződés szabályozza. Ez a forma akkor hatékony, amikor az ügyletek egyszerűek és nem igényelnek hosszú távú együttműködést.</p>
+<p>A <strong>stratégiai szövetség</strong> egy hosszú távú megállapodás, amely több évre vagy akár évtizedre szól. Ez a forma akkor hatékony, amikor az ügyletek hosszú távúak és összetettek, de a felek még nem akarnak teljes integrációba menni. Egy jó példa a MasterCard International és az ABN Amro Bank közötti szövetség, amely hosszú távú megállapodást hozott létre a bankkártya-üzletágban.</p>
+<p>A <strong>közös vállalkozás</strong> egy olyan szervezet, amelyet két vagy több vállalat közösen alapít. Ez a forma akkor hatékony, amikor az ügyletek nagyon összetettek és hosszú távúak, de a felek még nem akarnak teljes integrációba menni.</p>
+<p>Az <strong>összeolvadás vagy felvásárlás</strong> a legintenzívebb forma – egy vállalat egy másik vállalatot vesz fel, vagy két vállalat összeolvad. Ez a forma akkor hatékony, amikor az ügyletek olyan összetetek és hosszú távúak, hogy a teljes szervezeti integráció szükséges.</p>
+<p>Ezek a formák nem véglegesek – egy vállalat idővel az egyik formából a másikba mozoghat. Például, egy stratégiai szövetség idővel közös vállalkozássá vagy akár felvásárlássá fejlődhet, ha az ügyletek egyre összetettebbekké válnak.</p>
+<p><figure class="diagram" data-diagram-index="14"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0nRiCm34LtdOB87dJF4AH3ksJi66GWB5Pb95k6o1YeYrwZkyRE0N81Ngngl1NfoFV_6pvtebZqt2StOXSn4ApsEHVFWzMExIBmcajlDQxWmm4Sdi8xUOQHiME8E7QI4-eHrkij75wqeDftO6IGsQuJgRJp-2l-botctgwD2KnMKy8KysnLRjxzPB7iIsIcd2Rq3JuyKsejiLhIpVvqRiXAK3YywGOU8TvT1Z9Ir7Bk4V3lCBLBQbGfdKY01wLG5fr3e-L4tkreyEs1Fm00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen koordinációs formák léteznek a piaci és adminisztratív koordináció között?<br />
+<strong>Válasz:</strong> Egyedi piaci kapcsolat, stratégiai szövetség, közös vállalkozás, összeolvadás vagy felvásárlás.  </p>
+<p><strong>Kérdés:</strong> Mikor hatékony egy stratégiai szövetség?<br />
+<strong>Válasz:</strong> Amikor az ügyletek hosszú távúak és összetettek, de a felek még nem akarnak teljes integrációba menni.  </p>
+<p><strong>Kérdés:</strong> Lehet-e egy vállalat koordinációs formát váltani idővel?<br />
+<strong>Válasz:</strong> Igen, például egy stratégiai szövetség idővel közös vállalkozássá vagy felvásárlássá fejlődhet.  </p>
+<h2>A globalizáció hatása a koordinációra</h2>
+<p>A globalizáció alapvetően megváltoztatta a koordináció dinamikáját. Az elmúlt három évtizedben az információs technológia fejlődése és az internetes kommunikáció megjelenése drasztikusan csökkentette a tranzakciós költségeket. Ez azt jelenti, hogy az optimális koordinációs pont – ahol a piaci és adminisztratív koordináció költségei egyensúlyba kerülnek – jelentősen eltolódott a piaci koordináció felé.</p>
+<p>Gondoljunk a szoftvergyártásra. Az 1980-as évek előtt a szoftvergyártók általában nagy, vertikálisan integrált vállalatok voltak, amelyek szinte mindent maguk végeztek. Azonban az információs technológia fejlődésével és az internetes kommunikáció megjelenésével a tranzakciós költségek drasztikusan csökkentek. Manapság a szoftvergyártás sokkal jobban szétfragmentálódott – különböző cégek különböző komponenseket készítenek, és ezeket piaci alapon összekapcsolják. Az optimális koordinációs pont tehát az idővel eltolódott a szervezeti koordináció felől a piaci koordináció felé.</p>
+<p>A globalizáció azonban nem csupán a tranzakciós költségeket csökkentette. Új koordinációs kihívásokat is teremtett. A nemzetközi szállítási láncok összetettebbekké váltak, és az egyes vállalatok egyre több beszállítóra támaszkodnak különböző országokból. Ez azt jelenti, hogy a koordináció nem csupán egy vállalat és beszállítói között történik – hanem egy globális hálózatban, amely több kontinenst ölel fel.</p>
+<p>A COVID-19 járvány jól illusztrálta ennek a globális koordinációnak a sérülékenységét. Amikor a kínai gyárak bezártak, az autógyárak világszerte nem tudtak alkatrészeket szerezni. Ez azt mutatta, hogy a globális szállítási láncok túl merevek és centralizáltak voltak. Azóta a vállalatok arra törekednek, hogy diverzifikálják beszállítóikat és csökkentsék a függőséget egyetlen országtól vagy beszállítótól.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan változtatta meg a globalizáció a koordinációs dinamikát?<br />
+<strong>Válasz:</strong> Csökkentette a tranzakciós költségeket, és eltolta az optimális koordinációs pontot a piaci koordináció felé.  </p>
+<p><strong>Kérdés:</strong> Milyen új kihívásokat hozott a globalizáció a koordinációban?<br />
+<strong>Válasz:</strong> A nemzetközi szállítási láncok összetettebbé váltak, és a vállalatok egyre több beszállítóra támaszkodnak különböző országokból, ami globális hálózatot eredményez.  </p>
+<p><strong>Kérdés:</strong> Mit mutatott meg a COVID-19 járvány a globális koordinációval kapcsolatban?<br />
+<strong>Válasz:</strong> Hogy a globális szállítási láncok túl merevek és centralizáltak voltak, ezért a vállalatok igyekeznek diverzifikálni beszállítóikat és csökkenteni a függőséget.  </p>
+<h2>Az etikai és adminisztratív koordináció összefonódása</h2>
+<p>Az elmúlt évtizedekben egy új típusú koordináció jelent meg, amely az etikai normákat helyezi a középpontba. Az új fogyasztói mozgalmak – az organikus élelmiszer mozgalom, a fair trade mozgalom, a klímavédelem mozgalom – az etikai koordináció formái. Ezek a mozgalmak nem az állam által kikényszerített szabályok – hanem az etikai normák által motivált fogyasztói választások.</p>
+<p>Azonban az etikai koordináció nem marad tisztán etikai szinten. Ahogy nőnek és erősebbé válnak az új fogyasztói mozgalmak, az állam is kezd reagálni. Az Európai Unió például számos szabályozást vezetett be az organikus élelmiszerekre, az energiahatékonyságra és az emissziócsökkentésre vonatkozóan. Ez azt jelenti, hogy az etikai koordináció fokozatosan átalakulnak adminisztratív koordinációvá – az etikai normák törvényi előírásokká válnak.</p>
+<p>A vállalati felelősség fogalma ezt az összefonódást jól illusztrállja. A Patagonia ruházati vállalat az 1970-es évek óta támogatja a környezetvédelmet, és az összes nyereségének 1%-át környezetvédelmi szervezeteknek adományozza. Ez az etikai koordináció egy formája – a vállalat nem azért teszi ezt, mert törvény kötelezi, hanem mert azt gondolja, hogy ez a helyes dolog. Azonban a Patagonia felfedezett egy érdekes piaci mechanizmust is: a fogyasztók hajlandóak többet fizetni azokért a termékekért, amelyeket felelősen gyártottak. Ez azt jelenti, hogy a vállalati felelősség nem csupán etikai kérdés – hanem piaci előny is lehet.</p>
+<p>Az Unilever multinacionális vállalat számos fenntarthatósági programot indított, amelyek célja a szén-dioxid kibocsátás csökkentése, a víz felhasználás csökkentése és a hulladék csökkentése. Ezek a programok részben az etikai koordináció eredménye – a vállalat vezetői azt gondolják, hogy ez a helyes dolog. Azonban részben az adminisztratív koordináció eredménye is – az Európai Unió szabályozásai ezt követelik meg. És részben a piaci koordináció eredménye is – a fogyasztók egyre inkább támogatják az olyan vállalatokat, amelyek felelősen működnek.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi az etikai koordinációt?<br />
+<strong>Válasz:</strong> Az etikai normák által motivált fogyasztói választások, amelyek nem állami kényszerítésen alapulnak.  </p>
+<p><strong>Kérdés:</strong> Hogyan fonódik össze az etikai és az adminisztratív koordináció?<br />
+<strong>Válasz:</strong> Az etikai normák egyre inkább törvényi előírásokká válnak, így az etikai koordináció adminisztratív koordinációvá alakul.  </p>
+<p><strong>Kérdés:</strong> Miért lehet a vállalati felelősség piaci előny is?<br />
+<strong>Válasz:</strong> Mert a fogyasztók hajlandóak többet fizetni a felelősen gyártott termékekért, így a vállalatok piaci előnyhöz juthatnak.  </p>
+<h2>Összegzés: a koordináció jövője</h2>
+<p>(A szöveg ezen része nem volt megadva, így nem került feldolgozásra.)</p>
+<p>A piaci és adminisztratív koordináció közötti dinamika nem statikus. Az idő múlásával, a technológia és az intézmények változásával a koordináció formái is változnak. A globalizáció csökkentette a tranzakciós költségeket, amely a piaci koordináció felé tolódott el az optimális pont. Az etikai koordináció erősödése pedig új dimenziókat adott a vállalatok és érintettjeik közötti kapcsolatoknak.</p>
+<p><figure class="diagram" data-diagram-index="15"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP4nQWCn44NxESNWtXT84HA22I5DYdGXnNWbsuEq4aXZGnHo21zXoorS6No1mVVAMdQn2sw__lkZF_EKXP9iMm_2uYs-nvWC1-qQrYEkOcgruq0ETzfvYKMxJ4W5sPptIni0g96OyDCscn2z7jTCD-ajYFQbrJxyM7VJNdrSakToZGT8jX4Aws7kxExW6Vu2uiZrR5eEd8ia4Ztiq8sf6LB6wfX27qmDtx5UzAbp8UpedhK-m1_0k2ZEvuyr11_m9Ul9EHk4SVXRAEGkR4Qd9ozP-xLrLc2oauhNu85VfFC-ws70GwtkI62whV6qXMzZCLi_N0DNrciFK7lZ_6l3njZmVVD21SRgjScJ3MOu-Zy0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan változik a koordináció formája az idő múlásával?<br />
+<strong>Válasz:</strong> A technológia és intézmények változásával, valamint a globalizáció hatására a koordináció formái is változnak, például a piaci koordináció felé tolódik el az optimális pont.</p>
+<p><strong>Kérdés:</strong> Milyen hatással volt a globalizáció a tranzakciós költségekre?<br />
+<strong>Válasz:</strong> A globalizáció csökkentette a tranzakciós költségeket.</p>
+<p><strong>Kérdés:</strong> Milyen új dimenziót adott az etikai koordináció a vállalatok kapcsolataihoz?<br />
+<strong>Válasz:</strong> Az etikai koordináció erősödése új dimenziókat adott a vállalatok és érintettjeik közötti kapcsolatoknak, például a normák és fogyasztói elvárások figyelembevételét.</p>
+<hr />
+<p>A vállalatok számára ez azt jelenti, hogy nem elegendő csupán a törvényeket betartani. Figyelembe kell venniük az etikai koordinációt is – az új fogyasztói mozgalmak és a civil szervezetek által képviselt normákat. Azok a vállalatok, amelyek ezt figyelmen kívül hagyják, hosszú távon veszíthetnek piaci részesedést és reputációt. Azok a vállalatok azonban, amelyek proaktívan reagálnak az etikai koordinációra, versenyképes előnyre tehetnek szert.</p>
+<p><figure class="diagram" data-diagram-index="16"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZPAnJiCm48PtFyKfA-eBT40L5MMYL0XrlxRNrDYnAzkDb20UWaV8c86f4XERnNjnJje0wiBaa-_xVRz_U-83kd0ej0WoQ89bRBH6ZK628rHh6OyAi0OAKg44PQtRI1ERr70e11dMLP0DkWpGmzGMUpGLl0Y0gwVuuShOceeKh2YDYut7rBdj3pNM5R5Hi9LvHPgA5J4Uk1AlFmDcDg_Gro4U9HIspb4Ng4x3Z3yKvEvjIGNZVj1CPIar-9fSIJK5wldvtOCNua85ez7rO7mCyvEfs7eWNSR6iMkhH5B_4nLd9E7PGkAQGsMe9ayRNZFMtj3MwYhn-Xd_2XvfVmXzqfUaC3OGE9dl0jZjsGo7kd0MLOZlvV1-OzuTmPAS9rEfsEufsVnww_1Pbpa708eryLF33lCqfLVrfalYuCd7DkysVndhEdmLZdm3oPAOSCNVwHi0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért nem elég a vállalatok számára csak a törvények betartása?<br />
+<strong>Válasz:</strong> Mert figyelembe kell venniük az etikai koordinációt is, amelyet az új fogyasztói mozgalmak és civil szervezetek normái képviselnek.</p>
+<p><strong>Kérdés:</strong> Mi történhet azokkal a vállalatokkal, amelyek figyelmen kívül hagyják az etikai koordinációt?<br />
+<strong>Válasz:</strong> Hosszú távon piaci részesedést és reputációt veszíthetnek.</p>
+<p><strong>Kérdés:</strong> Milyen előnyt szerezhetnek azok a vállalatok, amelyek proaktívan reagálnak az etikai koordinációra?<br />
+<strong>Válasz:</strong> Versenyképes előnyre tehetnek szert.</p>
+<section class="case-studies">
+<h2>Hibakeresési esettanulmányok</h2>
+<p class="case-intro">Az alábbi helyzetek szándékosan hibásak. Olvasd el a szituációt, gondold végig a választ, és csak utána nyisd ki a megoldást.</p>
+<details class="case-study"><summary><span class="case-number">1. eset</span> <span class="case-title">Nem egyértelmű koordinációs mód</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy közepes méretű gyártóvállalatnál a menedzsment nem határozta meg világosan, hogy mely folyamatokat kell piaci alapon, és melyeket belső bürokratikus koordinációval irányítani. Ennek következtében a beszerzési osztály gyakran tárgyal különböző beszállítókkal, miközben a termelési részleg belső utasításokra támaszkodik. A két részleg közötti kommunikáció hiányos, és gyakran előfordulnak átfedések, késések és felesleges költségek. A vállalat hatékonysága jelentősen csökken, és a dolgozók elégedetlensége nő.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba abban rejlik, hogy a vállalat nem határozta meg egyértelműen a piaci és bürokratikus koordináció határait, ami tranzakciós költségek növekedéséhez és koordinációs zavarokhoz vezet. A megoldás az, hogy a menedzsment világosan elkülöníti, mely tevékenységek esetén érdemes piaci koordinációt alkalmazni (pl. beszállítók kiválasztása, szerződéskötés), és melyeket belső, bürokratikus koordinációval kell irányítani (pl. termelési folyamatok, belső utasítások). Ez csökkenti a tranzakciós költségeket, javítja a folyamatok átláthatóságát és hatékonyságát. Általános tanulság, hogy a koordinációs mechanizmusok tudatos megválasztása elengedhetetlen a gazdasági hatékonyság és a szervezeti működés optimalizálása érdekében.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">2. eset</span> <span class="case-title">Hiányzó piaci árjelzés</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalat beszállítói szerződéseiben az árakat nem rögzítik világosan, vagy azok nem tükrözik a piaci viszonyokat. Ennek következtében a beszerzési osztály nem kap pontos információt az alkatrészek valós piaci értékéről, így nem tudja hatékonyan összehasonlítani a beszállítókat. A beszállítók pedig nem érzik ösztönözve magukat az árak vagy minőség javítására, mert az árak nem változnak a kereslet és kínálat függvényében. Ez a helyzet hosszú távon a költségek növekedéséhez és a versenyképesség csökkenéséhez vezet.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a piaci koordináció alapvető eleme, az ár, nem jelenik meg megfelelő módon a szerződésekben, így az ár nem képes információt közvetíteni a kereslet-kínálat viszonyáról. A javítás érdekében a szerződéseket úgy kell kialakítani, hogy az árak rugalmasan tükrözzék a piaci feltételeket, például indexálással vagy rendszeres felülvizsgálattal. Ez ösztönzi a beszállítókat a versenyképes árazásra és minőségjavításra, miközben a beszerzési osztály hatékonyabban tud dönteni. Általános tanulság, hogy a piaci koordináció kulcseleme az árak megfelelő kialakítása és alkalmazása, amely információt és ösztönzőt is jelent a gazdasági szereplők számára.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">3. eset</span> <span class="case-title">Etikai koordináció elvárása piaci helyzetben</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy startup vállalat azzal a feltételezéssel indítja be beszállítói kapcsolatait, hogy a partnerek kizárólag etikai koordináció alapján, önzetlenül és bizalommal fognak együttműködni, ezért nem kötnek részletes szerződéseket, nem szabályozzák az árakat és a teljesítési feltételeket. Az első problémák megjelenésekor azonban a beszállítók nem teljesítenek időben, a költségek elszállnak, és a vállalat nem tudja hatékonyan kezelni a helyzetet. A bizalom gyorsan megrendül, és a működés ellehetetlenül.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba abban áll, hogy a piaci koordinációs mechanizmust nem megfelelően alkalmazták, és helyette túlzottan az etikai koordinációra támaszkodtak olyan helyzetben, ahol a tranzakciós költségek és a kockázatok magasak. A megoldás az, hogy a piaci kapcsolatokban világos szerződéseket kell kötni, amelyek rögzítik az árakat, mennyiségeket és határidőket, ezzel csökkentve az opportunizmus lehetőségét. A bizalom fontos, de nem helyettesítheti a formális koordinációt, különösen üzleti környezetben. Általános tanulság, hogy az etikai koordináció jól működik közösségi vagy családi környezetben, de a piaci viszonyok között a formális szerződések és árak alapvetőek a hatékony működéshez.</p></div></div></details>
+</section>
+</article>
+<footer class="doc-footer">Generálva: 2026-12-12 15:10</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+<script>
+(function () {
+    var server = "https://www.plantuml.com/plantuml/svg";
+    var diagrams = ["@startuml\nactor Kézműves\nactor Pék\nrectangle \"Közvetlen csere\" {\n  Kézműves --> Pék : Cipő\n  Pék --> Kézműves : Kenyér\n}\nrectangle \"Modern gazdaság\" {\n  Kézműves --> \"Pénz\" : Eladás\n  \"Pénz\" --> Pék : Vásárlás\n  Pék --> \"Pénz\" : Eladás\n  \"Pénz\" --> Kézműves : Vásárlás\n}\n@enduml", "@startuml\npackage \"Koordinációs mechanizmusok\" {\n  class Piaci {\n    - önérdek\n    - kölcsönös előny\n    - monetarizált kapcsolatok\n  }\n  class Bürokratikus {\n    - hierarchia\n    - utasítás\n    - jogilag szabályozott\n  }\n  class Etikai {\n    - viszonosság\n    - önzetlen cselekvés\n    - nem monetarizált\n  }\n  class Agresszív {\n    - kényszer\n    - erőfölény\n    - fenyegetés\n  }\n  Piaci --|> Bürokratikus : keverednek\n  Piaci --|> Etikai : keverednek\n  Bürokratikus --|> Agresszív : helyettesítheti\n}\n@enduml", "@startuml\ntitle Koordinációs mechanizmusok átalakulása\n\nstate \"Etikai koordináció\" as Etikai\nstate \"Agresszív koordináció\" as Agressziv\nstate \"Piaci koordináció\" as Piaci\nstate \"Bürokratikus koordináció\" as Bürokratikus\n\n[*] --> Etikai : Katasztrófa után\nEtikai --> Piaci : Helyzet stabilizálódik\nEtikai --> Bürokratikus : Helyzet stabilizálódik\n\n[*] --> Agressziv : Krízishelyzet\nAgressziv --> Piaci : Jogállamiság helyreáll\nAgressziv --> Bürokratikus : Átalakulás\n\n@enduml", "@startuml\ntitle Tranzakciós költségek és koordinációs formák\n\nactor Vállalat\nactor Beszállító\n\nVállalat -> Beszállító : Alkatrész keresése, tárgyalás\nVállalat -> Vállalat : Bürokratikus koordináció (belső)\nnote right: Alacsonyabb tranzakciós költségek\\nbár növekedhet nagy méretnél\n\nVállalat --> Piac : Piaci csere (magasabb költség nagy méretnél)\n\n@enduml", "@startuml\nactor Vállalat\nactor Beszállító\n\nVállalat -> \"Információkeresés\" : idő, erőforrás\nVállalat -> Beszállító : tárgyalás (ár, mennyiség, feltételek)\nVállalat -> \"Szerződéskötés\" : szerződés megírása\nVállalat -> \"Szállítás és ellenőrzés\" : szervezés, minőségellenőrzés\nVállalat -> \"Fizetés feldolgozása\"\n\nnote right: Ezek a lépések mind tranzakciós költségeket jelentenek\n@enduml", "@startuml\npackage \"Vállalat\" {\n  [Igazgató] --> [Alkalmazottak] : utasítások\n}\n\npackage \"Piac\" {\n  [Piaci szereplők] <--> [Szerződések]\n}\n\nnote left: Coase: Vállalat belső koordinációja helyettesíti a piaci szerződéseket\n\nnote right: Williamson: Vállalat mérete optimalizálódik a tranzakciós költségek alapján\n@enduml", "@startuml\nactor Fogyasztó\nentity Vállalat {\n  + Jó termékek, alacsony ár\n  + Rossz termékek, magas ár\n}\nFogyasztó --> Vállalat : Vásárlás, visszajelzés\nVállalat --> Fogyasztó : Termékek, árak\nnote right: Visszacsatolási mechanizmus\\nhatékonyság mérésére\n@enduml", "@startuml\npackage \"Gazdaság\" {\n  [Egyéni érdekek]\n  [Tranzakciós költségek]\n  [Vállalatok működése]\n  [Gazdaság szerkezete]\n}\n\n[Egyéni érdekek] --> [Vállalatok működése]\n[Tranzakciós költségek] --> [Vállalatok működése]\n[Vállalatok működése] --> [Gazdaság szerkezete]\n\nnote left: A gazdaság nem központi terv vagy véletlen,\\nhanem az egyéni érdekek és tranzakciós költségek\\noptimalizálásának eredménye.\n@enduml", "@startuml\nactor Fogyasztó\nactor Szállító\nactor Versenytárs\nactor Stratégiai_partner\nactor Állami_intézmény\nactor Civil_közösség\nactor Természeti_környezet\nactor Erős_vállalat\nactor Gyenge_vállalat\n\nFogyasztó --> Piaci_koordináció : vásárlás\nSzállító --> Piaci_koordináció : alkatrész eladás\nVersenytárs --> Piaci_koordináció : verseny\nStratégiai_partner --> Piaci_koordináció : közös projektek\n\nÁllami_intézmény --> Bürokratikus_koordináció : szabályozás, adózás\n\nCivil_közösség --> Etikai_koordináció : támogatás, normák\nTermészeti_környezet --> Etikai_koordináció : környezetvédelem\n\nErős_vállalat --> Agresszív_koordináció : kényszerítés\nGyenge_vállalat --> Agresszív_koordináció : alávetettség\n@enduml", "@startuml\npackage \"Koordinációs mechanizmusok\" {\n  [Etikai koordináció] --> [Vállalati felelősség]\n  [Bürokratikus koordináció] --> [Vállalati felelősség]\n  [Piaci koordináció] --> [Vállalati felelősség]\n}\n\n[Patagonia] --> [Etikai koordináció]\n[Patagonia] --> [Piaci koordináció]\n\n[Unilever] --> [Etikai koordináció]\n[Unilever] --> [Bürokratikus koordináció]\n[Unilever] --> [Piaci koordináció]\n@enduml", "@startuml\ntitle Intézmények szerepe az agresszív koordináció csökkentésében\n\nactor Állam\nrectangle \"Erős és független bíróságok\" as Bíróságok\nrectangle \"Hatékony rendőrség és ügyészség\" as Rendőrség\nrectangle \"Jogállamiság biztosítása\" as Jogállamiság\nrectangle \"Agresszív koordináció csökkenése\" as Csökkenés\n\nÁllam --> Bíróságok\nÁllam --> Rendőrség\nBíróságok --> Jogállamiság\nRendőrség --> Jogállamiság\nJogállamiság --> Csökkenés\n@enduml", "@startuml\ntitle Koordinációs formák a vállalatok és érintettjeik kapcsolataiban\n\npackage \"Koordinációs formák\" {\n  [Piaci koordináció]\n  [Bürokratikus koordináció]\n  [Etikai koordináció]\n  [Agresszív koordináció]\n}\n\n[Piaci koordináció] --> [Vállalatok]\n[Bürokratikus koordináció] --> [Vállalatok]\n[Etikai koordináció] --> [Vállalatok]\n[Agresszív koordináció] --> [Vállalatok]\n\n[Új fogyasztói mozgalmak] --> [Etikai koordináció]\n[Civil szervezetek] --> [Etikai koordináció]\n\nnote right of [Etikai koordináció]\n  Normaváltás: nem elég a törvények betartása,\n  etikai normák figyelembevétele szükséges\nend note\n@enduml", "@startuml\nactor Termelő\nactor Fogyasztó\n\nTermelő -> Piac: Termék kínálat\nFogyasztó -> Piac: Kereslet\nPiac -> Termelő: Árjelzés (információ)\nPiac -> Fogyasztó: Árjelzés (információ)\nTermelő -> Fogyasztó: Szerződés (ár, mennyiség)\nFogyasztó -> Termelő: Fizetés\n\nnote right: Piaci koordináció alapja az önkéntesség és az árjelzés\n@enduml", "@startuml\nactor Igazgató\nactor Osztályvezető\nactor Alkalmazott\n\nIgazgató -> Osztályvezető: Utasítás\nOsztályvezető -> Alkalmazott: Utasítás\nAlkalmazott -> Projekt: Végrehajtás\n\nnote right: Az adminisztratív koordináció hierarchikus és jogilag szabályozott\n@enduml", "@startuml\npackage \"Koordinációs formák\" {\n  [Egyedi piaci kapcsolat] --> [Stratégiai szövetség]\n  [Stratégiai szövetség] --> [Közös vállalkozás]\n  [Közös vállalkozás] --> [Összeolvadás/Felvásárlás]\n}\n\nnote right: A koordinációs formák spektruma a piaci kapcsolattól a teljes integrációig terjed\n@enduml", "@startuml\ntitle Koordináció formáinak változása az időben\n\nactor Technológia\nactor Intézmények\nactor Globalizáció\n\nrectangle \"Koordináció formái\" {\n  rectangle \"Adminisztratív koordináció\" as Admin\n  rectangle \"Piaci koordináció\" as Piac\n  rectangle \"Etikai koordináció\" as Etika\n}\n\nTechnológia --> Piac : Csökkenti tranzakciós költségeket\nIntézmények --> Etika : Erősíti normákat\nGlobalizáció --> Piac : Elmozdulás felé\n\nAdmin -[hidden]-> Piac\nPiac -[hidden]-> Etika\n@enduml", "@startuml\ntitle Vállalati reakciók az etikai koordinációra\n\nentity \"Vállalat\" as Company {\n  +Törvények betartása\n  +Etikai normák figyelembevétele\n}\n\nentity \"Fogyasztói mozgalmak\" as ConsumerMovements\nentity \"Civil szervezetek\" as NGOs\n\nConsumerMovements --> Company : Normák és elvárások\nNGOs --> Company : Normák és elvárások\n\nCompany --> \"Piaci részesedés\" : Befolyásolja\nCompany --> \"Reputáció\" : Befolyásolja\n\nnote right of Company\n  Proaktív reakció:\n  - Versenyképes előny\n  Figyelmen kívül hagyás:\n  - Piaci veszteség\n  - Reputációvesztés\nend note\n@enduml"];
+
+    function renderWithEncoder(source, image) {
+        try {
+            if (window.plantumlEncoder && window.plantumlEncoder.encode) {
+                var encoded = window.plantumlEncoder.encode(source);
+                image.src = server + "/" + encoded;
+                return true;
+            }
+        } catch (e) {
+            /* fall back to the server side URL */
+        }
+        return false;
+    }
+
+    diagrams.forEach(function (source, index) {
+        var figure = document.querySelector(
+            'figure.diagram[data-diagram-index="' + index + '"]'
+        );
+        if (!figure) {
+            return;
+        }
+        var image = figure.querySelector("img");
+        var ok = renderWithEncoder(source, image);
+        if (!ok && image.getAttribute("data-fallback-src")) {
+            image.src = image.getAttribute("data-fallback-src");
+        }
+        image.onerror = function () {
+            figure.innerHTML =
+                '<figcaption>A diagram nem tölthető be (PlantUML szerver hiba).</figcaption>';
+        };
+    });
+})();
+</script>
+</body>
+</html>

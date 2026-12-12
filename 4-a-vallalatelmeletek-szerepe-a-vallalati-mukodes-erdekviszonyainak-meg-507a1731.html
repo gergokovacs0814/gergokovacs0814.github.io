@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>4. A vállalatelméletek szerepe a vállalati működés érdekviszonyainak megértésében. A standard mikroökonómiai vállalatfelfogás lényege. A vállalat magatartási elmélete, és a két elméleti irányzat összehasonlítása.</title>
+<style>
+:root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1d2430;
+    --muted: #5a6472;
+    --accent: #2f5d8a;
+    --accent-soft: #e8eef6;
+    --border: #dfe4ea;
+    --code-bg: #f2f4f7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+}
+header.doc-header {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+header.doc-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+}
+header.doc-header .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+article.doc-body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 34px 44px;
+}
+article.doc-body h1 { font-size: 1.7rem; margin-top: 1.4em; }
+article.doc-body h2 {
+    font-size: 1.4rem;
+    margin-top: 1.8em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+article.doc-body h3 { font-size: 1.15rem; margin-top: 1.5em; color: var(--accent); }
+article.doc-body h4 {
+    font-size: 1rem;
+    margin-top: 1.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+article.doc-body p { margin: 0.85em 0; }
+article.doc-body ul, article.doc-body ol { padding-left: 1.4em; }
+article.doc-body li { margin: 0.25em 0; }
+article.doc-body code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+article.doc-body pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+}
+article.doc-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+figure.diagram {
+    margin: 26px 0;
+    padding: 16px;
+    background: #fbfcfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+figure.diagram img { max-width: 100%; height: auto; }
+figure.diagram figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ---- Debugging case studies ---- */
+section.case-studies {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 3px solid var(--accent-soft);
+}
+section.case-studies h2 {
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+.case-intro {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+}
+details.case-study {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fbfcfd;
+    overflow: hidden;
+}
+details.case-study[open] {
+    border-color: var(--accent);
+}
+details.case-study summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+}
+details.case-study summary::-webkit-details-marker { display: none; }
+details.case-study summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+}
+details.case-study[open] summary::before { transform: rotate(90deg); }
+.case-number {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+}
+.case-title { color: var(--ink); }
+.case-question {
+    display: block;
+    margin-top: 4px;
+    padding-left: 1.1em;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.88rem;
+}
+.case-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+}
+.case-scenario {
+    background: #fff;
+    border-left: 4px solid #d98324;
+    border-radius: 4px;
+    padding: 2px 14px;
+    margin: 14px 0;
+}
+.case-solution {
+    background: #f0f6f2;
+    border-left: 4px solid #2f8a5d;
+    border-radius: 4px;
+    padding: 2px 14px;
+}
+.case-solution h4 {
+    color: #2f8a5d;
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+}
+footer.doc-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    article.doc-body { padding: 20px 18px 30px; }
+    .page { padding: 18px 10px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc-header">
+    <h1>4. A vállalatelméletek szerepe a vállalati működés érdekviszonyainak megértésében. A standard mikroökonómiai vállalatfelfogás lényege. A vállalat magatartási elmélete, és a két elméleti irányzat összehasonlítása.</h1>
+    <div class="subtitle">Államvizsga tétel &mdash; interaktív tananyag</div>
+</header>
+<article class="doc-body">
+<h3>A vállalatelméletek fogalmi kerete: a társadalmi munkamegosztás, specializáció…</h3>
+<p>Ahhoz, hogy megértsük, miért és hogyan jönnek létre a vállalatok, először azt kell feltárni, hogy a modern gazdaság alapvetően miből épül fel. Az alapot a társadalmi munkamegosztás képezi – egy olyan történelmi folyamat, amely az emberiség gazdasági fejlődésének kezdete óta folyamatosan bővül. Adam Smith 1776-ban megjelent klasszikus műve, az „A nemzetgazdaságtan vizsgálata" ezt az intuíciót már felismerte: a munkamegosztás révén az emberek nem mindent maguknak termelnek, hanem az egyes tevékenységekre szakosodnak.</p>
+<p>Ez a specializáció azonban nem önmagáért való. A valódi gazdasági értelme abban rejlik, hogy a munkamegosztásban résztvevők nagyobb teljesítményre képesek. Gondoljunk egy egyszerű példára: egy kézműves, aki egyedül készít cipőt és ruhát, kevesebbet termel, mint két szakosodott munkás, akik közül az egyik csak cipőre, a másik csak ruhára koncentrál. A specializáció tehát hatékonyságot hoz – több és jobb minőségű terméket lehet előállítani ugyanannyi erőforrásból.</p>
+<p>De a specializáció szükségszerűen magával hozza a cserét. Ha az emberek különböző dolgokat termelnek, akkor ahhoz, hogy mindegyikük hozzájusson ahhoz, amire szüksége van, egyenlíteniük kell a terméket. Ez a csere nem csupán egy mellékhatása a munkamegosztásnak – ez az a mechanizmus, amely a rendszert működőképessé teszi.</p>
+<h4>A koordináció szükségessége és intézményei</h4>
+<p>A csere azonban nem történhet meg magától. Ahhoz, hogy az emberek rendszeresen kapcsolatba kerüljenek egymással, és hogy a gazdaság szereplői tudják, mit, kinek és milyen feltételek mellett adnak át, szükség van koordinációs eszközökre és intézményekre. Ez a koordináció a gazdaság szervezésének központi kérdése.</p>
+<p>A közgazdasági elmélet két alapvető koordinációs mechanizmust különböztet meg: a <strong>piacot</strong> és a <strong>szervezeteket</strong>. A piacon az ármechanizmus működik – az árak jelzik, hogy mit és mennyit érdemes termelni, és az egyéni szereplők ezekre az árakra reagálva hozzák meg döntéseiket. Ez egy decentralizált, önszerveződő rendszer. Ezzel szemben a szervezeteken belül az <strong>adminisztratív irányítás</strong> működik – valaki (a vezetés) utasítást ad, és a többiek azt végrehajtják.</p>
+<p>A valóságos gazdaságban azonban nem tiszta piac vagy tiszta szervezet működik, hanem a kettő együttesen. Azt, hogy egy adott tranzakció vagy koordinációs feladat mikor és milyen módon valósul meg, döntően az információ határozza meg. Ha az információ könnyen elérhető és feldolgozható, akkor a piaci koordináció hatékony. Ha azonban az információ szétszórt, bizonytalanságok vannak, vagy az egyeztetés költséges, akkor a szervezeti koordináció lehet előnyösebb.</p>
+<p><figure class="diagram" data-diagram-index="0"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP4nJWCn44LxdsAKAXIvm1Oe1HKq24JwYNVa67lNo7PI655m18xWCWLLZZ3YNemfs2KAfJN__Vb_l4uPOzuFNcMRFS5T2B6t8rTj-PHW8Bt3qPPXdu8318EbnyJLR75K2dKE4HuBHNhnNnzAHT8PHoC-YtkBseARsotWLS4aXzKry7kShO0E7WWDLmzOW6j45r6GCzLAmCcbWrloXO-972n_c2lrzYTAqnweKBwOPzCcWhSuDy6RKFZanFKfIz7Fp5MQYsmQjVM_K0SRFff8EtnkKZZOb0hgX3buURSaiy92NZpCkURVn4gjQUpbkxu1" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a társadalmi munkamegosztás gazdasági jelentősége?<br />
+<strong>Válasz:</strong> A társadalmi munkamegosztás lehetővé teszi a specializációt, amely hatékonyságot és nagyobb termelési teljesítményt eredményez.</p>
+<p><strong>Kérdés:</strong> Milyen két alapvető koordinációs mechanizmust különböztet meg a közgazdasági elmélet?<br />
+<strong>Válasz:</strong> A piacot (ármechanizmus) és a szervezeteket (adminisztratív irányítás).</p>
+<p><strong>Kérdés:</strong> Mikor előnyösebb a szervezeti koordináció a piaci koordinációval szemben?<br />
+<strong>Válasz:</strong> Amikor az információ szétszórt, bizonytalan, vagy az egyeztetés költséges.</p>
+<h2>A vállalat mint koordinációs forma</h2>
+<p>Ebben a kontextusban jelenik meg a vállalat. A vállalatelméletek azt vizsgálják, hogy miért és hogyan alakulnak ki ezek a szervezeti formák, meddig terjednek, és hogyan strukturálódnak belülről. Három alapvető kérdés vezérli ezt a vizsgálódást:</p>
+<p>Először is: <strong>miért jelenik meg szervezeti koordináció a gazdaságban?</strong> Szükségszerű-e, és miért éppen a vállalat lesz a szervezeti koordináció kereteként? Másodszor: <strong>meddig terjed a vállalat tevékenysége?</strong> Hol húzódik a határ a piaci és szervezeti koordináció között? Harmadszor: <strong>hogyan strukturálódik belülről a vállalat?</strong> Milyen formákban valósul meg az utasítások révén történő koordináció?</p>
+<p>A standard mikroökonómia hagyományosan ezekre a kérdésekre nem adott választ. A neoklasszikus elméletben a vállalat fekete dobozként jelenik meg – egy jogi egység, amely a rendelkezésére álló termelési lehetőségeket optimalizálja, teljes körű információ alapján, racionálisan. A szervezeti koordináció egyáltalán nem jelenik meg; minden koordináció a piacon történik. Ez az absztrakció azonban túl messzire megy: a valódi vállalatok nem fekete dobozok, hanem összetett szervezetek, ahol emberek dolgoznak, kommunikálnak, és egymásra hatnak.</p>
+<h4>Az elméleti megközelítések sokfélesége</h4>
+<p>Az elmúlt évtizedekben számos vállalatelmélet alakult ki, amelyek ezt a valóságot jobban megragadják. A <strong>magatartási vállalatelmélet</strong> például azt hangsúlyozza, hogy a vállalat nem egy egységes szereplő, hanem a működésében résztvevők koalíciója. Az emberek azért csatlakoznak a szervezethez, mert remélik, hogy így magasabb szinten elégíthetik ki szükségleteiket. Ez az aspirációs szint azonban nem maradhat tartósan alulteljesítve – ha az emberek nem érzik, hogy szükségleteiket kielégítik, kilépnek a szervezetből.</p>
+<p>A <strong>megbízó-ügynök elmélet</strong> az információs aszimmetriára fókuszál: a tulajdonos (megbízó) és a menedzsment (ügynök) között érdekütközések adódnak, mert az ügynök nem feltétlenül az megbízó érdekeit követi. A <strong>tranzakciós költség elmélet</strong> pedig azt vizsgálja, hogy a piac és a szervezet közötti határ miért ott húzódik, ahol húzódik – a koordináció költségei alapján.</p>
+<p>Ezek az elméletek különböző nézőpontokból világítanak meg egy közös valóságot: a vállalat nem egyszerűen egy termelési függvény, hanem egy komplex szervezet, amely a gazdaság szereplőit összeköti, és amelynek létezése, mérete és belső szerkezete gazdasági logika alapján érthető meg.</p>
+<p><figure class="diagram" data-diagram-index="1"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP4nRiCm34LtdO87I2wGeSZGgKMs8Zjh4ueYMYeincXrbYuPFMGe2lW2HEzLfd3T8fl0p_y-yRKjWhsSEdOIX0dsUcP6He4k986OknUcLoYL-e4gYNFOIExXwSHuR7FA1R30ZlopNgf-pkgE4hMrT6G8a_NTloMTugpUP_RPbgDpYn7Mwxjb3pOByLnMqEZ8ERf5lQx-6JVmG6n1EXQAAsXrcjzkoRc5xtNqFHtmA3_y8PHIiIaecMrmu_kVzAXJ7KX817JiMugMub8MWZxuWzZPwF5Qg64247TsETauPcIzDC6OEbedtTT7rAaD4H26tyQTsr9gxIk-0G00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit hangsúlyoz a magatartási vállalatelmélet?<br />
+<strong>Válasz:</strong> Hogy a vállalat a működésében résztvevők koalíciója, akik szükségleteik kielégítése érdekében csatlakoznak.</p>
+<p><strong>Kérdés:</strong> Mi a megbízó-ügynök elmélet fő problémája?<br />
+<strong>Válasz:</strong> Az információs aszimmetria és az érdekütközések a tulajdonos (megbízó) és a menedzsment (ügynök) között.</p>
+<p><strong>Kérdés:</strong> Mire fókuszál a tranzakciós költség elmélet?<br />
+<strong>Válasz:</strong> Arra, hogy a piac és a szervezet közötti határ a koordináció költségei alapján alakul ki.</p>
+<h3>A standard mikroökonómiai vállalatfelfogás: neoklasszikus elmélet, a vállalat mint jogi…</h3>
+<p>A neoklasszikus közgazdaságtan a 19. és 20. század fordulóján alakult ki, és a mai napig meghatározza az egyetemi mikroökonómia oktatást. Ennek az iskolának a vállalatfelfogása azonban radikálisan leegyszerűsített – és éppen ez az egyszerűsítés teszi lehetővé, hogy a közgazdászok matematikai eszközökkel elemezzék a gazdaságot. Ahhoz, hogy megértsük ezt a megközelítést, és azt is, hogy miért van szüksége kritikai reflexióra, végig kell menjünk azon az úton, ahogy a neoklasszikus elmélet a vállalatot definiálja és modellezi.</p>
+<h4>A vállalat mint fekete doboz: a jogi egység absztrakciója</h4>
+<p>A neoklasszikus közgazdaságtan a vállalatot elsősorban <strong>jogi egységként</strong> kezeli. Ez azt jelenti, hogy a vállalat egy olyan entitás, amely a jogrendszer által elismert, önálló szereplőként léphet fel a piacon. Tulajdonosa vagy tulajdonosai vannak, akiknek joguk van a vállalat eszközeire, és akik viselnek felelősséget a vállalat kötelezettségeiért. Ez a jogi meghatározás azonban csak a kiindulópont.</p>
+<p>A neoklasszikus elmélet a vállalatot egy <strong>fekete dobozként</strong> kezeli, amelynek belső működése nem érdekes. Az elmélet számára csak az számít, hogy a vállalat inputokat (munka, tőke, nyersanyag) vesz fel, és ezekből outputot (termékeket vagy szolgáltatásokat) állít elő. Ez az input-output kapcsolat a <strong>termelési függvénnyel</strong> írható le matematikailag. Például egy egyszerű termelési függvény így nézhet ki: Q = f(L, K), ahol Q a termelés mennyisége, L a munka, K pedig a tőke. Ez a függvény azt fejezi ki, hogy a termelés mennyisége az alkalmazott munka és tőke mennyiségétől függ.</p>
+<p>Ez az absztrakció azért hasznos, mert lehetővé teszi az elemzést. De ugyanakkor nagyon messzire megy: nem foglalkozik azzal, hogy a vállalaton belül emberek dolgoznak, hogy szervezeti hierarchia van, hogy információ áramlik, vagy hogy konfliktusok merülhetnek fel. A vállalat egyszerűen egy technikai transzformáció – semmi több.</p>
+<h4>A profitmaximalizálás mint viselkedési feltételezés</h4>
+<p>A neoklasszikus elmélet második kulcsfeltételezése az, hogy a vállalat <strong>profitot maximalizál</strong>. Ez azt jelenti, hogy a vállalat vezetése olyan döntéseket hoz, amelyek a bevétel és a költség közötti különbséget – vagyis a profitot – a lehető legmagasabbra emelik. Matematikailag ez így írható fel:</p>
+<p>π = P·Q − C(Q)</p>
+<p>ahol π a profit, P az ár, Q a termelés mennyisége, és C(Q) a termelés költsége. A vállalat azt az outputmennyiséget választja, amely ezt az egyenletet maximalizálja.</p>
+<p>Ez a feltételezés intuitív: ha a vállalat tulajdonosa pénzt fektet be az üzletbe, akkor nyilván azt szeretné, hogy az üzlet profitábilis legyen. De a valóságban a dolgok bonyolultabbak. A vállalat vezetője nem feltétlenül a tulajdonos – és akkor már nem egyértelmű, hogy a profit maximalizálása az ő célja. Továbbá, a vállalat számos más célt is követhet: piaci részesedés növelése, munkavállalók megelégedése, vagy hosszú távú túlélés. A neoklasszikus elmélet azonban ezeket a bonyolultságokat figyelmen kívül hagyja, és feltételezi, hogy egyetlen cél van: a profit maximalizálása.</p>
+<h4>Az egységes döntéshozó: a szervezeti valóság elhagyása</h4>
+<p>A harmadik feltételezés az, hogy a vállalat <strong>egységes döntéshozóként</strong> működik. Ez azt jelenti, hogy a vállalat úgy viselkedik, mintha egyetlen személy lenne, aki minden döntést meghozza. Nincs belső konfliktus, nincs kommunikációs probléma, nincs szervezeti politika. Az összes információ azonnal és költségmentesen elérhető a döntéshozó számára, és ő ezt az információt tökéletesen feldolgozza.</p>
+<p>Ez az absztrakció talán a legmesszemenőbb. A valódi vállalatok összetett szervezetek, ahol több szint van: a felső vezetés, a középvezetés, az operatív szint. Ezek a szintek nem mindig azonos információval rendelkeznek, és nem mindig azonos célokat követnek. Egy gyár termelési vezetője például azt szeretné, hogy a termelés zökkenőmentes legyen, míg a pénzügyi vezető azt szeretné, hogy a költségek alacsonyak legyenek. Ezek az érdekek ütközhetnek. De a neoklasszikus modellben ilyen konfliktusok nem léteznek.</p>
+<h4>A piaci koordináció és az információs mechanizmusok</h4>
+<p>A neoklasszikus elmélet feltételezi, hogy a gazdaságban a <strong>piaci koordináció</strong> működik. Ez azt jelenti, hogy az egyes vállalatok és fogyasztók közötti összes koordináció az <strong>árak</strong> révén történik. Az árak információs jelzések – ha egy termék iránti kereslet nő, az ár emelkedik, és ez a jel azt közvetíti a vállalatok felé, hogy több terméket érdemes termelni. Fordítva, ha a kereslet csökken, az ár esik, és a vállalatok csökkentik a termelést.</p>
+<p>Ez az információs mechanizmus elegáns és egyszerű. Az árak olyan információs csatornák, amelyek decentralizáltan, költségmentesen közvetítik az információt. Senki nem kell, hogy központilag koordinálja a gazdaságot – az árak ezt automatikusan megteszik. Ez az elképzelés Adam Smith „láthatatlan kezéhez" vezethető vissza: az egyéni érdekek követése, az ár-jelzésekre való reagálás, automatikusan az egész gazdaság javára vezet.</p>
+<p>De itt is van egy kritikus feltételezés: az információ <strong>szimmetrikus</strong>. Ez azt jelenti, hogy minden piaci szereplő ugyanannyi és ugyanolyan minőségű információval rendelkezik. A vevő tudja a termék valódi minőségét, az eladó tudja, hogy mit akar a vevő, és az árak tökéletesen tükrözik az összes releváns információt. A valóságban azonban az információ gyakran aszimmetrikus: az eladó többet tud a termék hibáiról, mint a vevő; a munkavállaló többet tud a saját termelékenységéről, mint a munkaadó.</p>
+<h4>Az ideális modell és a valóság közötti szakadék</h4>
+<p>A neoklasszikus vállalatelmélet tehát egy ideális modellt épít fel: egy olyan gazdaságot, ahol a vállalatok fekete dobozok, amelyek profitot maximalizálnak, egységes döntéshozóként működnek, és ahol az összes koordináció az árakon keresztül történik, tökéletes információ mellett. Ez a modell matematikailag elegáns és analitikusan kezelhető. De a valódi gazdaság ettől jelentősen eltér.</p>
+<p>Éppen ezért fontos, hogy a hallgatók megértsék: a neoklasszikus modell nem a valóság leírása, hanem egy <strong>idealizáció</strong>, amely bizonyos célokra hasznos, de korlátai vannak. Az elmúlt évtizedekben számos alternatív vállalatelmélet alakult ki, amelyek a valóságot jobban megragadják – de ezek a neoklasszikus modell alapjain építenek, és azt kritikailag továbbfejlesztik. Ahhoz, hogy ezeket megértsük, először ezt az alapmodellt kell tisztán látnunk.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan kezeli a neoklasszikus elmélet a vállalatot?<br />
+<strong>Válasz:</strong> Fekete dobozként, jogi egységként, amely inputokat vesz fel és outputot állít elő a termelési függvény alapján.</p>
+<p><strong>Kérdés:</strong> Mi a neoklasszikus elmélet fő viselkedési feltételezése a vállalatról?<br />
+<strong>Válasz:</strong> A vállalat profitot maximalizál.</p>
+<p><strong>Kérdés:</strong> Milyen feltételezéseket tesz a neoklasszikus modell az információról és a döntéshozatalról?<br />
+<strong>Válasz:</strong> Feltételezi az információ szimmetriáját, az egységes döntéshozót, aki tökéletesen és költségmentesen hozzáfér az összes információhoz.</p>
+<h3>A vállalat magatartási elmélete: a vállalat mint érintett koalíció, aspirációs szintek…</h3>
+<p>A neoklasszikus közgazdaságtan vállalatfelfogása, amelyet az előző fejezetben ismertettünk, számos ponton ütközik a valóságos szervezeti élet tapasztalataival. Az 1950-es és 1960-as évektől kezdve azonban egy alternatív megközelítés alakult ki, amely ezeket az ellentmondásokat közvetlenül megcímezi. Ez a <strong>magatartási vállalatelmélet</strong>, amely Herbert Simon, James March és Richard Cyert munkásságára épül. Ez az elmélet nem azt kérdezi, hogy a vállalat hogyan kellene, hogy működjön az ideális modellben, hanem azt, hogy valójában hogyan működik – és miért működik így.</p>
+<h4>A vállalat mint érintett koalíció</h4>
+<p>A magatartási elmélet alapvető intuíciója egyszerű, de radikális: <strong>a vállalat nem egy egységes szereplő, hanem az azt működtetők koalíciója</strong>. Ez azt jelenti, hogy a vállalat nem egy szuperorganizmus, amely saját céljait követi, hanem egy olyan közösség, ahol különböző emberek – tulajdonosok, menedzserek, munkavállalók, szállítók, sőt bizonyos értelemben az ügyfelek is – közösen működnek.</p>
+<p>De miért jönnek létre ezek a koalíciók? A válasz abban rejlik, hogy az emberek egyedül kevesebbet tudnak elérni, mint együtt. Gondoljunk egy szoftverfejlesztő csapatra: egy egyedüli programozó bizonyos feladatokat meg tud oldani, de egy nagyobb szoftver fejlesztéséhez szüksége van másokra – tervezőkre, tesztelőkre, projektmenedzserekre. Amikor ezek az emberek egy szervezetbe tömörülnek, együttesen olyan termékeket tudnak létrehozni, amelyeket egyedül soha nem tudnának. Ez az együttműködés azonban nem ingyenes – az emberek bizonyos kompromisszumokat kell, hogy kössenek.</p>
+<p>Amikor valaki csatlakozik egy szervezethez, tudja, hogy nem kaphat mindent, amit szeretne. A munkavállaló nem kaphat végtelenül magas fizetést, a tulajdonos nem kaphat végtelenül magas profitot, a szállító nem kaphat végtelenül magas árat. Helyette egy olyan egyensúly alakul ki, ahol mindegyik fél bizonyos szükségleteit kielégítik – de nem az összes szükségletét, és nem a maximális szinten.</p>
+<p><figure class="diagram" data-diagram-index="2"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/LP11QiD034NtSmhXjNE5aa8sfHGA2TaFjc9iongO6HViqfjauwKNMGLw0Lsi6Zi9wNB-l2_zhss8riU-8sEBw3mSUh9DwTY5c_21ZEKOqD_VFRVsIoOYItAzYVin2NA93qNErN2IcOpnM4JB5I5anzLc8tGrHtXtEk9Ir7BDuDl0qsxOR5uWsyalHva3jZbyUdUg8o3fQYzJo9H_H5lnDzLvI26caEjmvykQPLhc9_fVyDMoQ3aSa1eCwknavY71JuLMyfK7MpaDiXyTLVePRThZsaJVowwejWmQafOOnpg4qJP8enR9p8_P8fTwxZy0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a vállalat mint érintett koalíció fogalma?<br />
+<strong>Válasz:</strong> Azt jelenti, hogy a vállalat nem egységes szereplő, hanem különböző érintettek – tulajdonosok, menedzserek, munkavállalók, szállítók, ügyfelek – koalíciója, akik együttműködnek.</p>
+<p><strong>Kérdés:</strong> Miért jönnek létre a vállalaton belüli koalíciók?<br />
+<strong>Válasz:</strong> Mert az emberek egyedül kevesebbet tudnak elérni, mint együtt, így közösen hatékonyabb termékeket és szolgáltatásokat tudnak létrehozni.</p>
+<p><strong>Kérdés:</strong> Miért nem kaphat minden érintett a maximális szükségletének megfelelő juttatást?<br />
+<strong>Válasz:</strong> Mert kompromisszumokat kell kötni, és egyensúly alakul ki, ahol mindenki csak bizonyos szükségleteit elégítik ki, nem az összeset maximálisan.</p>
+<hr />
+<h4>Az aspirációs szintek: a kielégítés minimális küszöbe</h4>
+<p>Ez a kompromisszum azonban nem önkényes. A magatartási elmélet szerint minden érintettnek van egy <strong>aspirációs szintje</strong> – egy olyan szükséglet-kielégítési szint, amelyet elfogadhatónak tart. Ez az aspirációs szint nem fix; az emberek tanulnak a tapasztalatokból, és az aspirációs szintjük az idő múlásával változik. Ha valaki hosszú ideig 500 ezer forint havi fizetést kap, és ez alatt marad az aspirációs szintje, akkor valószínűleg másik munkát fog keresni. De ha az aspirációs szintje 400 ezer forint, akkor elégedett lesz.</p>
+<p>Az aspirációs szintek kritikus szerepet játszanak a szervezet stabilitásában. Amíg az érintett szükségletei az aspirációs szintje felett teljesülnek, marad a szervezetben. De ha tartósan az aspirációs szint alatt marad a kielégítés, az érintett kilép. Ez a mechanizmus sokkal reálisabb, mint a neoklasszikus modell feltételezése, hogy a vállalat egyszerűen profitot maximalizál. A valóságban a vállalat azt próbálja, hogy az összes érintett aspirációs szintjét teljesítse – vagy legalábbis azokét, akikre szüksége van.</p>
+<p>Vegyünk egy konkrét példát: egy gyártó vállalat vezetője azt szeretné, hogy a profit magas legyen. De a munkavállalók azt szeretik, hogy a fizetés magas legyen. A szállítók azt szeretik, hogy az ár magas legyen. A vevők azt szeretik, hogy az ár alacsony legyen. Ezek az érdekek nyilvánvalóan ütköznek. A vállalat vezetője nem tudja mindenkinek az összes igényét teljesíteni. Helyette olyan döntéseket hoz, amelyek az összes érintett aspirációs szintjét legalább minimálisan teljesítik. Ez nem optimális senkinek – de elfogadható mindenkinek.</p>
+<p><figure class="diagram" data-diagram-index="3"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZT8xRW8n483XVazXqNC1YeW8fOfG2YBw4JiWa_53E_P6x2qu0cMAL95o0OjxPTR1qYv14PKj-zFuBppd04s8XYelgzve3pQeoMiasDVEEfueOFNoRh4PYsMqRz2c4n5G-ihgoNXo1yGnN7KzIf_XebRHUzBNuzROde_vVX4vEFFd_lSb2Ah53iFvkCUibs1X9xZAYMhwK4vcija9y8tRwg2GfBL99wvAvGsxrJ8wVV10bzeRMiG0bkmHV2JOiBE7ArjTG6zpzqmzEoEbHZDtqJXMTVgsVSgGblBxT2c_JvVyV_GSRIqVvGS0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az aspirációs szint a magatartási vállalatelméletben?<br />
+<strong>Válasz:</strong> Az aspirációs szint egy elfogadható szükséglet-kielégítési szint, amelyet az érintett hajlandó elfogadni.</p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja az aspirációs szint a szervezet stabilitását?<br />
+<strong>Válasz:</strong> Ha az érintett szükségletei tartósan az aspirációs szint alatt maradnak, az érintett kilép a szervezetből, így az aspirációs szint kritikus a szervezet stabilitásához.</p>
+<p><strong>Kérdés:</strong> Miért nem tudja a vállalat vezetője minden érintett igényét maximálisan kielégíteni?<br />
+<strong>Válasz:</strong> Mert az érdekek ütköznek, ezért kompromisszumokat kell kötni, hogy legalább az aspirációs szinteket kielégítsék.</p>
+<hr />
+<h4>A korlátozott racionalitás: az információ valódi költsége</h4>
+<p>A neoklasszikus modell feltételezi, hogy a döntéshozó tökéletes információval rendelkezik, és ezt az információt tökéletesen feldolgozza. Ez az absztrakció azonban messze van a valóságtól. Az emberek – még a legokosabbak is – <strong>korlátozott kognitív kapacitással</strong> rendelkeznek. Az agy nem egy végtelen számítógép; az információfeldolgozásnak vannak határai.</p>
+<p>Herbert Simon ezt az intuíciót formalizálta a <strong>korlátozott racionalitás</strong> (bounded rationality) fogalmával. Ez azt jelenti, hogy az emberek szándékuk szerint racionálisak – azaz logikus döntéseket szeretnének hozni –, de az információfeldolgozó képességük korlátai miatt ezt csak részlegesen tudják megvalósítani. Egy vállalat vezetője például szeretne minden lehetséges szállítót megvizsgálni, mielőtt kiválaszt egyet. De az összes szállító felkutatása, az ajánlatok összehasonlítása, az információ feldolgozása időbe és pénzbe kerül. Ezért a vezetője nem vizsgál meg minden szállítót – csak néhányat, és az első olyan szállítót választja, amely az aspirációs szintjét teljesíti.</p>
+<p>Ez a viselkedés nem irracionális – sőt, racionális az információfeldolgozás költségeinek figyelembevétele mellett. De ez nem az a maximalizáló racionalitás, amelyet a neoklasszikus modell feltételez. Ez egy <strong>kielégítő racionalitás</strong> – az emberek nem az optimális megoldást keresik, hanem egy olyan megoldást, amely „elég jó".</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a korlátozott racionalitás fogalma?<br />
+<strong>Válasz:</strong> Azt, hogy az emberek szándékuk szerint racionálisak, de az információfeldolgozó képességük korlátai miatt csak részlegesen tudják megvalósítani a racionális döntést.</p>
+<p><strong>Kérdés:</strong> Miért választ egy vezető csak néhány szállítót a teljes körű vizsgálat helyett?<br />
+<strong>Válasz:</strong> Mert az információgyűjtés és feldolgozás költséges, ezért csak annyi szállítót vizsgál meg, amennyi az aspirációs szintjének kielégítéséhez szükséges.</p>
+<p><strong>Kérdés:</strong> Mi a különbség a neoklasszikus és a magatartási modell racionalitása között?<br />
+<strong>Válasz:</strong> A neoklasszikus modell maximalizáló racionalitást feltételez, míg a magatartási modell kielégítő racionalitást, ahol az emberek „elég jó" megoldást keresnek.</p>
+<hr />
+<h4>A döntési kritériumok: kielégítés helyett maximalizálás</h4>
+<p>Ez az eltérés a döntési kritériumokra is kihat. A neoklasszikus modellben a vállalat vezetője azt a döntést választja, amely a profitot maximalizálja. Ez azt jelenti, hogy az összes lehetséges alternatívát rangsorolja, és a legfelső helyen állót választja.</p>
+<p>A magatartási elméletben azonban a döntési kritérium más. Az érintett azt az alternatívát választja, amely az aspirációs szintjét teljesíti. Ez nem azt jelenti, hogy az első jó megoldást választja – az emberek még egy kicsit keresnek, hogy jobb megoldást találjanak. De nem keresnek végtelenül. Amint egy olyan megoldást találnak, amely az aspirációs szintjüket teljesíti, és amely „elég jó", azt választják.</p>
+<p>Ez a különbség mélyreható. Képzeljünk el egy vállalat vezetőjét, aki új szoftvert szeretne vásárolni. A neoklasszikus modellben ő megvizsgál minden szoftvert, kiszámítja, hogy melyik hozza a legtöbb profitot, és azt választja. A magatartási modellben azonban ő azt a szoftvert választja, amely teljesíti az aspirációs szintjét – például: megbízható, támogatott, és az ár nem haladja meg a költségvetést. Amint talál egy ilyen szoftvert, nem folytatja a keresést. Ez nem azért van, mert nem tudna jobb szoftvert találni – hanem azért, mert az információfeldolgozás költsége magasabb lenne, mint az előny.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen döntési kritériumot alkalmaz a magatartási elmélet a neoklasszikus maximalizálással szemben?<br />
+<strong>Válasz:</strong> A magatartási elmélet kielégítő döntési kritériumot alkalmaz, ahol az első olyan alternatívát választják, amely az aspirációs szintet teljesíti.</p>
+<p><strong>Kérdés:</strong> Miért nem keresnek az emberek végtelenül jobb megoldást a magatartási modell szerint?<br />
+<strong>Válasz:</strong> Mert az információfeldolgozás költsége magasabb lehet, mint a jobb megoldásból származó előny.</p>
+<p><strong>Kérdés:</strong> Hogyan választ egy vállalatvezető szoftvert a magatartási elmélet alapján?<br />
+<strong>Válasz:</strong> Olyan szoftvert választ, amely megbízható, támogatott, és az ár nem haladja meg a költségvetést, azaz amely kielégíti az aspirációs szintjét.</p>
+<hr />
+<h4>Az eltérések a standard mikroökonómiától: egy szisztematikus összehasonlítás</h4>
+<p>A magatartási elmélet és a neoklasszikus elmélet közötti eltérések nem csupán részletekben rejlenek – ezek az eltérések az elméleti alapokig nyúlnak. Négy kulcsponton különböznek:</p>
+<p>Először is, a <strong>szervezeti szerkezet</strong> kérdésében. A neoklasszikus modell a vállalatot fekete dobozként kezeli, amelynek belső működése nem érdekes. A magatartási elmélet azonban azt hangsúlyozza, hogy a vállalat egy összetett szervezet, ahol emberek dolgoznak, és ezek az emberek különböző célokat követnek. A szervezeti hierarchia, a kommunikáció, az információáramlás – mindez fontos.</p>
+<p>Másodszor, a <strong>célok</strong> kérdésében. A neoklasszikus modell azt feltételezi, hogy a vállalat egyetlen célt követez: a profit maximalizálása. A magatartási elmélet azonban azt mondja, hogy a vállalatnak nincs egyetlen célja – helyette több, gyakran ütköző cél van, amelyek az érintettekből származnak. A vállalat nem maximalizál – helyette kompromisszumokat köt az érintett aspirációs szintjei között.</p>
+<p>Harmadszor, az <strong>információ</strong> kérdésében. A neoklasszikus modell azt feltételezi, hogy az információ szimmetrikus és ingyenes. A magatartási elmélet azonban azt hangsúlyozza, hogy az információ szétszórt, aszimmetrikus, és költséges. Az információ beszerzésének, feldolgozásának és közvetítésének költsége jelentős, és ez a költség befolyásolja a döntéseket.</p>
+<p>Negyedszor, a <strong>racionalitás</strong> kérdésében. A neoklasszikus modell azt feltételezi, hogy az emberek tökéletesen racionálisak – azaz képesek az összes lehetséges alternatívát megvizsgálni, és az optimálisat választani. A magatartási elmélet azonban azt mondja, hogy az emberek korlátozott racionalitással rendelkeznek – szándékuk szerint racionálisak, de az információfeldolgozás korlátai miatt csak részlegesen tudják ezt megvalósítani.</p>
+<p>Ezek az eltérések nem csupán elméleti finomságok. Ezek az eltérések azt jelentik, hogy a vállalat működésének megértéséhez nem elegendő a neoklasszikus modell – szükség van egy olyan elméletre, amely a szervezeti valóságot jobban megragadja. A magatartási elmélet ezt az elméletet nyújtja.</p>
+<p><figure class="diagram" data-diagram-index="4"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP6zIWGn4CVxVOhjXNi04RbA454ix4DsTsuDoMGacHMD-1hsMrvX9MnXEo_cP3rGEEr2vl_ncsIRsIQUC3Hzi3ctDq2-7ehpKpP80uJGlZHjUt817XZCG1qLamkaHoZ0TNARQEVOe7roQ8ChCWUPSvrSnXqbbBbtyg4UXmYSrcGNnsU8iAhkPF6o3vgUJRAzewWfN2DUcmFMjHrj1TLBPo3WAl_caZUbLI_p3vNnP8Eyrzf3GTVrwf7FBFEeKtn8X4wD4v8_8lMo1Cwo7nN8_iQkoYjAkXvJ8Mqymltp_Susc_D_LZXjPQdyzpPJLEGrPmjnq2_v0W00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miben különbözik a magatartási elmélet a neoklasszikus modelltől a szervezeti szerkezet tekintetében?<br />
+<strong>Válasz:</strong> A magatartási elmélet a vállalatot összetett szervezetként, érintett koalícióként kezeli, míg a neoklasszikus modell fekete dobozként.</p>
+<p><strong>Kérdés:</strong> Hogyan viszonyulnak a vállalati célok a két modellben?<br />
+<strong>Válasz:</strong> A neoklasszikus modell egyetlen célt, a profit maximalizálását feltételezi, míg a magatartási elmélet több, gyakran ütköző célt és kompromisszumokat hangsúlyoz.</p>
+<p><strong>Kérdés:</strong> Mi a fő különbség az információ kezelésében a két modell között?<br />
+<strong>Válasz:</strong> A neoklasszikus modell az információt szimmetrikusnak és ingyenesnek tekinti, a magatartási elmélet pedig költségesnek és aszimmetrikusnak.</p>
+<p><strong>Kérdés:</strong> Milyen racionalitást feltételez a magatartási elmélet?<br />
+<strong>Válasz:</strong> Korlátozott racionalitást, ahol az emberek szándékuk szerint racionálisak, de az információfeldolgozás korlátai miatt csak részlegesen tudják megvalósítani a racionális döntést.</p>
+<h3>A megbízó-ügynök elmélet: tulajdonos és menedzsment szétválása, érdek-összeütközések…</h3>
+<p>A modern vállalat egy paradoxon. Elméletileg a tulajdonosé – ő fektetett be pénzt, ő viseli a kockázatot, és ő jogosult az ebből származó profitra. Gyakorlatban azonban a tulajdonos gyakran nem dönti el, hogy a vállalat mit termel, hogyan termel, vagy kivel üzletel. Ezeket a döntéseket a menedzsment hozza. Ez a szétválás – a tulajdonjog és az irányítás szétválása – a modern gazdaság egyik legfontosabb jelensége, és a megbízó-ügynök elmélet ennek az ellentmondásnak a megértésére irányul.</p>
+<h4>A szétválás történeti háttere és gazdasági szükségessége</h4>
+<p>Az ipari forradalom előtt a vállalatok általában kicsik voltak, és a tulajdonos maga irányította az üzletet. Az apa átadta a fiának a kézműhelyt vagy a boltot, és a fiú azt ugyanúgy vezette, ahogy az apja. De ahogy a vállalatok nőttek – különösen a 19. és 20. századi nagy gyárak és vasúttársaságok –, ez a modell már nem működött. Egy nagy gyár vezetéséhez szükség volt szakképzett menedzserekre, akik nem voltak a tulajdonosok. A tulajdonosok pedig gyakran nem voltak képesek vagy nem akartak a napi operatív döntéseket hozni.</p>
+<p>Ez a szétválás gazdaságilag szükséges volt. A nagy tőkebefektetéseket igénylő vállalatok – például a vasúttársaságok – nem egy ember vagy egy család pénzéből finanszírozódtak. Helyette több befektető közösen fektetett be, és ezek a befektetők nem voltak képesek vagy nem akartak a napi irányítást végezni. Szükség volt olyan menedzserekre, akik ezt az irányítást végezték. Ez a szétválás azonban egy új problémát hozott létre: hogyan lehet biztosítani, hogy a menedzserek a tulajdonosok érdekeit követik, és nem az övéket?</p>
+<p><figure class="diagram" data-diagram-index="5"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NOyn3e9044NxFSKS02z0OOYzqSBORsH0ODqrEmE9t6PB2belC1TpJ8W4ovd_t__v1R6Dt3-SiJSE4IwzisqPVA3bSKIFvKWOZLarsErN0N8uO8KT8yj46V1YQqDjLfCILqdEMMTPYTCJesMP1oZbxRyWTXaqKP9_oSoIQ5FtHvzZg1e6RGZKEoP9jV614M9Jtpd_hL03QFGc5sYKYGTDqyCQKw0lTVy7" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért vált szükségessé a tulajdonjog és az irányítás szétválása a vállalatoknál?<br />
+<strong>Válasz:</strong> Mert a vállalatok mérete nőtt, és a tulajdonosok nem voltak képesek vagy nem akartak a napi operatív döntéseket hozni, ezért szakképzett menedzserekre volt szükség az irányításhoz.</p>
+<p><strong>Kérdés:</strong> Milyen problémát vetett fel a tulajdonjog és az irányítás szétválása?<br />
+<strong>Válasz:</strong> Azt a problémát, hogy hogyan lehet biztosítani, hogy a menedzserek a tulajdonosok érdekeit kövessék, és ne a sajátjaikat.</p>
+<p><strong>Kérdés:</strong> Hogyan finanszírozták a nagy tőkebefektetéseket igénylő vállalatokat?<br />
+<strong>Válasz:</strong> Több befektető közösen fektetett be, akik nem végezték a napi irányítást, ezért menedzserekre volt szükség.</p>
+<h4>Az érdek-összeütközések természete és forrásai</h4>
+<p>Ez az alapvető kérdés vezet a megbízó-ügynök elmélethez. A megbízó (a tulajdonos) és az ügynök (a menedzser) között érdek-összeütközések adódnak, és ezek az összeütközések nem véletlenül, hanem szükségszerűen merülnek fel.</p>
+<p>Az első forrás az <strong>információs aszimmetria</strong>. A menedzser, aki napi szinten dolgozik a vállalatban, sokkal többet tud a vállalat valódi helyzetéről, mint a tulajdonos. A menedzser tudja, hogy mely projektek jövedelmezőek, mely munkavállalók produktívak, mely szállítók megbízhatóak. A tulajdonos azonban ezt az információt nem ismeri – vagy csak késve, és szűrt formában kapja meg. Ez az információs előny lehetőséget ad a menedzsernek arra, hogy saját érdekeit az információ aszimmetriájának kihasználásával érvényesítse.</p>
+<p>A második forrás az <strong>érdekek eltérő természete</strong>. A tulajdonos azt szeretné, hogy a vállalat profitábilis legyen, és hogy a profit az ő kezébe kerüljön. A menedzser azonban más érdekeket követhet. Szerethet egy nagyobb fizetést, egy szebb irodát, több szabadságot, vagy egyszerűen azt, hogy kevesebbet dolgozzon. Ezek az érdekek nem feltétlenül összeegyeztethetőek a profit maximalizálásával. Egy menedzser például azt szerethet, hogy a vállalat lassan nőjön, de stabil legyen – mert ez kevesebb stresszt jelent számára. De a tulajdonos azt szeretné, hogy a vállalat gyorsan nőjön, még ha ez nagyobb kockázattal is jár.</p>
+<p>A harmadik forrás az <strong>ellenőrzés hiánya</strong>. A tulajdonos nem tudja érdemben ellenőrizni a menedzser tevékenységét. Még ha a tulajdonos hozzáfér is a számviteli adatokhoz, nem tudja, hogy a menedzser valóban az optimális döntéseket hozza-e. Képzeljünk el egy vállalat tulajdonosát, aki egy másik városban lakik. Ő látja a havi pénzügyi kimutatásokat, de nem tudja, hogy a menedzser valóban az összes lehetséges szállítót megvizsgálta-e, vagy csak az első kettőt. Nem tudja, hogy a menedzser valóban a legjobb döntéseket hozza-e, vagy csak olyan döntéseket, amelyek az ő számára kényelmes munkát biztosítanak.</p>
+<p><figure class="diagram" data-diagram-index="6"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TL4xJWCn4Ett55E2n5vW2vGc1GKI4YWLpIGxOPtrHx8d27m3IexWCZNILdGZxiLOHDf5YFQzUJzxbHWZ7vrjSCSXmiFHug4FFgGpS4kU-fmeDitCGNiz4z31sZvBYL9I6A-0h2N_zHwpd58pNwbaOT31ZT-7wAJiZ7mam9IDSyJH85omJDijcCN1vT98dUxn88L1Jh6daKQrEoE36WKF3b-CGsko5Akry5TtrMyKjsYHLNaNmzxmNqdZ0nD4ypHm1_9MargPKieadppALFTfj9Qioz5qZxxzVrKbVqnKGvQrUjLNUBruC1YC5F-gwIlolVxBDm00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az információs aszimmetria a megbízó-ügynök elméletben?<br />
+<strong>Válasz:</strong> Az, hogy a menedzser több és pontosabb információval rendelkezik a vállalat helyzetéről, mint a tulajdonos.</p>
+<p><strong>Kérdés:</strong> Milyen eltérések lehetnek a tulajdonos és a menedzser érdekei között?<br />
+<strong>Válasz:</strong> A tulajdonos a profit maximalizálását szeretné, míg a menedzser például magasabb fizetést, kényelmesebb munkakörülményeket vagy kevesebb stresszt preferálhat.</p>
+<p><strong>Kérdés:</strong> Miért nehéz a tulajdonosnak ellenőrizni a menedzser tevékenységét?<br />
+<strong>Válasz:</strong> Mert a tulajdonos nem rendelkezik közvetlen hozzáféréssel a napi operatív döntésekhez, és az információk késve vagy szűrve jutnak el hozzá.</p>
+<h4>Az információs aszimmetria mint központi probléma</h4>
+<p>Az információs aszimmetria azonban nem csupán egy információs probléma – ez egy <strong>erkölcsi kockázat</strong> (moral hazard) problémája. Az erkölcsi kockázat azt jelenti, hogy az egyik fél – jelen esetben a menedzser – olyan viselkedésre hajlamos, amely a másik fél – a tulajdonos – érdekeit csorbítja, mert az első fél tudja, hogy a második fél nem tudja ezt az viselkedést megfigyelni.</p>
+<p>Konkrétan: a menedzser tudja, hogy a tulajdonos nem tudja megfigyelni, hogy ő valóban keményen dolgozik-e vagy sem. Ezért a menedzser csábítva van arra, hogy kevesebbet dolgozzon, vagy olyan döntéseket hozzon, amelyek az ő kényelme szempontjából optimálisak, de a vállalat szempontjából nem. Ez nem azt jelenti, hogy a menedzserek szükségszerűen rossz emberek – hanem azt, hogy az emberi természet olyan, hogy az emberek hajlamosak arra, hogy saját érdekeit követik, ha erre lehetőségük van.</p>
+<p>Az információs aszimmetria azonban nem csak az erkölcsi kockázatot hozza létre. Ez egy másik problémát is okoz: az <strong>ellentétes szelekciót</strong> (adverse selection). Ez azt jelenti, hogy a tulajdonos nem tudja, hogy a menedzser valóban képes-e a vállalat irányítására. A menedzser azt állíthatja, hogy ő a legjobb, de a tulajdonos ezt nem tudja ellenőrizni. Ez azt jelenti, hogy a tulajdonos kockázatot vállal azzal, hogy egy olyan menedzserrel szerződik, aki valójában nem olyan jó, mint amilyennek állítja magát.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent az erkölcsi kockázat a megbízó-ügynök elméletben?<br />
+<strong>Válasz:</strong> Azt, hogy a menedzser olyan viselkedésre hajlamos, amely a tulajdonos érdekeit sérti, mert a tulajdonos nem tudja ezt a viselkedést megfigyelni.</p>
+<p><strong>Kérdés:</strong> Mi az ellentétes szelekció problémája ebben az elméletben?<br />
+<strong>Válasz:</strong> Hogy a tulajdonos nem tudja biztosan, hogy a menedzser valóban alkalmas-e a vállalat irányítására, mert a menedzser ezt nehezen bizonyítja.</p>
+<p><strong>Kérdés:</strong> Miért nem feltétlenül rosszindulatú a menedzser erkölcsi kockázata?<br />
+<strong>Válasz:</strong> Mert az emberi természetből fakad, hogy az emberek saját érdekeiket követik, ha erre lehetőségük van, nem pedig szándékos rosszindulatból.</p>
+<h4>A tőkepiac és a menedzserpiac mint korrekciós mechanizmusok</h4>
+<p>Azonban a megbízó-ügynök elmélet nem azt mondja, hogy a szétválás szükségszerűen katasztrofális. Helyette azt mutatja meg, hogy vannak olyan mechanizmusok, amelyek a menedzserek önérdekérvényesítési törekvéseit korlátozzák. Ezek közül a legfontosabbak a <strong>tőkepiac</strong> és a <strong>menedzserpiac</strong>.</p>
+<p>A tőkepiac az a hely, ahol a vállalatok részvényeit kereskedik. Ez a piac egy olyan „objektív értékelőként" működik, amely folyamatosan értékeli a vállalat teljesítményét. Ha a menedzser jól vezeti a vállalatot, a részvény ára emelkedik, és a tulajdonosok gazdagabbak lesznek. Ha a menedzser rosszul vezeti a vállalatot, a részvény ára esik. Ez az ár-jelzés információt szolgáltat a tulajdonosoknak a menedzser teljesítményéről. Sőt, ez az ár-jelzés információt szolgáltat más potenciális befektetőknek is – és ez azt jelenti, hogy egy rosszul vezetett vállalat felvásárlás vagy vezetőváltás veszélyének van kitéve.</p>
+<p>Ez a mechanizmus erős ösztönzőt teremt a menedzserek számára arra, hogy jól vezessék a vállalatot. Ha a menedzser tudja, hogy a rossz teljesítmény a részvény árának esésére vezet, és hogy ez felvásárláshoz vagy vezetőváltáshoz vezethet, akkor nagyobb az ösztönzője arra, hogy jól teljesítsen.</p>
+<p>A menedzserpiac egy másik korrekciós mechanizmus. Ez az a piac, ahol a menedzserek versengenek a jobb, nagyobb vállalatok vezetői pozícióiért. Ha egy menedzser jól vezeti a vállalatát, akkor más vállalatok is szeretnék őt felvenni, és magasabb fizetést kínálnak. Ez azt jelenti, hogy a menedzserek reputációja – a piacon való megítélésük – fontos. Ha egy menedzser rossz reputációt szerez, akkor nehezebben talál jó munkát. Ez az ösztönző arra, hogy a menedzserek jól teljesítsenek, még akkor is, ha a jelenlegi vállalatban nem figyelik őket szorosan.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan működik a tőkepiac, mint korrekciós mechanizmus a megbízó-ügynök elméletben?<br />
+<strong>Válasz:</strong> A tőkepiac folyamatosan értékeli a vállalat teljesítményét, és a részvényárak változása jelzi a menedzser teljesítményét, ami ösztönzi a menedzsereket a jó vezetésre.</p>
+<p><strong>Kérdés:</strong> Mi a menedzserpiac szerepe az érdek-összeütködések mérséklésében?<br />
+<strong>Válasz:</strong> A menedzserpiac versenyt teremt a vezetői pozíciókért, és a jó menedzserek magasabb fizetést kapnak, míg a rossz reputációjúak nehezebben találnak munkát, így ösztönözve a jó teljesítményt.</p>
+<p><strong>Kérdés:</strong> Miért nem tökéletesek a tőkepiac és a menedzserpiac mechanizmusai?<br />
+<strong>Válasz:</strong> Mert nem képesek teljesen megszüntetni az érdek-összeütközéseket és az információs aszimmetriát, így mindig marad egy maradék probléma.</p>
+<h4>Az érdekeltségi rendszerek kialakítása: az elméleti megoldás</h4>
+<p>De a tőkepiac és a menedzserpiac nem tökéletes korrekciós mechanizmusok. Ezért a megbízó-ügynök elmélet azt vizsgálja, hogy a tulajdonos hogyan tud olyan <strong>érdekeltségi rendszert</strong> kialakítani, amely a menedzser viselkedését az ő érdekeit követő irányba tereli.</p>
+<p>Az érdekeltségi rendszer alapgondolata egyszerű: ha a menedzser profitálhat a vállalat jó teljesítményéből, akkor nagyobb az ösztönzője arra, hogy jól teljesítsen. Ez az alapgondolat számos konkrét formát ölthet. Az egyik leggyakoribb forma a <strong>teljesítménybér</strong> – a menedzser fizetésének egy része a vállalat teljesítményétől függ. Ha a vállalat profitábilis, a menedzser magasabb bért kap. Ha a vállalat veszteséges, a menedzser alacsonyabb bért kap.</p>
+<p>Egy másik forma a <strong>részvénybefektetés</strong> – a menedzser részvényt kap a vállalatban, vagy lehetőséget kap arra, hogy részvényt vásároljon. Ez azt jelenti, hogy a menedzser közvetlenül profitál a vállalat jó teljesítményéből, mert a részvény ára emelkedik. Ez egy erős ösztönző arra, hogy a menedzser jól teljesítsen.</p>
+<p>Egy harmadik forma az <strong>opciórendszer</strong> – a menedzser lehetőséget kap arra, hogy a jövőben részvényt vásároljon egy előre meghatározott áron. Ha a vállalat jól teljesít, és a részvény ára emelkedik, akkor a menedzser profitálhat az opció gyakorlásából. Ez szintén egy erős ösztönző.</p>
+<p>De ezek az érdekeltségi rendszerek nem tökéletesek. Egy teljesítménybér-rendszer például azt ösztönzi a menedzsereket, hogy rövid távú profitot maximalizáljanak, még akkor is, ha ez hosszú távú kárral jár. Egy részvénybefektetés vagy opció pedig azt ösztönzi a menedzsereket, hogy a részvény árát emeljék – még akkor is, ha ez nem a vállalat valódi értékét növeli, hanem csak az ár-manipulációt jelenti.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az érdekeltségi rendszer alapgondolata a megbízó-ügynök elméletben?<br />
+<strong>Válasz:</strong> Ha a menedzser profitálhat a vállalat jó teljesítményéből, akkor nagyobb az ösztönzője arra, hogy jól teljesítsen.</p>
+<p><strong>Kérdés:</strong> Milyen formái vannak az érdekeltségi rendszereknek?<br />
+<strong>Válasz:</strong> Teljesítménybér, részvénybefektetés és opciórendszer.</p>
+<p><strong>Kérdés:</strong> Milyen problémákat okozhatnak az érdekeltségi rendszerek?<br />
+<strong>Válasz:</strong> Rövid távú profitmaximalizálást ösztönözhetnek, illetve ár-manipulációhoz vezethetnek a részvényárakban.</p>
+<h4>Az elméleti keretrendszer összefoglalása</h4>
+<p>A megbízó-ügynök elmélet tehát azt mutatja meg, hogy a tulajdonos és a menedzser közötti szétválás szükségszerűen érdek-összeütközésekhez vezet. Ezek az összeütközések az információs aszimmetriából, az eltérő érdekekből, és az ellenőrzés hiányából adódnak. De az elmélet azt is mutatja meg, hogy vannak olyan mechanizmusok – a tőkepiac, a menedzserpiac, és az érdekeltségi rendszerek –, amelyek ezeket az összeütközéseket enyhítik. Ezek a mechanizmusok azonban nem tökéletesek, és mindig marad egy maradék probléma: a menedzser és a tulajdonos érdekeit soha nem lehet teljesen összhangba hozni.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen három fő forrásból erednek az érdek-összeütközések a megbízó-ügynök elmélet szerint?<br />
+<strong>Válasz:</strong> Információs aszimmetria, eltérő érdekek, és az ellenőrzés hiánya.</p>
+<p><strong>Kérdés:</strong> Milyen mechanizmusok segítenek enyhíteni az érdek-összeütködéseket?<br />
+<strong>Válasz:</strong> A tőkepiac, a menedzserpiac és az érdekeltségi rendszerek.</p>
+<p><strong>Kérdés:</strong> Lehet-e teljesen megszüntetni az érdek-összeütködéseket a tulajdonos és a menedzser között?<br />
+<strong>Válasz:</strong> Nem, mindig marad egy maradék probléma, és az érdekeiket soha nem lehet teljesen összhangba hozni.</p>
+<hr />
+<h3>A vállalatelméletek összehasonlítása: mikroökonómiai alapok, magatartási és…</h3>
+<p>Az eddig tárgyalt három vállalatelmélet – a neoklasszikus mikroökonómia, a magatartási elmélet, és a megbízó-ügynök elmélet – nem egymás helyettesítői, hanem egymásra épülő, illetve egymást kiegészítő perspektívák. Ahhoz, hogy megértsük a modern vállalat valódi működését, szükséges, hogy ezeket az elméleteket összevetjük, megértsük azok közös alapjait és alapvető különbségeit, valamint azt, hogy hogyan alkalmazhatók a gyakorlati vállalati problémák megoldásában. Ez a fejezet ezt az integrált megközelítést nyújtja.</p>
+<h4>A három elmélet közös mikroökonómiai alapja</h4>
+<p>Bár a három elmélet különböző nézőpontokból közelít a vállalathoz, mindegyik egy közös mikroökonómiai alapra épül: az <strong>erőforrások szűkössége</strong> és az <strong>alternatív költségek</strong> fogalmára. Ez az alapvetés azt mondja, hogy az emberek és szervezetek véges erőforrásokkal rendelkeznek, és ezeket az erőforrásokat különböző célok között kell elosztaniuk. Minden döntés, amely az egyik célra fordít erőforrást, azt jelenti, hogy egy másik célra nem fordítható. Ez az alternatív költség – a lemondott lehetőség értéke – minden gazdasági döntés középpontjában áll.</p>
+<p>A neoklasszikus elmélet ezt az alapvetést a <strong>profitmaximalizálás</strong> keretében értelmezi: a vállalat az erőforrásokat úgy osztja el, hogy a bevétel és a költség közötti különbséget maximalizálja. A magatartási elmélet ugyanezt az alapvetést a <strong>korlátozott racionalitás</strong> keretében értelmezi: az emberek az erőforrások szűkösségét és az alternatív költségeket figyelembe veszik, de az információfeldolgozás korlátai miatt nem tudnak optimális döntéseket hozni. A megbízó-ügynök elmélet pedig az <strong>információs aszimmetria</strong> keretében értelmezi: az erőforrások szűkösségét és az alternatív költségeket figyelembe kell venni, de az információ aszimmetrikus eloszlása miatt az egyik fél nem tudja biztosan, hogy a másik fél valóban az alternatív költségeket optimálisan kezeli-e.</p>
+<p>Ez a közös mikroökonómiai alapvetés azt jelenti, hogy a három elmélet nem egymásnak ellentmondó világokat ír le, hanem ugyanannak a valóságnak a különböző szintjeit. A neoklasszikus elmélet az ideális esetet írja le – amikor az információ szimmetrikus, a racionalitás tökéletes, és nincs érdek-összeütközés. A magatartási elmélet és a megbízó-ügynök elmélet pedig azt mutatja meg, hogy a valóságban ezek az ideális feltételek nem teljesülnek, és ennek milyen következményei vannak.</p>
+<p><figure class="diagram" data-diagram-index="7"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XLAzRi8m4Dxz52VMAY-0Eh2YgbM7Ylr8BgvbEqRs8RLfUO0-HaQ6JaXCRFTYTO1I4ePkbh_xVkwpPuanyjexjSBIeYQOBAHp3XqoEIzRHqns0XyAe7IO4ZnHiFsXDNQTZlS0T_0SGstOuvlnw4oR9QHBP-n5zlOab21YQKAJH_WFdpTrY5wwqiWEigxtnD5WHZSNrqVKs2VDB7CnVGWnst1e0_E_oZMvAZWTsgE4FLFjq8NqKhvRsHLoqEzDpdtnkfPAW8EOFIvViI9Ro3utGt9WA_jMjebE1XkbXhtTVnR5O2arsF04twHHgWbC48r-PGZrw2scCAyeDsyIK28UpGxqfx10bnUHJlzMWMPCk2tZchQAOUbacoinIisegV8d-W40" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a három vállalatelmélet közös mikroökonómiai alapja?<br />
+<strong>Válasz:</strong> Az erőforrások szűkössége és az alternatív költségek fogalma.</p>
+<p><strong>Kérdés:</strong> Hogyan értelmezi a neoklasszikus elmélet az erőforrások elosztását?<br />
+<strong>Válasz:</strong> Profitmaximalizálásként, ahol a vállalat a bevétel és költség különbségét maximalizálja.</p>
+<p><strong>Kérdés:</strong> Miben különbözik a magatartási elmélet a neoklasszikus elmélettől?<br />
+<strong>Válasz:</strong> A magatartási elmélet figyelembe veszi az információfeldolgozás korlátait és a korlátozott racionalitást.</p>
+<h4>Az információ szerepe: az elméletek közötti fő különbség</h4>
+<p><em>(A szöveg folytatása a következő szakaszban...)</em></p>
+<p>Ha egy szóban kellene összefoglalni, hogy mi a fő különbség a három elmélet között, az az <strong>információ</strong> lenne. A neoklasszikus elmélet azt feltételezi, hogy az információ szimmetrikus – mindenki ugyanannyi információval rendelkezik. A magatartási elmélet azt hangsúlyozza, hogy az információ <strong>szétszórt</strong> – az emberek különböző információval rendelkeznek, és az információ feldolgozása költséges. A megbízó-ügynök elmélet pedig azt mutatja meg, hogy az információ <strong>aszimmetrikus</strong> – az egyik fél több információval rendelkezik, mint a másik, és ezt az információs előnyt saját érdekeit követően használhatja fel.</p>
+<p>Ez az információs különbség mélyreható következményekkel jár. A neoklasszikus modellben az árak tökéletesen tükrözik az összes releváns információt, és ezért az árak révén történő koordináció tökéletesen működik. A magatartási modellben az árak nem tükrözik az összes információt, mert az információ feldolgozása költséges, és ezért az emberek nem tudnak minden információt feldolgozni. Ez azt jelenti, hogy az árak nem tökéletesen működnek koordinációs mechanizmusként, és ezért szükség van szervezeti koordinációra is. A megbízó-ügynök modellben az árak szintén nem tökéletesen működnek, de nem azért, mert az információ feldolgozása költséges, hanem azért, mert az egyik fél tudatosan elrejti az információt a másik fél elől.</p>
+<p><figure class="diagram" data-diagram-index="8"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XPA_JiCm4CRtFCKf4qZa1JgWCZ2WgeW17i19hiR4EIFxMYb1F0GxIySEJ9KoTJlnNhYf-Yz3MJpu-zrztvqz3gmypskRg8ATXtHgg4IgJ0egmFq2VUC84uy5Az8M8Nr4LraLGckgUG2qjQmiSWeV2HnuoB9RI5zqeqWHDGOCpPolPLaOMQSH9CS8tkXN7i73YGQnRLqZ-stpvFFKTwgqscQLPJ0NRIUoiT9HBbtx-tNcNFrZBIkEnzhp3SpGbivgrqOxgAIp76IbSPW9TIu_iIIJZMv8kcgGRB_KFTTlzSaRAioxiaT0ldVblNwdaJXg1wwVgx-54KnmWG7p_6ooIE_qBNci6y6pT0CKhj1wVEC5Nb_QXXgyn1YfZD_a3m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a fő különbség az információ kezelésében a három elmélet között?<br />
+<strong>Válasz:</strong> A neoklasszikus elmélet szimmetrikus információt feltételez, a magatartási elmélet szerint az információ szétszórt és feldolgozása költséges, míg a megbízó-ügynök elmélet az információ aszimmetriáját hangsúlyozza.</p>
+<p><strong>Kérdés:</strong> Miért nem működnek tökéletesen az árak koordinációs mechanizmusként a magatartási és megbízó-ügynök modellekben?<br />
+<strong>Válasz:</strong> A magatartási modellben azért, mert az információ feldolgozása költséges, a megbízó-ügynök modellben pedig azért, mert az egyik fél tudatosan elrejti az információt.</p>
+<p><strong>Kérdés:</strong> Mit jelent az információ aszimmetria a megbízó-ügynök elméletben?<br />
+<strong>Válasz:</strong> Azt, hogy az egyik fél több információval rendelkezik, mint a másik, és ezt az előnyt saját érdekei szerint használja fel.</p>
+<hr />
+<h4>A racionalitás koncepciójának evolúciója</h4>
+<p>A racionalitás fogalma szintén evolúciót mutat az elméletek között. A neoklasszikus elmélet a <strong>tökéletes racionalitást</strong> feltételezi: az emberek képesek az összes lehetséges alternatívát megvizsgálni, és az optimálisat választani. Ez egy olyan racionalitás, amely nem létezik a valóságban – de amely matematikailag kezelhető, és amely lehetővé teszi az elegáns modellek felépítését.</p>
+<p>A magatartási elmélet ezt a koncepciót a <strong>korlátozott racionalitásra</strong> módosítja: az emberek szándékuk szerint racionálisak, de az információfeldolgozás korlátai miatt csak részlegesen tudják ezt megvalósítani. Ez egy sokkal reálisabb koncepció, amely azt mutatja meg, hogy az emberek nem azért hoznak „rossz" döntéseket, mert irracionálisak, hanem azért, mert az információfeldolgozás költséges, és az emberek ezt a költséget figyelembe veszik.</p>
+<p>A megbízó-ügynök elmélet egy harmadik koncepciót vezet be: az <strong>érdekvezérelt racionalitást</strong>. Ez azt jelenti, hogy az emberek racionálisak – azaz logikus döntéseket hoznak –, de az ő racionálisságuk az ő érdekeit követi, nem pedig a másik fél érdekeit. Egy menedzser például racionálisan azt a döntést hozza, amely az ő fizetésének vagy kényelme növeli, még akkor is, ha ez a vállalat profitját csökkenti. Ez nem irracionális viselkedés – hanem az ő érdekeit követő racionális viselkedés.</p>
+<p><figure class="diagram" data-diagram-index="9"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP8nJWD134NxFOMLUdE152X2eOWG4a9SO9Hrbc4TJpJZR34e1-0OMwQWGje2qVbYU0D12Mnfw_lxVSlp92xARaD5n9KuhWbXyk1MFh0ZBzeb47tRxfBp4tWf0CvaZzetUY0KJ13FHoRW4jnZN9lsE0J0GH2Yhvza1dUUAsHm91ZPcNtheFKvrTgH4rT2s8hVME4Jj4ClvS7LVFQN0BSXadOISX0P8RWEErjKZH0iUHsYRLXvVLyZLO7ga8UipRUZyoL4FQHCM5ku8uyvcuH6GVGrLjYqcFKGaSPObcnXCSaY-jQo_qTQQCzYAx61v9wD0Soh6ggCqREKmBW1WpMH4B9-4ZJQP-tJZ_A8jIzETvzEhtulC8ERDf1-37cBKtCG_C6wqCsHAtkCBm00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a tökéletes racionalitás a neoklasszikus elméletben?<br />
+<strong>Válasz:</strong> Azt, hogy az emberek képesek az összes lehetséges alternatívát megvizsgálni és az optimális döntést meghozni.</p>
+<p><strong>Kérdés:</strong> Miért korlátozott a racionalitás a magatartási elmélet szerint?<br />
+<strong>Válasz:</strong> Mert az információfeldolgozás költséges, és az emberek csak részlegesen tudják feldolgozni az információkat.</p>
+<p><strong>Kérdés:</strong> Hogyan definiálja az érdekvezérelt racionalitást a megbízó-ügynök elmélet?<br />
+<strong>Válasz:</strong> Az emberek racionális döntéseket hoznak, de ezek a döntések az ő saját érdekeiket követik, nem feltétlenül a másik fél érdekeit.</p>
+<hr />
+<h4>Az érdekek kezelésének különböző megközelítése</h4>
+<p>Az elméletek közötti másik alapvető különbség az, hogy hogyan kezelik az <strong>érdekeket</strong>. A neoklasszikus elmélet azt feltételezi, hogy a vállalat egyetlen szereplő, amely egyetlen célt követez: a profit maximalizálása. Ez az absztrakció azt jelenti, hogy az érdek-összeütközések egyáltalán nem jelennek meg az elméletben. A vállalat egy fekete doboz, amely profitot maximalizál – és ennyi.</p>
+<p>A magatartási elmélet ezt az absztrakciót feloldja, és azt mutatja meg, hogy a vállalat valójában egy <strong>koalíció</strong>, ahol különböző érintetteknek különböző érdekeit vannak. A tulajdonos profitot szeretne, a munkavállaló magas fizetést szeretne, a szállító magas árat szeretne, a vevő alacsony árat szeretne. Ezek az érdekek ütköznek. A vállalat azonban nem szűnik meg működni emiatt – helyette olyan kompromisszumok alakulnak ki, ahol az összes érintett aspirációs szintje legalább minimálisan teljesül. Ez egy sokkal reálisabb kép, amely azt mutatja meg, hogy a vállalat nem egy egységes szereplő, hanem egy olyan közösség, ahol különböző emberek közösen működnek.</p>
+<p>A megbízó-ügynök elmélet pedig azt mutatja meg, hogy az érdek-összeütközések nem csupán a különböző érintettekből adódnak, hanem a <strong>szétválasztott döntéshozatalból</strong> is. Amikor a tulajdonos és a menedzser szétválnak, az érdek-összeütközések szükségszerűen megjelennek. A menedzser nem feltétlenül az ő érdekeit követi – helyette a saját érdekeit követheti. Ez az elmélet azt mutatja meg, hogy az érdek-összeütközések nem csupán egy szervezeti probléma, hanem egy <strong>strukturális probléma</strong>, amely a modern vállalat alapvető jellegzetességéből adódik.</p>
+<p><figure class="diagram" data-diagram-index="10"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP4nReGm44LxJZ6Yvm9RH1ifBLAaZRQV1I_nOkp87b3MKGwH8r1IK25HfHlbNi6mGQoKqd_-zxnlxnsXfRfI4MPaBBpK2Y-vqSRTX5HeaNidxD-vrYKst2g5YeURUF11u9vMvIYQdwyeiY8Zr8KI41-N319KKXEKPihtcUGXXey8DeiXIHuWVhRcB2SlliiAbGmBk7NnvBmdMDmf5kZWBBqWxcRN1cbhuTQ6wOotw8yACsVqTHbztZ6deZXnxtb8-BkuQXvBUBFcfBYhy5_izRLW1qyywa3pQZmIAd2UEmhSw3nDNJ1qMVqXlRbi1mUyS4l0dSr52IMFpTnDJ8XxeVFfotu1" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan kezeli a neoklasszikus elmélet az érdekeket?<br />
+<strong>Válasz:</strong> Feltételezi, hogy a vállalat egyetlen szereplő, amely kizárólag a profit maximalizálására törekszik, így az érdek-összeütközések nem jelennek meg.</p>
+<p><strong>Kérdés:</strong> Mit jelent a vállalat a magatartási elmélet szerint?<br />
+<strong>Válasz:</strong> Egy koalíció, ahol különböző érintetteknek eltérő érdekei vannak, és kompromisszumok révén működik.</p>
+<p><strong>Kérdés:</strong> Mi az érdek-összeütködések oka a megbízó-ügynök elméletben?<br />
+<strong>Válasz:</strong> A tulajdonos és a menedzser döntéshozatalának szétválasztása, ami strukturális érdek-összeütködéseket eredményez.</p>
+<hr />
+<h4>Az elméletek gyakorlati alkalmazása: a vállalati döntéshozatal</h4>
+<p>Ezek az elméleti különbségek nem csupán akadémiai érdekességek – ezek gyakorlati következményekkel járnak a vállalati döntéshozatalban. Vegyünk egy konkrét példát: egy vállalat vezetőjének azt kell eldöntenie, hogy új terméket vezessen-e be a piacra.</p>
+<p>A neoklasszikus elmélet alapján a döntés egyszerű: a vezetőnek kiszámítania kell, hogy az új termék várható profitja meghaladja-e a bevezetéshez szükséges költségeket. Ha igen, akkor be kell vezetni. Ez a megközelítés azonban figyelmen kívül hagyja a valódi döntéshozatal összetettségét. A vezetőnek nem áll rendelkezésére az összes információ – nem tudja pontosan, hogy mekkora lesz a kereslet, nem tudja, hogy a versenytársak hogyan reagálnak, nem tudja, hogy a termelési költségek hogyan alakulnak. Ezért a vezetőnek az információ szétszórtságát figyelembe kell vennie, és csak azokat az információkat kell feldolgoznia, amelyeket feldolgozni tud.</p>
+<p>A magatartási elmélet alapján a döntés bonyolultabb: a vezetőnek nem csupán az új termék profitját kell figyelembe vennie, hanem azt is, hogy az új termék bevezetése hogyan befolyásolja az összes érintett aspirációs szintjét. Az új termék bevezetése például azt jelentheti, hogy a munkavállalókat át kell képezni, ami stresszt okoz nekik. Ez azt jelenti, hogy az aspirációs szintjük csökkenhet, és kiléphetnek a vállalatból. A vezetőnek ezt az kockázatot is figyelembe kell vennie.</p>
+<p>A megbízó-ügynök elmélet alapján a döntés még bonyolultabb: a vezetőnek azt is figyelembe kell vennie, hogy az új termék bevezetésének döntése hogyan befolyásolja a tulajdonos és a menedzser közötti érdekviszonyokat. Ha az új termék bevezetése rövid távon csökkenti a profitot, de hosszú távon növeli, akkor a menedzser – aki rövid távú teljesítménybér alapján értékelődik – nem szerethet olyan döntést hozni, amely rövid távon csökkenti a profitot. Ez azt jelenti, hogy a tulajdonosnak az érdekeltségi rendszert úgy kell kialakítania, hogy a menedzser hosszú távú profitot is figyelembe vegyen.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan közelíti meg a neoklasszikus elmélet az új termék bevezetésének döntését?<br />
+<strong>Válasz:</strong> A vezető kiszámítja az új termék várható profitját és költségeit, és ha a profit meghaladja a költségeket, bevezeti a terméket.</p>
+<p><strong>Kérdés:</strong> Milyen tényezőket vesz figyelembe a magatartási elmélet a döntéshozatalban?<br />
+<strong>Válasz:</strong> Az új termék bevezetésének hatását az összes érintett aspirációs szintjére, például a munkavállalók stresszét és kilépési kockázatát.</p>
+<p><strong>Kérdés:</strong> Miért bonyolultabb a döntés a megbízó-ügynök elmélet szerint?<br />
+<strong>Válasz:</strong> Mert figyelembe kell venni a tulajdonos és menedzser közötti érdekviszonyokat, különösen a rövid és hosszú távú profitok eltérését és az érdekeltségi rendszert.</p>
+<hr />
+<h4>Az elméletek integrációja: egy holisztikus megközelítés</h4>
+<p>A gyakorlatban a három elmélet nem helyettesíti egymást, hanem egymást kiegészíti. A neoklasszikus elmélet az alapvetést adja – azt mutatja meg, hogy az erőforrások szűkösek, és az alternatív költségeket figyelembe kell venni. A magatartási elmélet azt mutatja meg, hogy az információ szétszórt, és az emberek korlátozott racionalitással rendelkeznek. A megbízó-ügynök elmélet pedig azt mutatja meg, hogy az információ aszimmetrikus, és az érdek-összeütközések szükségszerűek.</p>
+<p>Egy valódi vállalati döntésben mindhárom szempont fontos. A vezetőnek figyelembe kell vennie az erőforrások szűkösségét (neoklasszikus), az információ szétszórtságát (magatartási), és az érdek-összeütközéseket (megbízó-ügynök). Ez egy sokkal összetettebb, de sokkal reálisabb kép a vállalati döntéshozatalról.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan egészítik ki egymást a három elmélet a vállalati döntéshozatalban?<br />
+<strong>Válasz:</strong> A neoklasszikus elmélet az erőforrások szűkösségét, a magatartási elmélet az információ szétszórtságát, a megbízó-ügynök elmélet pedig az információ aszimmetriáját és érdek-összeütközéseket mutatja be.</p>
+<p><strong>Kérdés:</strong> Miért fontos mindhárom elmélet szempontjait figyelembe venni a gyakorlatban?<br />
+<strong>Válasz:</strong> Mert egy vállalati döntés komplex, és mind az erőforrások, az információfeldolgozás, mind az érdekviszonyok befolyásolják.</p>
+<hr />
+<h4>Az érdekviszonyok megértésének gyakorlati kerete</h4>
+<p>Az érdekviszonyok megértésében a három elmélet különösen hasznos. A neoklasszikus elmélet azt mutatja meg, hogy az érdekviszonyok alapvetően az erőforrások szűkösségéből adódnak – ha az erőforrások végtelenek lennének, nem lenne érdek-összeütközés. A magatartási elmélet azt mutatja meg, hogy az érdekviszonyok az aspirációs szintekből adódnak – az érintett akkor marad a szervezetben, ha az aspirációs szintje teljesül. A megbízó-ügynök elmélet pedig azt mutatja meg, hogy az érdekviszonyok az információs aszimmetriából adódnak – a tulajdonos és a menedzser közötti szétválás szükségszerűen érdek-összeütködésekhez vezet.</p>
+<p>Ezek az elméleti perspektívák azt mutatják meg, hogy az érdekviszonyok nem csupán egy szervezeti probléma, hanem egy olyan alapvető jellegzetesség, amely a modern vállalat működésének szerves része. A vállalat vezetőjének feladata nem az, hogy az érdekviszonyokat feloldja – ez lehetetlen –, hanem az, hogy azokat kezelje, és olyan intézmények és mechanizmusok alakítson ki, amelyek az érdekviszonyokat produktív irányba tereli.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miből erednek az érdekviszonyok a neoklasszikus elmélet szerint?<br />
+<strong>Válasz:</strong> Az erőforrások szűkösségéből.</p>
+<p><strong>Kérdés:</strong> Hogyan magyarázza a magatartási elmélet az érdekviszonyokat?<br />
+<strong>Válasz:</strong> Az aspirációs szintek teljesülése határozza meg, hogy az érintettek maradnak-e a szervezetben.</p>
+<p><strong>Kérdés:</strong> Miért nem lehet teljesen feloldani az érdekviszonyokat a vállalatban?<br />
+<strong>Válasz:</strong> Mert az érdekviszonyok strukturális jellegűek, az információs aszimmetriából és a döntéshozatal szétválasztásából erednek, ezért kezelni kell őket, nem pedig teljesen megszüntetni.</p>
+<section class="case-studies">
+<h2>Hibakeresési esettanulmányok</h2>
+<p class="case-intro">Az alábbi helyzetek szándékosan hibásak. Olvasd el a szituációt, gondold végig a választ, és csak utána nyisd ki a megoldást.</p>
+<details class="case-study"><summary><span class="case-number">1. eset</span> <span class="case-title">Hiányzó belső koordinációs mechanizmus</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalat informatikai rendszerét úgy tervezték, hogy minden döntést kizárólag a piaci árak és külső inputok alapján hozzanak meg, anélkül, hogy a belső érdekcsoportok (pl. menedzsment, dolgozók, beszállítók) közötti koordinációt vagy konfliktuskezelést modellezték volna. Az eredményként a rendszer gyakran produkál nem várt működési zavarokat, mert a belső szereplők eltérő céljai és aspirációs szintjei nem érvényesülnek, és a döntések nem veszik figyelembe a szervezeti dinamikát.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a rendszer a vállalatot egységes, fekete dobozként kezeli, kizárólag piaci koordinációra és profitmaximalizálásra alapozva, figyelmen kívül hagyva a vállalat magatartási elméletének lényegét: a vállalat valójában egy érintett koalíció, ahol különböző szereplők eltérő célokat és aspirációs szinteket képviselnek. A belső koordináció, kommunikáció és kompromisszumok kezelése nélkül a döntések nem lesznek fenntarthatóak. A javítás érdekében be kell építeni a rendszerbe a szervezeti szereplők közötti kommunikációs és döntési mechanizmusokat, amelyek lehetővé teszik az aspirációs szintek figyelembevételét és a kompromisszumok kialakítását. Általános tanulság, hogy a vállalatot nem szabad kizárólag piaci input-output modellként kezelni, hanem a belső szervezeti viszonyokat is integrálni kell a döntéstámogatásba.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">2. eset</span> <span class="case-title">Túlzott információfeltételezés az adatbázisban</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalat adatbázisában a lekérdezések úgy vannak megírva, hogy feltételezik, minden releváns adat azonnal, teljes körűen és hibátlanul elérhető. A lekérdezések komplexek, és minden részletet egyszerre próbálnak feldolgozni, ami jelentős késleltetést okoz, és gyakran időtúllépést eredményez. A fejlesztők nem vették figyelembe, hogy az információ beszerzése és feldolgozása költséges és időigényes lehet, különösen, ha az adatok több forrásból származnak és aszimmetrikusak.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a rendszer a neoklasszikus modellhez hasonlóan feltételezi az információ szimmetriáját és ingyenességét, illetve a tökéletes információfeldolgozást. A valóságban az információ beszerzése, feldolgozása költséges és időigényes, valamint gyakran aszimmetrikus. A megoldás a lekérdezések optimalizálása, az információfeldolgozás költségeinek és korlátainak figyelembevétele, például az adatbázis indexelésének javítása, a lekérdezések egyszerűsítése, vagy a szükséges adatok előzetes szűrése. Emellett érdemes bevezetni olyan mechanizmusokat, amelyek a korlátozott racionalitás elvét követik, vagyis nem a maximális, hanem a kielégítő megoldásokat keresik az információfeldolgozás során.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">3. eset</span> <span class="case-title">Nem megfelelő tranzakciós költségbecslés</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalat informatikai rendszerében a piaci és szervezeti koordináció határának meghatározásához használt modell nem veszi figyelembe a tranzakciós költségek valós nagyságát. Ennek következtében a rendszer túl sok folyamatot delegál a piacra, ahol a koordináció költségei magasak és az információ aszimmetrikus. Ez a megközelítés gyakran vezet a koordinációs hibákhoz, a folyamatok hatékonyságának csökkenéséhez, és a vállalati határok nem optimális meghúzásához.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba abban áll, hogy a rendszer nem megfelelően méri vagy veszi figyelembe a tranzakciós költségeket, amelyek a piac és a szervezet közötti koordinációs határ meghatározásának kulcsfontosságú tényezői. Ez az elhanyagolás a neoklasszikus vállalatelmélet idealizált feltételezéseiből ered, amelyek nem számolnak a koordinációs költségekkel és az információs aszimmetriával. A javítás érdekében a modellt ki kell egészíteni a tranzakciós költségek reális becslésével, és a koordinációs formák közötti választást ezen alapuló költség-haszon elemzéssel kell végezni. Ezáltal a vállalat határai és működési struktúrája jobban tükrözi a valós gazdasági környezetet, és hatékonyabb koordinációt tesz lehetővé.</p></div></div></details>
+</section>
+</article>
+<footer class="doc-footer">Generálva: 2026-12-12 13:40</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+<script>
+(function () {
+    var server = "https://www.plantuml.com/plantuml/svg";
+    var diagrams = ["@startuml\ntitle Koordinációs mechanizmusok a gazdaságban\n\nactor Szereplő\n\nrectangle \"Piaci koordináció\" {\n  Szereplő -> Ármechanizmus : Reagál az árakra\n  Ármechanizmus --> Szereplő : Jelzések (árak)\n}\n\nrectangle \"Szervezeti koordináció\" {\n  Vezetés -> Dolgozók : Utasítások\n  Dolgozók --> Vezetés : Végrehajtás visszacsatolás\n}\n\nSzereplő --> \"Piaci koordináció\"\nSzereplő --> \"Szervezeti koordináció\"\n\n@enduml", "@startuml\ntitle Vállalat mint komplex szervezet\n\nactor Tulajdonos as Megbízó\nactor Menedzsment as Ügynök\nactor Dolgozók\n\nMegbízó --> Ügynök : Megbízás, célok\nÜgynök --> Megbízó : Jelentések, döntések\nDolgozók --> Ügynök : Végrehajtás, visszacsatolás\nDolgozók --> Megbízó : Közvetett érdekek\n\nnote right: Magatartási elmélet: koalícióként működik a vállalat\n\n@enduml", "@startuml\nactor Tulajdonos\nactor Menedzser\nactor Munkavállaló\nactor Szállító\nactor Ügyfél\n\nrectangle \"Vállalat mint Koalíció\" {\n  Tulajdonos --> \"Döntések, Profit elvárás\"\n  Menedzser --> \"Irányítás, Koordináció\"\n  Munkavállaló --> \"Munka, Teljesítmény\"\n  Szállító --> \"Anyagok, Szolgáltatások\"\n  Ügyfél --> \"Vásárlás, Visszajelzés\"\n}\n@enduml", "@startuml\nparticipant \"Tulajdonos\" as Owner\nparticipant \"Munkavállaló\" as Employee\nparticipant \"Szállító\" as Supplier\nparticipant \"Vevő\" as Customer\nparticipant \"Vállalat vezetője\" as Manager\n\nOwner -> Manager: Magas profit elvárás\nEmployee -> Manager: Magas fizetés elvárás\nSupplier -> Manager: Magas ár elvárás\nCustomer -> Manager: Alacsony ár elvárás\n\nManager -> Owner: Kompromisszumos döntés\nManager -> Employee: Kompromisszumos döntés\nManager -> Supplier: Kompromisszumos döntés\nManager -> Customer: Kompromisszumos döntés\n@enduml", "@startuml\nclass Neoklasszikus_modell {\n  +Fekete_doboz_szervezet\n  +Profit_maximalizálás\n  +Információ_szimmetrikus_ingyenes\n  +Tökéletes_racionalitás\n}\n\nclass Magatartási_elmélet {\n  +Összetett_szervezet_koalíció\n  +Többcélúság_kompromisszumok\n  +Információ_költséges_aszimmetrikus\n  +Korlátozott_racionalitás\n}\n\nNeoklasszikus_modell <..> Magatartási_elmélet : összehasonlítás\n@enduml", "@startuml\nactor Tulajdonos\nactor Menedzser\n\nTulajdonos -> Menedzser : Befektetés, tulajdonjog\nMenedzser -> Vállalat : Operatív döntések, irányítás\nTulajdonos --> Vállalat : Profit jogosultság\nnote right: Tulajdonjog és irányítás szétválása\n\n@enduml", "@startuml\nactor Tulajdonos\nactor Menedzser\n\nTulajdonos -> Menedzser : Elvárások, ellenőrzés\nMenedzser -> Tulajdonos : Információs aszimmetria (több információ)\nMenedzser --> Saját érdekek : Saját haszon maximalizálása\nTulajdonos --> Vállalat : Profit maximalizálása\n\nnote right: Érdek-összeütközések forrásai:\\n- Információs aszimmetria\\n- Érdekek eltérése\\n- Ellenőrzés hiánya\n\n@enduml", "@startuml\npackage \"Vállalatelméletek\" {\n  class Neoklasszikus {\n    + Profitmaximalizálás\n    + Tökéletes racionalitás\n    + Információ szimmetria\n  }\n  class Magatartási {\n    + Korlátozott racionalitás\n    + Információfeldolgozási korlátok\n  }\n  class Megbízó-ügynök {\n    + Információs aszimmetria\n    + Érdek-összeütközések\n  }\n}\n\nNeoklasszikus <|-- Magatartási\nMagatartási <|-- Megbízó-ügynök\n\nnote right of Neoklasszikus : Ideális eset\nnote right of Magatartási : Valóság korlátai\nnote right of Megbízó-ügynök : Valóság problémái\n\n@enduml", "@startuml\nactor \"Mindenki\" as Everyone\nrectangle \"Neoklasszikus elmélet\" {\n  Everyone --> \"Ugyanannyi információ\"\n  note right: Információ szimmetrikus\n}\nrectangle \"Magatartási elmélet\" {\n  Everyone --> \"Különböző információk\"\n  note right: Információ szétszórt, feldolgozás költséges\n}\nrectangle \"Megbízó-ügynök elmélet\" {\n  actor \"Megbízó\" as Principal\n  actor \"Ügynök\" as Agent\n  Principal --> Agent : Kevesebb információ\n  Agent --> Principal : Több információ (elrejtve)\n  note right: Információ aszimmetrikus\n}\n@enduml", "@startuml\nrectangle \"Racionalitás típusai\" {\n  rectangle \"Tökéletes racionalitás\" as Perfect {\n    note right: Minden alternatíva vizsgálata, optimális választás\n  }\n  rectangle \"Korlátozott racionalitás\" as Bounded {\n    note right: Információfeldolgozás korlátai, részleges optimalizálás\n  }\n  rectangle \"Érdekvezérelt racionalitás\" as InterestDriven {\n    note right: Döntések saját érdek szerint, nem feltétlenül közös érdek\n  }\n}\nPerfect --> Bounded : Evolúció\nBounded --> InterestDriven : Evolúció\n@enduml", "@startuml\nactor Tulajdonos\nactor Menedzser\nactor Munkavállaló\nactor Szállító\nactor Vevő\n\nrectangle \"Vállalat mint koalíció\" {\n  Tulajdonos --> \"Profit maximalizálás\"\n  Munkavállaló --> \"Magas fizetés\"\n  Szállító --> \"Magas ár\"\n  Vevő --> \"Alacsony ár\"\n}\n\nrectangle \"Megbízó-ügynök probléma\" {\n  Tulajdonos --> Menedzser : Döntéshozatal szétválasztása\n  Menedzser --> Tulajdonos : Saját érdek követése\n}\n@enduml"];
+
+    function renderWithEncoder(source, image) {
+        try {
+            if (window.plantumlEncoder && window.plantumlEncoder.encode) {
+                var encoded = window.plantumlEncoder.encode(source);
+                image.src = server + "/" + encoded;
+                return true;
+            }
+        } catch (e) {
+            /* fall back to the server side URL */
+        }
+        return false;
+    }
+
+    diagrams.forEach(function (source, index) {
+        var figure = document.querySelector(
+            'figure.diagram[data-diagram-index="' + index + '"]'
+        );
+        if (!figure) {
+            return;
+        }
+        var image = figure.querySelector("img");
+        var ok = renderWithEncoder(source, image);
+        if (!ok && image.getAttribute("data-fallback-src")) {
+            image.src = image.getAttribute("data-fallback-src");
+        }
+        image.onerror = function () {
+            figure.innerHTML =
+                '<figcaption>A diagram nem tölthető be (PlantUML szerver hiba).</figcaption>';
+        };
+    });
+})();
+</script>
+</body>
+</html>

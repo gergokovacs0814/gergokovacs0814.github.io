@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3. A piac fogalma, típusai, jellemzői. A vállalat verseny helyzete. A piacra lépés és kilépés céljai és korlátai. A „Marshal-kereszt” működése</title>
+<style>
+:root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1d2430;
+    --muted: #5a6472;
+    --accent: #2f5d8a;
+    --accent-soft: #e8eef6;
+    --border: #dfe4ea;
+    --code-bg: #f2f4f7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+}
+header.doc-header {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+header.doc-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+}
+header.doc-header .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+article.doc-body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 34px 44px;
+}
+article.doc-body h1 { font-size: 1.7rem; margin-top: 1.4em; }
+article.doc-body h2 {
+    font-size: 1.4rem;
+    margin-top: 1.8em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+article.doc-body h3 { font-size: 1.15rem; margin-top: 1.5em; color: var(--accent); }
+article.doc-body h4 {
+    font-size: 1rem;
+    margin-top: 1.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+article.doc-body p { margin: 0.85em 0; }
+article.doc-body ul, article.doc-body ol { padding-left: 1.4em; }
+article.doc-body li { margin: 0.25em 0; }
+article.doc-body code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+article.doc-body pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+}
+article.doc-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+figure.diagram {
+    margin: 26px 0;
+    padding: 16px;
+    background: #fbfcfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+figure.diagram img { max-width: 100%; height: auto; }
+figure.diagram figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ---- Debugging case studies ---- */
+section.case-studies {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 3px solid var(--accent-soft);
+}
+section.case-studies h2 {
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+.case-intro {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+}
+details.case-study {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fbfcfd;
+    overflow: hidden;
+}
+details.case-study[open] {
+    border-color: var(--accent);
+}
+details.case-study summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+}
+details.case-study summary::-webkit-details-marker { display: none; }
+details.case-study summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+}
+details.case-study[open] summary::before { transform: rotate(90deg); }
+.case-number {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+}
+.case-title { color: var(--ink); }
+.case-question {
+    display: block;
+    margin-top: 4px;
+    padding-left: 1.1em;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.88rem;
+}
+.case-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+}
+.case-scenario {
+    background: #fff;
+    border-left: 4px solid #d98324;
+    border-radius: 4px;
+    padding: 2px 14px;
+    margin: 14px 0;
+}
+.case-solution {
+    background: #f0f6f2;
+    border-left: 4px solid #2f8a5d;
+    border-radius: 4px;
+    padding: 2px 14px;
+}
+.case-solution h4 {
+    color: #2f8a5d;
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+}
+footer.doc-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    article.doc-body { padding: 20px 18px 30px; }
+    .page { padding: 18px 10px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc-header">
+    <h1>3. A piac fogalma, típusai, jellemzői. A vállalat verseny helyzete. A piacra lépés és kilépés céljai és korlátai. A „Marshal-kereszt” működése</h1>
+    <div class="subtitle">Államvizsga tétel &mdash; interaktív tananyag</div>
+</header>
+<article class="doc-body">
+<h3>A piac fogalma: definíció, szereplők (eladók, vevők), csere folyamata, vállalat piaci szerepei</h3>
+<p>A piac megértése a közgazdaságtan és a vállalati menedzsment alapja. Azonban a piac nem csupán egy fizikai hely, ahol áruk cserélnek gazdát – sokkal összetettebb jelenség, amely emberek, szervezetek és intézmények közötti kapcsolatok rendszere. Ahhoz, hogy egy vállalat sikeresen működhessen, meg kell értenie, hogy milyen piacon tevékenykedik, kik a szereplői, és milyen szerepeket játszhat ebben az ökoszisztémában.</p>
+<h4>A piac alapvető meghatározása</h4>
+<p>A piac legegyszerűbb értelemben azoknak a tényleges és potenciális vevőknek és eladóknak az összessége, akik egy adott jószág vagy szolgáltatás csere céljából kerülnek egymással kapcsolatba. Ez a meghatározás fontos, mert rámutat arra, hogy a piac nem statikus, hanem dinamikus rendszer. Nem csak azok tartoznak bele, akik már vásároltak vagy értékesítettek, hanem azok is, akik potenciálisan megtennék. Egy diák, aki még nem vett laptopot, de szándékában áll, szintén része a laptop piacának.</p>
+<p>Ez a felfogás azt is jelenti, hogy a piac nem korlátozódik egy adott helyre. A digitális gazdaság korában egy online kereskedő és egy vidéki vásárló ugyanúgy részei lehetnek ugyanannak a piacnak, még ha több száz kilométerre is vannak egymástól.</p>
+<h4>A csere folyamata: az érdekek találkozása</h4>
+<p>A piac valódi értelme a csere aktusában nyilvánul meg. A csere nem történhet meg erőszakkal vagy megtévesztéssel – az eladó és a vevő önkéntes szerződéskötésével, meghatározott feltételrendszer szerint megy végbe. Ez az önkéntesség kulcsfontosságú: mindkét fél úgy érzi, hogy jól jár az ügylettel.</p>
+<p>A vevő szempontjából a csere azt jelenti, hogy ellenszolgáltatást (leggyakrabban pénzt) ad azért, hogy megkapja a számára szükséges vagy kívánatos terméket vagy szolgáltatást. Az eladó pedig azt remélheti, hogy az ellenszolgáltatás fedezi költségeit és nyereséget is biztosít. Ez az alapvető szimmetria teszi lehetővé, hogy a piac működjön: mindkét fél saját érdekét követve járul hozzá a másik igénykielégítéséhez.</p>
+<p><figure class="diagram" data-diagram-index="0"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/BOv12i8m44NtESKi5VG2NKX5l86u7zgXQgP9ISP2UuiUeSkkXLnWwBqCsjtd_SVdbr4moBjbWvNu07VgrsdBLyPQFyRy61nF6u02pY-T7QF0hjF5ZNkpDTdvomNSABIwMEYn6I2EdXkTML1qZiPv8GZFvY45N2850atEvYMX2CZOUNS0guchc0jD4OZNoGsQh2d9rVdk5m00" /></figure></p>
+<h4>A vállalat sokrétű piaci szerepei</h4>
+<p>Egy vállalat nem csupán eladó a piacon – ez a leggyakoribb tévhit. A valóságban egy vállalat egyszerre több szerepet is betölthet, és ezek a szerepek gyakran összefonódnak.</p>
+<ul>
+<li><strong>Eladóként</strong> a vállalat termékeit vagy szolgáltatásait értékesíti végfelhasználóknak vagy más vállalatoknak.</li>
+<li><strong>Vevőként</strong> a vállalat maga is beszerzéseket végez, például alapanyagokat, alkatrészeket vagy energiát vásárol.</li>
+<li><strong>Versenytársként</strong> a vállalat más eladókkal versenyez ugyanazokért a vevőkért.</li>
+<li><strong>Kooperációs partnerként</strong> a vállalat együttműködhet más szereplőkkel, például közös kutatás-fejlesztési projektekben vagy hosszú távú beszállítói kapcsolatokban.</li>
+</ul>
+<p><figure class="diagram" data-diagram-index="1"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PP2zQiDG38Nt-nJ2U-WUIWafcReKMh9VOc72bNsDf0JiqeV88tZq60ATkecyLwz_Ifjs4vnFvnnf9UfP3oKvnftwgY24R6iTaIUl6RmvW5_AXdnkbmoym0iI8T_AMpnUJwEwFZJ_HHQi6hMEPMGUOrcZxZN-0PzYh96js-tj8b2dVXNokF4ypUxTkIaU5ek7AGkMy8fSMXymt4aRgKX7g4zf4WFWqBiJxoPss9eDbh16QP5RwmN3j-tzGFpqIzJS7ZmSXoE3zQmtzDmjePkYiK_LydeEzf4dNxV2Aay__W80" /></figure></p>
+<h4>A releváns piac körülhatárolása</h4>
+<p>Nem minden piac egyformán fontos egy adott vállalat számára. A <strong>releváns piac</strong> az a részpiac, amely egy vállalat igénykielégítési törekvései szempontjából reálisan szóba jöhet. Ezt a körülhatárolást térben és időben kell elvégezni.</p>
+<ul>
+<li><strong>Térben:</strong> például egy helyi pékség releváns piaca a város vagy városrész, nem pedig a világpiac.</li>
+<li><strong>Időben:</strong> a piac jelenlegi állapota mellett figyelembe kell venni a várható változásokat is.</li>
+</ul>
+<h4>A vállalat küldetésének piaci dimenziója</h4>
+<p>A vállalat <strong>küldetésének</strong> megfogalmazásakor már kijelöli azokat a piacokat, ahol tevékenykedni kíván. A küldetés stratégiai nyilatkozat, amely meghatározza a szükséges erőforrásokat, azonosítja a potenciális versenytársakat és kooperációs partnereket. Például egy prémium szegmensben működő vállalat más piacot választ, mint egy tömegpiacra fókuszáló cég.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a piac fogalma a közgazdaságtanban?<br />
+<strong>Válasz:</strong> A piac azoknak a tényleges és potenciális vevőknek és eladóknak az összessége, akik egy adott jószág vagy szolgáltatás csere céljából kerülnek kapcsolatba egymással.</p>
+<p><strong>Kérdés:</strong> Milyen szerepeket tölthet be egy vállalat a piacon?<br />
+<strong>Válasz:</strong> Eladóként, vevőként, versenytársként és kooperációs partnerként is működhet.</p>
+<p><strong>Kérdés:</strong> Mi a releváns piac jelentősége egy vállalat számára?<br />
+<strong>Válasz:</strong> A releváns piac az a részpiac, amely egy vállalat igénykielégítési törekvései szempontjából reálisan szóba jöhet, és térben, időben körülhatárolt.</p>
+<hr />
+<h3>Piac típusai és jellemzői: hatékony piac fogalma, normál profit, keresleti-kínálati viszonyok, piaci struktúrák, földrajzi kiterjedés</h3>
+<h4>A hatékony piac és a normál profit fogalma</h4>
+<p>Mi történik, ha egy vállalat különösen magas nyereséget ér el? Egy <strong>hatékony piacon</strong> a befektetett tőkék megtérülési rátái gyorsan kiegyenlítődnek. Ha egy vállalat magas profitot termel, mások belépnek a piacra vagy bővítik termelésüket, ami növeli a kínálatot, csökkenti az árakat és így a profitot is.</p>
+<p>Ez a folyamat addig tart, amíg az összes vállalat azonos, kiegyenlített profitszintre nem jut, amit <strong>normál profitnak</strong> nevezünk. A normál profit fedezi a működési költségeket, a tőke költségeit és az üzletember kockázatvállalását, de nem jelent „szuperprofitot”.</p>
+<p>A hatékony piacokon az információ gyorsan terjed, az új szereplők könnyen beléphetnek, és az árak a gazdasági realitásokat tükrözik.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az a normál profit?<br />
+<strong>Válasz:</strong> Az a nyereség, amely fedezi a vállalat működési költségeit, a tőke költségeit és az üzletember kockázatát, de nem jelent szuperprofitot.</p>
+<p><strong>Kérdés:</strong> Hogyan hat a magas profit egy hatékony piacra?<br />
+<strong>Válasz:</strong> Magas profit esetén új versenytársak lépnek be vagy a meglévők bővítik termelésüket, ami növeli a kínálatot, csökkenti az árakat és a profitot.</p>
+<p><strong>Kérdés:</strong> Milyen jellemzői vannak a hatékony piacnak?<br />
+<strong>Válasz:</strong> Gyors információáramlás, könnyű piacra lépés, árak, amelyek tükrözik a gazdasági realitásokat.</p>
+<hr />
+<h4>Keresleti-kínálati viszonyok: nyomásos és szívásos piacok</h4>
+<p>A piacok eltérnek abban, hogy a kereslet és kínálat hogyan viszonyul egymáshoz, ami meghatározza, hogy ki van erőfölényben.</p>
+<ul>
+<li><strong>Nyomásos piac:</strong> A kínálat meghaladja a keresletet (pl. sok eladó, kevés vevő). Az eladók versengenek, a vevő erőfölényben van, jobb árakat és feltételeket várhat.</li>
+<li><strong>Szívásos piac:</strong> A kereslet meghaladja a kínálatot (pl. sok vevő, kevés eladó). Az eladók válogathatnak a vevők között, magasabb árakat és szigorúbb feltételeket szabhatnak.</li>
+</ul>
+<p>Ezek a viszonyok változhatnak időben, például gazdasági válság vagy fellendülés hatására.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a nyomásos piacot?<br />
+<strong>Válasz:</strong> A kínálat meghaladja a keresletet, az eladók versengenek, a vevő erőfölényben van.</p>
+<p><strong>Kérdés:</strong> Mi a szívásos piac lényege?<br />
+<strong>Válasz:</strong> A kereslet meghaladja a kínálatot, az eladók válogathatnak a vevők között, és erőfölényük van.</p>
+<p><strong>Kérdés:</strong> Változhatnak-e a keresleti-kínálati viszonyok egy piacon?<br />
+<strong>Válasz:</strong> Igen, például gazdasági válság vagy fellendülés hatására.</p>
+<hr />
+<h4>Piaci struktúrák: a verseny különböző formái</h4>
+<p>A piaci struktúra azt mutatja meg, hogy hány eladó és vevő van, és mennyire tudják befolyásolni az árakat.</p>
+<ul>
+<li><strong>Tökéletes verseny:</strong> Sok eladó és vevő, senki sem tudja egyedül befolyásolni az árakat, mindenki árfogadó. Például az agrárpiacok.</li>
+<li><strong>Oligopólium:</strong> Kevés eladó, akik közösen befolyásolják a piacot. Például autóipar, telekommunikáció. Gyakoriak az árstabilizáló megállapodások.</li>
+<li><strong>Monopólium:</strong> Egyetlen eladó uralja a piacot, egyoldalúan szabhat árat. Például szabadalmi védelem alatt álló gyógyszer.</li>
+</ul>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a tökéletes versenyt?<br />
+<strong>Válasz:</strong> Sok eladó és vevő van, senki sem tudja egyedül befolyásolni az árakat, mindenki árfogadó.</p>
+<p><strong>Kérdés:</strong> Milyen piaci struktúrában van kevés eladó, akik befolyásolják az árakat?<br />
+<strong>Válasz:</strong> Oligopóliumban.</p>
+<p><strong>Kérdés:</strong> Mi a monopólium fő jellemzője?<br />
+<strong>Válasz:</strong> Egyetlen eladó uralja a piacot, és egyoldalúan szabhat árat.</p>
+<hr />
+<h4>Piacok földrajzi kiterjedése: a helytől a világig</h4>
+<p>A piacok földrajzi kiterjedése jelentősen befolyásolja működésüket és jellemzőiket.</p>
+<ul>
+<li><strong>Helyi piac:</strong> Kisvállalkozások alapja, ahol a közösség és a reputáció fontos. Gyakran nyomásos piac.</li>
+<li><strong>Körzeti piac:</strong> Régió vagy nagyobb város, fejlett infrastruktúrával, ahol az emberek hajlandóak utazni a jobb termékért.</li>
+<li><strong>Nemzeti piac:</strong> Az állam gazdaságszabályozó szerepe érvényesül, protekcionizmus eszközei használatosak.</li>
+<li><strong>Regionális piac:</strong> Gazdasági integráció eredménye, például az EU, ahol az áruk, szolgáltatások, tőke és munkaerő szabadon mozoghatnak.</li>
+</ul>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a helyi piacot?<br />
+<strong>Válasz:</strong> Kisvállalkozások alapja, közösségi kapcsolatok és reputáció fontos, gyakran nyomásos piac.</p>
+<p><strong>Kérdés:</strong> Milyen piac az, ahol az állam gazdaságszabályozó szerepe erős?<br />
+<strong>Válasz:</strong> Nemzeti piac.</p>
+<p><strong>Kérdés:</strong> Mi a regionális piac fő jellemzője?<br />
+<strong>Válasz:</strong> Több ország gazdasági integrációja, szabad mozgás az áruk, szolgáltatások, tőke és munkaerő között.</p>
+<hr />
+<p>A következő témákban a piacra lépés és kilépés céljait, korlátait, valamint a „Marshal-kereszt” működését tárgyaljuk majd.</p>
+<p>Végül a <strong>világpiac</strong> a globalizáció végeredménye. A termelési és árupiacok átlépik a földrajzi határokat. Egy iPhone-t Kínában gyártanak, Amerikában tervezik, és világszerte értékesítik. A pénzügyi piacok valóban globálisak – a tőke másodpercek alatt átmozog a kontinensek között. A világpiacon a verseny intenzív, de az információ és a tőke szabad mozgása miatt a hatékony piac koncepciója leginkább itt érvényesül.</p>
+<p><figure class="diagram" data-diagram-index="2"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZP4nJiGm44Nxd6Aq_Lu1BHqh6Wf44wKmsI4Q74yYUq1Q8mwm9KT8cM8hfAteHjmBPqCKYWZeBF__t_-oDq6CboTNPwqfhQaGLdTKQrUrPCeLl6G0-IrwXxNseO3r-WBoQpsoARwLPuopSkdGanqrFNZHtcBGeyoE4HuYUi4YUytcsXljEUf7jIVusVtvPd7gRLY8aGDQi7gAUX8XS4sij0jdM3vld_hG1-Gz40jo94dED6_vUani-Q7nJhkIz1r2DFTcDtNyaJnlNOZyIXoZLsPugoPnX-sGJYMsW_zn02o3_v7S8E_Ittu1" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a világpiacot a globalizáció végtermékeként?<br />
+<strong>Válasz:</strong> A termelési és árupiacok átlépik a földrajzi határokat, a pénzügyi piacok globálisak, és a verseny intenzív a szabad információ- és tőkemozgás miatt.</p>
+<p><strong>Kérdés:</strong> Hol gyártják és tervezik az iPhone-t a világpiacon?<br />
+<strong>Válasz:</strong> Az iPhone-t Kínában gyártják, Amerikában tervezik.</p>
+<p><strong>Kérdés:</strong> Miért érvényesül leginkább a hatékony piac koncepciója a világpiacon?<br />
+<strong>Válasz:</strong> Mert az információ és a tőke szabadon mozog, ami elősegíti a verseny intenzitását és a piac hatékonyságát.</p>
+<hr />
+<p>Ezek a szintek nem szigorúan elkülönültek. Egy vállalat egyszerre működhet több szinten – egy helyi gyártó lehet regionális vagy nemzetközi szinten is. A döntés arról, hogy mely piacra lépjen be, a vállalat stratégiájának alapja. A belépési korlátok – az állami szabályozás, a jogi korlátok, a méretgazdaságosság – meghatározzák, hogy mely piacok érhetők el egy adott vállalat számára. A vállalat mérlegelnie kell a különböző piacok jövedelmezőségi viszonyait és kockázati tényezőit, mielőtt belépési stratégiáját kialakítaná.</p>
+<p><figure class="diagram" data-diagram-index="3"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP9DJWCn38NtEONLVQ-0AbO8148WTODOc1ahYfAPL4cer20M784Zp78kq0jOt0jdeD2VwImI9RRVy-SeYvWmfDV6AQoI3x3apZbqc9GAL2LijIEOtHki3CHisaHs1cyAuEcAtCR0IZBFvVf0slXMr2R-1--eoPGiR_EkybsflnOmdryS-XobJZsF2axzzwaloN6_uZuQi3uuxfBVmVE7s3Hb97mHoutFtCK1-ThhlV8XTCjzeAGnrnYvqpwMVMIKyOO7I8yfOE9U6pHGyxQLS_n5AcyCrgp54cDEmeC_GBnTKqskeVpr6KKBv6Hi4TAGl_6LvIuNso3B5eOuHZVQMvr16fvt56bACCaw9Jmpn8BQMlxcDm00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen piacokon működhet egyszerre egy vállalat?<br />
+<strong>Válasz:</strong> Egy vállalat egyszerre működhet helyi, regionális és nemzetközi szinteken.</p>
+<p><strong>Kérdés:</strong> Milyen tényezők határozzák meg a vállalat számára elérhető piacokat?<br />
+<strong>Válasz:</strong> Az állami szabályozás, jogi korlátok és a méretgazdaságosság.</p>
+<p><strong>Kérdés:</strong> Milyen szempontokat kell mérlegelnie a vállalatnak a piacra lépési stratégia kialakításakor?<br />
+<strong>Válasz:</strong> A piacok jövedelmezőségi viszonyait és a kockázati tényezőket.</p>
+<h3>A piacra lépés és kilépés: releváns piac meghatározása, belépési korlátok (állami…</h3>
+<p>Amikor egy vállalat új üzletágba vagy új földrajzi területre szeretne belépni, az első és legfontosabb kérdés az, hogy pontosan melyik piacra lépjen be. Ez nem olyan egyszerű, mint amilyennek elsőre tűnik. A piacok határai nem természetesek – azokat az emberek, a vállalatok és a szabályozók közösen alakítják ki. Ebben a fejezetben azt vizsgáljuk meg, hogyan lehet helyesen meghatározni a releváns piacot, milyen akadályok állnak a belépés elé, és miért olyan fontos a kilépés lehetősége a gazdaság egészségéhez.</p>
+<h4>A releváns piac: határok nélküli vagy pontosan körülhatárolt?</h4>
+<p>Képzeljük el, hogy egy magyar kézműves sörfőzde szeretne új piacra lépni. De melyik piacra? A helyi söripari piacra? A magyarországi söripari piacra? Az európai söripari piacra? Vagy a globális ital piacra? Mindegyik válasz más és más stratégiát igényelne, más és más versenytársakat és más és más szabályozási környezetet jelentene.</p>
+<p>A <strong>releváns piac</strong> az a részpiac, amely egy adott vállalat igénykielégítési törekvései szempontjából reálisan szóba jöhet. Ez a meghatározás két fontos elemet tartalmaz. Egyrészt a vállalat által kielégítendő igényt – a söripari piacban például az emberek sörre irányuló igénye. Másrészt a terület körülhatárolását – azt, hogy hol és milyen időtávban lehet ezt az igényt kielégíteni.</p>
+<p>A releváns piac meghatározása nem önkényes, bár első ránézésre annak tűnhet. A közeli helyettesíthetőség az alapja. A felhasználói oldalon ez azt jelenti, hogy a vevők hasonló célt követnek, hasonló árakat fizetnek, és hasonló minőséget várnak. A söripari piacon például a vevő számára a hazai kézműves sör és az importált prémium sör helyettesíthetők – mindkettő a társasági ivás igényét elégíti ki, hasonló árban és minőségben. Azonban a söripari piac és a szeszmentes italok piaca nem helyettesíthetők – más igényt elégítenek ki.</p>
+<p>A termelői oldalon a közeli helyettesíthetőség azt jelenti, hogy a vállalatok hasonló technológiát és költségviszonyokat használnak. Egy sörkészítő viszonylag könnyen átállhat más típusú sör gyártására, de nem tudna könnyen átállni szeszmentes italok gyártására – az eltérő technológia és berendezés miatt. Ez a termelői oldali megközelítés azt mutatja, hogy a releváns piac határai a technológiai lehetőségek által is meghatározottak.</p>
+<p>A vállalat számára alapvető érdeke, hogy helyesen határozza meg a releváns piacot. Ha túl szűkre szűkíti a piacot, akkor nem veszi észre az alternatív lehetőségeket és a potenciális versenytársakat. Ha túl szélesre tágítja, akkor olyan versenytársakat fog figyelembe venni, akik valójában nem versenyzők, és olyan szabályozási környezettel kell számolnia, amely nem releváns. A sörkészítő például, ha úgy gondol a piaca, hogy csak a helyi söripari piac, akkor nem veszi észre, hogy az internetes kereskedelem révén most már a nemzetközi sörkészítők is versenytársai. De ha úgy gondol, hogy a globális ital piacra lépett, akkor túlságosan pesszimista lesz, mert a szeszmentes italok gyártói nem valódi versenytársai.</p>
+<p><figure class="diagram" data-diagram-index="4"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/fL4xQWD13Ett56BxlO2Bu2eOqeHyEZTYLimEgvqn8zdW3Jw4Zx2bYrI1lO3mlJ9nGiZMwIGzlQVtq5eKi-u7hdReUlG4zHCn7MoA0hk0heQt2Y2JKuoU2tnFtA6CqIQsZm29M-GQKE1LA3-7bcu4W9YK80VVwGesn4TI9R5txKYlPx6BtyO6DYWf5XrmTk75mAQyw8SGlsb5_BHqz49v8BwU_vfvpAdTktyOKd9TJANo0HT0RpFhr_eXo9ZYCVKtHwVgDt_Jt2tlh-31vj5cWGwr14iz3EH_wj4cmMfDiIrV-0G0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a releváns piac meghatározásának két fő eleme?<br />
+<strong>Válasz:</strong> A vállalat által kielégítendő igény és a terület körülhatárolása, azaz hol és milyen időtávban lehet az igényt kielégíteni.</p>
+<p><strong>Kérdés:</strong> Mit jelent a közeli helyettesíthetőség a felhasználói oldalon?<br />
+<strong>Válasz:</strong> Azt, hogy a vevők hasonló célt követnek, hasonló árakat fizetnek, és hasonló minőséget várnak el.</p>
+<p><strong>Kérdés:</strong> Miért fontos a releváns piac helyes meghatározása a vállalat számára?<br />
+<strong>Válasz:</strong> Mert ha túl szűkre szűkíti, nem veszi észre a potenciális versenytársakat, ha túl szélesre tágítja, olyan versenytársakat és szabályozási környezetet vesz figyelembe, amelyek nem relevánsak.</p>
+<hr />
+<h4>A belépési korlátok: miért nem könnyű új piacra lépni?</h4>
+<p>Ha egy piacra könnyű lenne belépni, akkor a gazdaság sokkal dinamikusabb lenne – az új vállalatok folyamatosan felváltanák az öregedőket, és a monopol- vagy oligopolhelyzetek nem tudnának fennmaradni. A valóságban azonban számos korlát akadályozza az új belépőket. Ezek a korlátok védelmet jelentenek a piacon már működő vállalatoknak, és monopol- vagy oligopolhelyzeteket tarthatnak fenn.</p>
+<p><strong>Az állami szabályozás és jogi korlátok</strong> az egyik legfontosabb belépési akadály. Az egészségügyi előírások például jelentősen megemelhetik a belépéshez szükséges tőkeköltségeket. Egy gyógyszergyárnak vagy egy élelmiszergyártónak szigorú minőségellenőrzési rendszert kell felépítenie, amely drága berendezéseket és képzett személyzetet igényel. Egy új gyógyszernek be kell nyújtania klinikai vizsgálatok eredményeit, amely éveket és milliókat költhet. Ezek az előírások szükségesek a fogyasztók védelme érdekében, de ugyanakkor jelentős belépési korlátot jelentenek.</p>
+<p>A technológiai követelmények hasonlóan működnek. Az autóiparban például az emissziós normák folyamatosan szigorodnak. Egy új autógyártónak olyan technológiát kell fejlesztenie, amely megfelel ezeknek a normáknak – ez hatalmas kutatás-fejlesztési beruházást igényel. Az EU-ban az elektromos autók terjedésével az új belépőknek már nem csak a hagyományos motorok technológiáját kell elsajátítaniuk, hanem az akkumulátor-technológiát is.</p>
+<p>Az állam korlátozhatja a beszerzési és értékesítési csatornákhoz való hozzáférést is. Például az egyes országokban a telekommunikációs hálózatok infrastruktúrája állami monopólium vagy erősen szabályozott. Egy új telekommunikációs szolgáltató nem tudja megépíteni a saját hálózatát – kénytelen az állami hálózatot bérelni, amely drága és korlátozó. Hasonlóan, az egyes országokban a gyógyszerek forgalmazása szigorúan szabályozott, és az új gyógyszereknek csak meghatározott csatornákon keresztül kerülhetnek a piacra.</p>
+<p>A szabadalmaztatási eljárás szabályozása is befolyásolja az új ismeretek terjedését. Ha egy vállalat szabadalmaztat egy technológiát, akkor az új belépők nem használhatják azt – vagy meg kell fizetniük a licencdíjat. Ez a szabadalmi védelem szükséges az innovációs ösztönzéshez, de ugyanakkor belépési korlátot jelent. Egy biotechnológiai cég, amely egy új gyógyszert fejlesztett ki, szabadalmi védelemben részesül. Az új belépők nem tudnak azonos gyógyszert gyártani – vagy meg kell várniuk, amíg a szabadalom lejár, vagy más megközelítést kell választaniuk.</p>
+<p>Az állami támogatások és kedvezményes hitelek szintén befolyásolják a belépési lehetőségeket. Ha az állam kedvezményes hiteleket nyújt az agráriumnak, akkor az új mezőgazdasági vállalatok könnyebben beléphetnek. De ha az állam csak a meglévő vállalatok támogatására fordít forrásokat, akkor az új belépőket hátrányba helyezi. A vámok és a kereskedelmi kedvezmények szintén segíthetik vagy akadályozhatják a külföldi versenytársak belépését. Ha egy ország magas vámot vet ki az importált termékekre, akkor a hazai termelők védve vannak a külföldi versenytől, de az új hazai belépőknek is nehezebb lesz, mert a meglévő vállalatok már beépítették a vámot az üzleti modelljükbe.</p>
+<p><strong>A méretgazdaságosság</strong> egy másik kritikus belépési korlát. Az üzemméret növekedésével a fajlagos költségek csökkennek – ezt nevezzük méretgazdaságosságnak. Egy nagy autógyár sokkal olcsóbban tudja gyártani az autókat, mint egy kicsi, egyszerűen azért, mert a fix költségeket több autóra tudja felosztani. Egy új belépőnek, ha versenyképes akar lenni, azonos méretű üzemet kell felépítenie – vagy legalábbis olyan méretűt, amely közel van az optimális mérethez. Ez hatalmas tőkebefektetést igényel. Az autóiparban egy új gyár felépítése több milliárd dollárba kerül. Kevés vállalat képes ilyen beruházásra.</p>
+<p>A méretgazdaságosság nem csak a termelésre vonatkozik. A kutatás-fejlesztés, a marketing és az adminisztráció is méretgazdaságos. Egy nagy gyógyszergyár több gyógyszert fejleszthet ki, mint egy kicsi, mert a kutatási költségeket több termékre tudja felosztani. Egy nagy autógyár több országban tudja értékesíteni az autóit, így a marketing költségei termékenként alacsonyabbak. Ez a méretgazdaságosság az egyik oka annak, hogy az iparágak gyakran konszolidálódnak – a kis vállalatok összeolvadnak nagyobbá válni.</p>
+<p><strong>Az egyéb technológiai és tapasztalati előnyök</strong> szintén jelentős belépési korlátok. Az új belépő nem jut hozzá a licenccel védett technológiákhoz, amelyeket a meglévő vállalatok fejlesztettek ki. Egy új szoftvercég nem tudja használni a Microsoft vagy az Apple által fejlesztett technológiákat – vagy meg kell fizetnie a licencdíjat, vagy más megközelítést kell választania. A régóta működő vállalatok tapasztalata is költségelőnyt jelenthet. Egy régi autógyár tudja, hogyan lehet hatékonyan gyártani, hogyan lehet a beszerzési láncot optimalizálni, hogyan lehet a minőséget biztosítani. Egy új belépőnek ezt a tudást meg kell szerezni – vagy külső szakértőket kell alkalmaznia, amely drága.</p>
+<p>A kedvező földrajzi elhelyezkedés szintén előnyt jelenthet. Egy kikötővárosban működő logisztikai vállalat előnye van az olyan városban működő vállalattal szemben, amely messze van a kikötőtől. Az energiaintenzív iparágakban az olyan helyek, ahol olcsó az energia, jelentős előnyt jelentenek. Egy új belépőnek, ha nem ilyen helyen tudja felépíteni az üzemét, hátrányba kerül.</p>
+<p><strong>A versenytársak várható reakciói</strong> szintén befolyásolják a belépés lehetőségét. Ha egy új belépő belép egy piacra, a meglévő vállalatok reagálni fognak. Csökkenthetik az árakat, hogy versenyképesebbek legyenek. Fokozhatják a marketing erőfeszítéseket. Fejleszthetik a termékeket. Ezek a reakciók költségesek lehetnek az új belépő számára. Ha az új belépő tudja, hogy a meglévő vállalatok agresszívan reagálnak, akkor lehet, hogy nem éri meg belépni. Ez a stratégiai megfontolás gyakran visszatartja az új belépőket.</p>
+<p><figure class="diagram" data-diagram-index="5"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RPAnJiCm48RtFCKfUr-00I5GDrgXWjYloJLrxTZ5TeCInC0ZiB9bpC1KYOdjn7jnYGga5OiN_vzz_sTVX8W-xagJO1QTXvJVDh0amztswpK5332dnwcD7crCF6KHRM48qiiXmbrGe9qtt4QdKtXA04OXVZ46ImMXmIMtfdODjs4uT475pc1KpXuJTvIjhJEyBnJAoVnHKIHJScThqWFP9nRqS8pDkFCK2sno3DmMBlJh49zcphfIKJW6RcKYpD78S1LtEHagX_WDHhBn97nFFf2j8xS-e9OTr9dYlHg8ArTkAIfn5vBdv4yMJ2Rdevfm1ZCgLdAHU0jYX3zruAwGmKwOGq41nZ9WHHj3eOb2dnA_7OMPOr7B-_dTcjlUzcdsK52IroeZc-Nyle6gXogfXzhz1uqw2dZGyQD1WwPcQ4N91TbS_j8t" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen szerepet játszik az állami szabályozás a belépési korlátok között?<br />
+<strong>Válasz:</strong> Jelentősen megemelheti a belépéshez szükséges tőkeköltségeket és korlátozhatja a piacra jutást, például egészségügyi előírások vagy infrastruktúra szabályozás révén.</p>
+<p><strong>Kérdés:</strong> Mi az a méretgazdaságosság és hogyan befolyásolja a piacra lépést?<br />
+<strong>Válasz:</strong> A méretgazdaságosság azt jelenti, hogy a nagyobb üzemméret csökkenti a fajlagos költségeket, ezért az új belépőnek nagy beruházást kell tennie, hogy versenyképes legyen.</p>
+<p><strong>Kérdés:</strong> Hogyan hatnak a versenytársak várható reakciói az új belépő döntésére?<br />
+<strong>Válasz:</strong> Ha a meglévő vállalatok agresszíven reagálnak (pl. árcsökkentéssel, marketinggel), az visszatarthatja az új belépőt a piacra lépéstől.</p>
+<hr />
+<h4>A kilépési korlátok: miért nehéz elhagyni egy piacot?</h4>
+<p>Érdekes módon a piacra lépés akadályai gyakran a kilépés elé állított korlátokból származnak. Ha egy vállalat nehezen tud kilépni egy piacról, akkor az új belépőknek is nehéz lesz belépni – mert tudják, hogy ha az üzlet nem működik, akkor nehéz lesz elhagyni a piacot.</p>
+<p>A kilépés költséges lehet, vagy jogi akadályokba ütközhet. A vállalat a rendelkezésére álló eszközökkel csak meghatározott fogyasztói igényeket tud kielégíteni. Egy sörkészítő üzeme nem tudja könnyen átalakítani más típusú ital gyártására – az üzem az adott technológiára van optimalizálva. Ha a söripari piac összeomlana, az üzem értéke drasztikusan csökkenne. Az emberi erőforrások konvertálhatóságának hiánya szintén korlátot jelenthet. Egy sörkészítő szakértői nem tudnak könnyen átalakítani más iparágba – az ő tudásuk a sörkészítésre vonatkozik. A tőkepiac fejletlensége is korlátot jelenthet. Ha egy vállalat szeretne kilépni egy piacról, értékesítenie kell az eszközeit. De ha a tőkepiac fejletlen, akkor nehéz lesz vevőt találni az eszközökre, és az ár alacsony lesz.</p>
+<p>Azonban ha a kilépés átlátható körülmények között, gazdaságosan megy végbe, az segíti a gazdaság szerkezeti alkalmazkodását. Amikor egy vállalat kilép egy piacról, az eszközei más vállalatokhoz kerülnek, amelyek hatékonyabban tudják használni azokat. Az új belépők a belépéshez szükséges tőkét egy korábbi vállalkozásból való kivonással tudják biztosítani – nem kell teljesen új eszközöket vásárolniuk. Ez a dinamika azt jelenti, hogy a gazdaság rugalmas marad, és az erőforrások hatékonyan allokálódnak.</p>
+<p>A belépési és kilépési korlátok közötti kapcsolat azt mutatja, hogy a piacok nem szigetelt rendszerek. Az egyik piacra vonatkozó szabályozás vagy technológiai fejlődés hatással van a másik piacra. A vállalatok stratégiáját ezeknek a korlátoknak a figyelembevételével kell kialakítaniuk – nem csak a belépés lehetőségeit kell mérlegelniük, hanem azt is, hogy milyen körülmények között tudnának kilépni, ha szükséges.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen tényezők nehezítik a kilépést egy piacról?<br />
+<strong>Válasz:</strong> Az eszközök átalakíthatóságának hiánya, az emberi erőforrások konvertálhatóságának korlátai, a tőkepiac fejletlensége és jogi akadályok.</p>
+<p><strong>Kérdés:</strong> Hogyan segítheti a gazdaság szerkezeti alkalmazkodását a könnyű kilépés?<br />
+<strong>Válasz:</strong> Az eszközök más vállalatokhoz kerülnek, amelyek hatékonyabban használják őket, és az új belépők tőkét vonhatnak ki korábbi vállalkozásokból, így a gazdaság rugalmas marad.</p>
+<p><strong>Kérdés:</strong> Miért fontos a belépési és kilépési korlátok együttes vizsgálata?<br />
+<strong>Válasz:</strong> Mert a piacok nem szigetelt rendszerek, és a belépési korlátok mellett a kilépési lehetőségek is befolyásolják a vállalatok stratégiáját és a piac dinamikáját.</p>
+<hr />
+<h3>A vállalat versenyhelyzete: verseny fogalma, verseny funkciói (jóléti, allokációs…</h3>
+<p>Amikor egy vállalat működésbe lép, nem egy üres térben kezd el tevékenykedni. Azonnal egy versenyhelyzet közepébe kerül, ahol más szereplők is ugyanazokért az erőforrásokért, vevőkért és piaci lehetőségekért küzdenek. Ez a versenyhelyzet nem véletlen vagy káosz – hanem egy jól strukturált, szabályok által irányított rendszer, amely alapvetően meghatározza a vállalat lehetőségeit és korlátait. Ahhoz, hogy egy vállalat sikeres stratégiát alakíthasson ki, meg kell értenie, hogy a verseny valójában mit jelent, milyen funkciókat tölt be a gazdaságban, és milyen szabályok szerint működik.</p>
+<h4>A verseny alapvető fogalma és lényege</h4>
+<p>A verseny legegyszerűbb értelemben két vagy több szereplő egymással szembeni előnyszerzésre irányuló, adott szabályok között zajló tevékenysége. Ez a meghatározás azonban több fontos elemet tartalmaz, amelyeket érdemes részletesen megvizsgálni.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a versenyt alapvető értelemben?<br />
+<strong>Válasz:</strong> Több szereplő egymással szembeni előnyszerzésre irányuló, adott szabályok között zajló tevékenysége.</p>
+<p><strong>Kérdés:</strong> Miért fontos a versenyhelyzet megértése egy vállalat számára?<br />
+<strong>Válasz:</strong> Mert a verseny meghatározza a vállalat lehetőségeit és korlátait, és segít sikeres stratégiát kialakítani.</p>
+<p><strong>Kérdés:</strong> Hogyan jellemezhető a verseny rendszere?<br />
+<strong>Válasz:</strong> Jól strukturált, szabályok által irányított rendszer, nem véletlen vagy káosz.</p>
+<p>Először is, a verseny nem egyenlő a háborúval vagy az erőszakkal. A verseny szabályok között zajlik. Ez a szabályrendszer lehet formális – például a versenytörvények, amelyeket az állam hozza meg – vagy informális, amely a piaci szereplők közötti hallgatólagos megállapodásokból és a társadalmi normákból fakad. Egy autógyártó versenyez egy másik autógyártóval az autók minőségéről, az árról, a dizájnról és a szervizről. De mindketten betartják az emissziós normákat, a biztonsági előírásokat és a munkaügyi szabályozást. Ez a szabályrendszer teszi lehetővé, hogy a verseny konstruktív legyen, és ne pusztító.</p>
+<p>Másodszor, a verseny előnyszerzésre irányul. Ez azt jelenti, hogy a vállalatok aktívan törekednek arra, hogy jobb pozícióba kerüljenek, mint a versenytársaik. Ez az előnyszerzés többféle formát ölthet. Lehet az ár – az egyik vállalat alacsonyabb árat kínál, mint a másik. Lehet a minőség – az egyik vállalat jobb termékeket gyárt. Lehet az innováció – az egyik vállalat új technológiát fejleszt ki. Lehet a szolgáltatás – az egyik vállalat jobb ügyfélszolgálatot nyújt. Vagy lehet a marketing – az egyik vállalat hatékonyabban kommunikál az üzenetét. Ez a sokféleség azt jelenti, hogy a verseny nem egydimenziós – nem csak az árról szól.</p>
+<p>Harmadszor, a verseny több szereplő között zajlik. Ez azt jelenti, hogy nem csak kétoldalú kapcsolatról van szó. Egy piacon lehet tíz, száz vagy akár ezer vállalat, amelyek egymással versenyeznek. Ez a sokféleség azt jelenti, hogy a verseny dinamikus – az egyik vállalat lépése kihathat a másikra, amely reagálni fog, és ez a reakció újabb lépésekhez vezet. Ez a dinamika teszi a versenyhelyzetet érdekes és kihívást jelentővé.</p>
+<p><figure class="diagram" data-diagram-index="6"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PSynZi9038NXtgUmg7SlG858GaD1IxMDoPhiC1C7ZGrISWkEa99w9IvWSIy2bDJ_9pszfHfbExK9gBOkusphOqgKoB2O8IaMdw5yXV8pLAzG0HJulS0IvxZbh2mz-fXt95_O1hbVrA_DZWNAfwecjHRfpZxMmVyLztn8h8FvLQ5wYc8I6ygHBKY3aTgZZz83I6UCEJH_DiTL46f3F2cUtui_ebr47JZpCTql6Fqs-CqCOCdoE_rz0000" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a verseny és a háború közötti fő különbség?<br />
+<strong>Válasz:</strong> A verseny szabályok között zajlik, míg a háború erőszakos konfliktus.</p>
+<p><strong>Kérdés:</strong> Milyen formái lehetnek az előnyszerzésnek a versenyben?<br />
+<strong>Válasz:</strong> Ár, minőség, innováció, szolgáltatás és marketing.</p>
+<p><strong>Kérdés:</strong> Miért dinamikus a verseny több szereplő között?<br />
+<strong>Válasz:</strong> Mert az egyik vállalat lépése kihathat a többiekre, amelyek reagálnak, így folyamatos kölcsönhatás jön létre.</p>
+<hr />
+<h4>A verseny funkciói: miért fontos a verseny a gazdaságban?</h4>
+<p>A verseny nem csupán egy játék, amelyet a vállalatok játszanak – alapvető gazdasági funkciókat tölt be. Ezek a funkciók az egész gazdaság hatékonyságát és jóllétét befolyásolják.</p>
+<p><strong>A jóléti funkció</strong> az első és legnyilvánvalóbb. A verseny lehetővé teszi az egyéneknek mint fogyasztóknak, hogy saját szempontjaik szerint választhassanak a versengő eladók által kínált termékek közül. Képzeljük el egy olyan piacot, ahol csak egy autógyártó van – a monopólista. Ez az autógyártó azt kérdezi magától: „Milyen autókat gyártsak, és milyen áron?" A válasz egyszerű: olyan autókat gyárt, amelyek a számára a legnyereségesebb, és olyan áron, amely maximalizálja a profitját. A fogyasztók nem sok választási lehetőséggel rendelkeznek – vagy ezt az autót veszik meg, vagy nem vesznek autót.</p>
+<p>Most képzeljük el azt a helyzetet, ahol tíz autógyártó versenyez egymással. Mindegyik azt gondolja: „Ha jobb autókat gyártok, vagy olcsóbb áron kínálom, akkor több autót tudok eladni." Ez a gondolkodásmód azt jelenti, hogy a gyártók figyelembe veszik a fogyasztók igényeit. Az egyik gyártó sportos autókat gyárt, a másik családi autókat, a harmadik gazdaságos autókat. Az egyik gyártó prémium szegmensben működik, a másik a tömegpiacon. Ez a sokféleség azt jelenti, hogy a fogyasztók valóban választhatnak – olyan autót vehetnek, amely megfelel az ő igényeiknek és költségvetésüknek. Ez a választási lehetőség a fogyasztók jólétét növeli.</p>
+<p><strong>Az allokációs funkció</strong> azt jelenti, hogy a verseny segít a termelési erőforrások hatékony elosztásában. Az erőforrások – a munka, a tőke, a nyersanyagok – korlátosak. A gazdaságnak döntenie kell, hogy ezeket az erőforrásokat hol használja fel. Egy versenypiacon ez a döntés automatikusan meghozódik az árak mechanizmusa révén. Ha egy termékre nagy a kereslet, az ára emelkedik. Az emelkedő ár azt jelzi az eladóknak, hogy ezt a terméket érdemes gyártani. Az eladók erőforrásokat csoportosítanak át, hogy több terméket gyártsanak. Ezzel szemben, ha egy termékre csökken a kereslet, az ára csökken, és az eladók csökkentik a termelést, vagy átalakítják az erőforrásokat más termékek gyártására. Ez a mechanizmus azt jelenti, hogy az erőforrások oda áramlanak, ahol a legnagyobb szükség van rájuk – ahol a fogyasztók a legtöbbet hajlandóak fizetni. Ez a folyamat sokkal hatékonyabb, mint ha egy központi tervező próbálna dönteni az erőforrások allokációjáról.</p>
+<p><strong>A hatékonysági funkció</strong> azt jelenti, hogy a verseny arra ösztönzi a vállalatokat, hogy csökkentsék költségeiket és növeljék termelési hatékonyságukat. Egy monopólista vállalat azt gondolhat: „Mivel nincs versenytársam, nem kell aggódnom a költségeim miatt. Ha a költségeim nőnek, egyszerűen megemelem az árakat." Ez a gondolkodásmód azonban nem fenntartható – a fogyasztók végül elfordulnak az eladótól, vagy az állam beavatkozik. De egy versenypiacon az eladó tudja, hogy ha nem csökkenti a költségeit, akkor a versenytársai alacsonyabb árat kínálnak, és az eladó veszít piaci részesedést. Ez az ösztönzés azt jelenti, hogy a vállalatok folyamatosan keresik a módokat, hogy hatékonyabbá váljanak. Új technológiákat vezetnek be, amely csökkenti a termelési költségeket. Optimalizálják a termelési folyamatokat. Csökkentik a pazarlást. Ez a folyamatos javulás az egész gazdaság termelékenységét növeli.</p>
+<p><figure class="diagram" data-diagram-index="7"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZP5D2i8m48NtESNWtYk8Bln1zswaYz2cjIGcaea55G_X4Rhikj0B3DxBf44HY-1YO63U-zuBcQBZrfqEYXrvAdaXOBGL5eK-GtxICYsfBKTmPG2xDRMA6bU-3mcCnnFOBKnnvdXnNWaLrQhVQqo2PwQKaLG7DNxxvlPnpusrNciaxBcZHXgVAvI91DuZLgy3KbqCmZVKAOVK52bI9wNGNemGfjJQL34wOG7qgsS43LyNF7zqZFOblsGyDjn_5kuf_vKSW3HrbP0YyyA4tTXKwCn_r1C0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a jóléti funkció lényege a versenyben?<br />
+<strong>Válasz:</strong> A verseny lehetővé teszi a fogyasztók számára, hogy széles választékból válasszanak, növelve ezzel a jólétüket.</p>
+<p><strong>Kérdés:</strong> Hogyan segíti az allokációs funkció a gazdaságot?<br />
+<strong>Válasz:</strong> Az árak mechanizmusa révén az erőforrások oda áramlanak, ahol a legnagyobb szükség van rájuk, így hatékonyan oszlanak el.</p>
+<p><strong>Kérdés:</strong> Miért ösztönzi a verseny a vállalatokat a hatékonyság növelésére?<br />
+<strong>Válasz:</strong> Mert ha nem csökkentik költségeiket, versenytársaik alacsonyabb árat kínálnak, és elveszíthetik piaci részesedésüket.</p>
+<hr />
+<h4>A versenyszabályok: ki határozza meg a játékszabályokat?</h4>
+<p>A verseny szabályok között zajlik, de ki határozza meg ezeket a szabályokat? A válasz összetett, mert a szabályok több szintről származnak.</p>
+<p>Az első szint a <strong>gazdaság belső logikája</strong>. A piacok önmagukban is generálnak szabályokat. Ha egy vállalat megtéveszt egy vevőt, az vevő nem fog többé vásárolni tőle. Ha egy vállalat rossz minőséget gyárt, az híre elterjedhet, és a fogyasztók elfordulnak. Ha egy vállalat nem fizeti meg az alkalmazottait, az alkalmazottak elmennek. Ezek az informális szabályok a reputáció és a bizalom mechanizmusán alapulnak. Egy vállalat hosszú távú érdeke, hogy betartsa ezeket a szabályokat, mert a megsértésük a vállalat értékét csökkenti.</p>
+<p>A második szint az <strong>állami szinten hozott törvények</strong>. Az állam formális szabályokat hoz meg, amelyek a verseny kereteit meghatározzák. A versenytörvények megtiltják a kartelleket és a monopolista magatartást. A munkaügyi törvények meghatározzák az alkalmazottak jogait. Az adótörvények meghatározzák, hogy a vállalatok mennyit fizetnek az államnak. Az egészségügyi és biztonsági előírások meghatározzák, hogy a vállalatok milyen minőséget kell, hogy biztosítsanak. Ezek a törvények a verseny kereteit alakítják ki – nem a verseny eltörlésére irányulnak, hanem arra, hogy a verseny tisztességes és konstruktív legyen.</p>
+<p>A harmadik szint az <strong>nemzetközi szinten megállapított szabályok</strong>. A globalizáció korában a verseny gyakran nemzetközi szinten zajlik. Az Egészségügyi Világszervezet (WHO) szabályokat hoz meg az egészségügyi termékekre vonatkozóan. A Nemzetközi Szabványügyi Szervezet (ISO) szabványokat hoz meg a termékek minőségére vonatkozóan. A Világkereskedelmi Szervezet (WTO) szabályokat hoz meg a nemzetközi kereskedelemre vonatkozóan. Ezek a nemzetközi szabályok azt biztosítják, hogy a verseny világszinten is tisztességes legyen.</p>
+<p><figure class="diagram" data-diagram-index="8"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VT0nRW8n443HtgSOqNC5H1MK1b7He2rcsM4rUDQBFCvAwoX5Zf0ZRCa5k835lJ1ofA0ef1nPp_epImtemridveHxYot1R4jUoOqQiKwJZBq5ZUp2aNW6xmPWjyBOeAQfXPf4hryWVSisJKUiO3vVmExL7NhVPSmAFzzKTvi-HR1Z2EdYXtHs8zblzFAChAcB56owH7vyAcebVLtKy3kxCX_6F6ifUfidGS6GbnnOIImrwQnKcRzpYjemxXaiUGgvtlpRKCJZ2gUixt5cIQx9Xxy1" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen típusú szabályokat generál a gazdaság belső logikája?<br />
+<strong>Válasz:</strong> Informális szabályokat, amelyek a reputációra és bizalomra épülnek.</p>
+<p><strong>Kérdés:</strong> Milyen szerepet játszanak az állami törvények a versenyben?<br />
+<strong>Válasz:</strong> Formális szabályokat hoznak, amelyek biztosítják a tisztességes és konstruktív versenyt.</p>
+<p><strong>Kérdés:</strong> Miért fontosak a nemzetközi szabályok a verseny szempontjából?<br />
+<strong>Válasz:</strong> Mert a globalizáció miatt a verseny gyakran nemzetközi szinten zajlik, és ezek a szabályok biztosítják a tisztességes versenyt világszinten.</p>
+<hr />
+<h4>A verseny tisztasága: fair play a piacon</h4>
+<p>A verseny tisztasága azt jelenti, hogy a verseny szabályok szerint zajlik, és nincs tisztességtelen előny. De mit jelent a tisztességtelen előny? Ez a kérdés nem olyan egyszerű, mint amilyennek tűnik.</p>
+<p>Az egyik oldalon a tisztességtelen előny az, amely a szabályok megsértésén alapul. Ha egy vállalat megtéveszt egy vevőt, vagy hamis információt közöl, az tisztességtelen. Ha egy vállalat megveszteget egy állami tisztviselőt, hogy kedvezményes kezelésben részesüljön, az tisztességtelen. Ha egy vállalat ellopja egy másik vállalat szellemi tulajdonát, az tisztességtelen. Ezek az esetek világosak – az állam törvényei megtiltják ezeket az magatartásokat, és a megsértésekre büntetések vonatkoznak.</p>
+<p>De vannak szürke zónák is. Ha egy nagy vállalat alacsonyabb árat kínál, mint a kis versenytársai, az tisztességtelen? Nem feltétlenül – az lehet, hogy a nagy vállalat egyszerűen hatékonyabb, és alacsonyabb költségei vannak. De ha a nagy vállalat veszteséggel értékesít, csak azért, hogy a kis versenytársait kiszorítsa a piacról, az tisztességtelen lehet – ezt nevezzük predátoros árképzésnek. Ha egy vállalat olyan feltételeket szab meg, amelyek a versenytársait hátrányba helyezik, az tisztességtelen lehet – ezt nevezzük versenykorlátozó magatartásnak.</p>
+<p>A verseny tisztasága tehát nem csak a szabályok betartásáról szól, hanem arról is, hogy a verseny szelleme szerint járnak el a vállalatok. Ez a szellem azt jelenti, hogy a vállalatok versenyeznek a termékek, a szolgáltatások és az innováció minőségéről, nem pedig a tisztességtelen trükkökről.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen magatartások számítanak tisztességtelen előnynek a versenyben?<br />
+<strong>Válasz:</strong> Megtévesztés, hamis információ közlése, megvesztegetés, szellemi tulajdon lopása.</p>
+<p><strong>Kérdés:</strong> Mi a predátoros árképzés?<br />
+<strong>Válasz:</strong> Amikor egy vállalat veszteséggel árul, hogy kiszorítsa versenytársait a piacról.</p>
+<p><strong>Kérdés:</strong> Mit jelent a verseny szelleme a tisztességes versenyben?<br />
+<strong>Válasz:</strong> Hogy a vállalatok a termékek, szolgáltatások és innováció minőségében versenyeznek, nem tisztességtelen trükkökkel.</p>
+<hr />
+<h4>Versenyt korlátozó megállapodások: a kartell csapdája</h4>
+<p>Az egyik legveszélyesebb fenyegetés a verseny tisztaságára a <strong>versenyt korlátozó megállapodások</strong>, különösen a <strong>kartellok</strong>. A kartell egy olyan megállapodás két vagy több vállalat között, amelynek célja a verseny korlátozása. A kartellekben a vállalatok megállapodnak az árakról, a termelési mennyiségekről, vagy a piacok felosztásáról.</p>
+<p>Képzeljük el egy olyan szituációt, ahol öt autóalkatrész-gyártó van egy piacon. Normális körülmények között ezek a gyártók versenyeznek egymással az árról és a minőségről. De képzeljük el, hogy az öt gyártó vezetői találkoznak egy étteremben, és megállapodnak: „Mindannyian 100 eurós árat fogunk kérni az alkatrészekért. Nem csökkentjük az árat, és nem próbálunk meg több piaci részesedést szerezni." Ez egy kartell. Az eredmény az, hogy az autógyártók, akik ezeket az alkatrészeket vásárolják, magasabb árat kell, hogy fizessenek. Az autógyártók ezt az árnövekedést továbbhárítják a fogyasztókra, akik végül magasabb áron vásárolnak autókat.</p>
+<p>A kartelleknek számos formája van. Az egyik forma az <strong>árkartel</strong>, ahol a vállalatok megállapodnak az árról. A másik forma a <strong>termelési kartel</strong>, ahol a vállalatok megállapodnak a termelési mennyiségekről – ezáltal mesterségesen szűkítik a kínálatot, ami az árak emelkedéséhez vezet. A harmadik forma a <strong>piaci felosztási kartel</strong>, ahol a vállalatok megállapodnak arról, hogy mely piacokat szolgálnak ki – például az egyik vállalat az északi régióban, a másik a déli régióban működik, és nem versenyeznek egymással.</p>
+<p>A kartelleknek vannak előnyei a benne részt vevő vállalatok számára. Az első előny az, hogy a vállalatok magasabb profitot érhetnek el, mint amit a verseny alatt elérnének. Az árak magasabbak, a termelési költségek pedig nem változnak – így a profit nő. A második előny az, hogy a kartell <strong>erősíti a már bent lévő vállalatok piaci pozícióját</strong>, és <strong>csökkenti a potenciális belépők fenyegetését</strong>. Ha egy új vállalat szeretne belépni a piacra, azt tapasztalja, hogy az árak mesterségesen magasak – ez vonzó lehet. De ha belép, a kartell tagjai csökkenthetik az árakat, hogy kiszorítsák az új belépőt. Ez a fenyegetés visszatartja az új belépőket.</p>
+<p>De a kartelleknek nagy hátrányai vannak a gazdaság egésze számára. Az első hátrány az, hogy a fogyasztók magasabb árakat fizetnek. A második hátrány az, hogy a kartell csökkenti az innovációs ösztönzéseket – ha a vállalatok már magas profitot érnek el, akkor kevésbé motiváltak az innovációra. A harmadik hátrány az, hogy a kartell csökkenti az erőforrások hatékony allokációját – az erőforrások nem oda áramlanak, ahol a legnagyobb szükség van rájuk, hanem oda, ahol a kartell tagjai azt szeretnék.</p>
+<p>Az állam ezért szigorúan tiltja a kartelleket. Az Európai Unióban a kartellekben részt vevő vállalatok akár 10 millió eurós vagy az éves forgalom 10%-ának megfelelő bírságot kaphatnak. Az Egyesült Államokban a kartellekben részt vevő vezetők börtönbüntetésre is számíthatnak. Ez a szigor azt mutatja, hogy az állam mennyire komolyan veszi a verseny tisztaságát.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a kartell és milyen célja van?<br />
+<strong>Válasz:</strong> Olyan megállapodás két vagy több vállalat között, amely a verseny korlátozására irányul, például árak vagy piacok felosztása.</p>
+<p><strong>Kérdés:</strong> Milyen formái vannak a kartelleknek?<br />
+<strong>Válasz:</strong> Árkartel, termelési kartel, piaci felosztási kartel.</p>
+<p><strong>Kérdés:</strong> Miért tiltják szigorúan a kartelleket az államok?<br />
+<strong>Válasz:</strong> Mert magasabb árakat okoznak, csökkentik az innovációt és az erőforrások hatékony elosztását, valamint torzítják a versenyt.</p>
+<hr />
+<h4>A verseny és az együttműködés dinamikája: ellentét vagy kiegészítés?</h4>
+<p>Az első pillanatra úgy tűnhet, hogy a verseny és az együttműködés ellentétesek – vagy versenyez egy vállalat, vagy együttműködik. A valóságban azonban sokkal összetettebb a helyzet. A verseny és az együttműködés gyakran egymás mellett létezik, és a vállalatok gyakran egyszerre versenyeznek és együttműködnek.</p>
+<p>Ez a jelenség az úgynevezett <strong>coopetition</strong> – a verseny és az együttműködés kombinációja. Egy konkrét példa: az autóiparban az egyes autógyártók versenyeznek egymással az autók értékesítéséről. De ugyanakkor együttműködnek az alkatrész-szállítókkal, a kutatási intézetekkel és egymással is bizonyos területeken. Például az elektromos autók fejlesztésében több autógyártó közösen dolgozik az akkumulátor-technológia fejlesztésén, mert ez az egész iparág számára fontos. De az elektromos autók értékesítésében versenyeznek egymással.</p>
+<p><figure class="diagram" data-diagram-index="9"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XL2z2i8m4Dxx58Uhz0KSf4MSt5t48UfPOzAa91V1Y0_JiOE324vkmVVo52T5d3xklf_ZkyAJS1HgdJLYgKI5q2i3fOjiXEl18GEOlUPgdrh7gEQGvqEOJT5vD7iG4LB7HAVGfnEZNw2P_xIDUN4ZgkzdbQuhLZy3X5AX3ZgrP5s-ngr67_ycbLe9SgoAkO-frVfvdTcVXaaWGQdr4gJXz8Y4h3vcnXA2azM6mAw_lGCOMTiWIPBM363txjq7_AoI5MXM_Ca7" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az a coopetition?<br />
+<strong>Válasz:</strong> A verseny és az együttműködés kombinációja, amikor vállalatok bizonyos területeken versenyeznek, más területeken pedig együttműködnek.</p>
+<p><strong>Kérdés:</strong> Milyen példát hoz az autóipar a coopetitionre?<br />
+<strong>Válasz:</strong> Az autógyártók versenyeznek az autók értékesítésében, de együttműködnek az akkumulátor-technológia fejlesztésében.</p>
+<p><strong>Kérdés:</strong> Kik az autógyártók együttműködési partnerei?<br />
+<strong>Válasz:</strong> Alkatrész-szállítók, kutatási intézetek és egymás között is bizonyos területeken.</p>
+<hr />
+<p>Az együttműködésnek számos formája van. Az egyik forma a <strong>szövetség</strong>, ahol két vagy több vállalat közösen dolgozik egy projekt megvalósításán. Például a Boeing és az Airbus közösen dolgozik az új repülőgépek fejlesztésén. A másik forma az <strong>értéklánc-partnerség</strong>, ahol a vállalatok egymás mellett dolgoznak az értéklánc különböző szakaszaiban. Például egy autógyártó és egy alkatrész-szállító szorosan együttműködik, hogy a minőség és a hatékonyság maximális legyen. A harmadik forma az <strong>iparági szövetség</strong>, ahol az iparág összes szereplője közösen dolgozik az iparág érdekeit szolgáló kérdéseken – például az emissziós normák vagy a biztonsági szabványok fejlesztésén.</p>
+<p><figure class="diagram" data-diagram-index="10"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP4n3e9044LxJZ6XbW8EO6YD9OdzY1kYkonaTYHnZGUmz0YKN80BJBoN68r10ktFc_zd_gIEaVXScW1phWXsqXg31ZcU2ibNsDH8qXP7oBmYLPldGmS1gPpH5aP1c7df6yLEkYA4Qm0ZIuYYDOHRwGV4GKtLIMaEnqYoWDp-8kHEB9qsqjey6jPXgsWvRqo3ywZHUOZdOcV9P9h-Ay1DBvsfvcCy6i5zCzXVAhq2Mr4fhNxxfyeUXYUy0000" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen formái vannak az együttműködésnek?<br />
+<strong>Válasz:</strong> Szövetség, értéklánc-partnerség és iparági szövetség.</p>
+<p><strong>Kérdés:</strong> Mi jellemzi a szövetséget?<br />
+<strong>Válasz:</strong> Két vagy több vállalat közösen dolgozik egy projekt megvalósításán.</p>
+<p><strong>Kérdés:</strong> Mire szolgál az iparági szövetség?<br />
+<strong>Válasz:</strong> Az iparág összes szereplője közösen dolgozik az iparág érdekeit szolgáló kérdéseken, például szabványok fejlesztésén.</p>
+<hr />
+<p>Az együttműködés előnyei világosak. Az első előny az, hogy az együttműködés csökkenti a költségeket. Ha két vállalat közösen fejleszt ki egy technológiát, akkor az egyes vállalat költsége alacsonyabb, mint ha egyedül fejlesztene ki. A második előny az, hogy az együttműködés lehetővé teszi a nagyobb projekteket. Egy vállalat egyedül nem tudna felépíteni egy nagy kutatási intézetet, de több vállalat közösen megteheti. A harmadik előny az, hogy az együttműködés csökkenti a kockázatot. Ha egy projekt meghiúsul, a veszteség több vállalat között oszlik meg.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen előnyei vannak az együttműködésnek?<br />
+<strong>Válasz:</strong> Csökkenti a költségeket, lehetővé teszi nagyobb projektek megvalósítását, és csökkenti a kockázatot.</p>
+<p><strong>Kérdés:</strong> Hogyan csökkenti az együttműködés a költségeket?<br />
+<strong>Válasz:</strong> Több vállalat közösen fejleszt egy technológiát, így az egyes vállalatokra jutó költség alacsonyabb lesz.</p>
+<p><strong>Kérdés:</strong> Miért csökkenti az együttműködés a kockázatot?<br />
+<strong>Válasz:</strong> Ha egy projekt meghiúsul, a veszteség több vállalat között oszlik meg.</p>
+<hr />
+<p>De az együttműködésnek vannak veszélyei is. Az első veszély az, hogy az együttműködés kartellé válhat. Ha az együttműködés célja az, hogy az árakra megállapodjon vagy a piacokat felosztsa, akkor az kartell – és az törvénytelen. Az állam ezért figyelmesen megvizsgálja az együttműködési megállapodásokat, hogy megbizonyosodjon arról, hogy azok nem versenykorlátozók. A második veszély az, hogy az együttműködés csökkenti az innovációs ösztönzéseket. Ha a vállalatok tudják, hogy az innovációs eredmények megosztódnak az összes partner között, akkor kevésbé motiváltak az innovációra. A harmadik veszély az, hogy az együttműködés információ-szivárgáshoz vezethet. Ha a vállalatok megosztják az információkat az együttműködés keretében, az információ kiszivároghat a versenytársakhoz.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen veszélyei lehetnek az együttműködésnek?<br />
+<strong>Válasz:</strong> Kartell kialakulása, innovációs ösztönzések csökkenése, információ-szivárgás.</p>
+<p><strong>Kérdés:</strong> Miért lehet törvénytelen az együttműködés?<br />
+<strong>Válasz:</strong> Ha az együttműködés ármegállapodásra vagy piacfelosztásra irányul, az kartellnek minősül, ami törvénytelen.</p>
+<p><strong>Kérdés:</strong> Hogyan csökkentheti az együttműködés az innovációs ösztönzéseket?<br />
+<strong>Válasz:</strong> Ha az innovációs eredményeket megosztják, a vállalatok kevésbé motiváltak az újításra.</p>
+<hr />
+<p>A verseny és az együttműködés közötti egyensúly megtalálása az egyik legfontosabb kihívás a modern gazdaságban. A vállalatok azt kell, hogy megértsék, hogy mely területeken versenyezhetnek, és mely területeken érdemes együttműködni. Ez az egyensúly nem statikus – az idővel változik, ahogy az iparág fejlődik és az új technológiák megjelennek. A sikeres vállalatok azok, amelyek ezt az egyensúlyt meg tudják találni, és képesek rugalmasan alkalmazkodni a változó körülményekhez.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért fontos a verseny és az együttműködés közötti egyensúly?<br />
+<strong>Válasz:</strong> Mert ez az egyensúly segíti a vállalatokat abban, hogy hatékonyan működjenek és alkalmazkodjanak a változó piaci körülményekhez.</p>
+<p><strong>Kérdés:</strong> Hogyan változik az egyensúly az idővel?<br />
+<strong>Válasz:</strong> Az iparág fejlődésével és az új technológiák megjelenésével az egyensúly folyamatosan változik.</p>
+<p><strong>Kérdés:</strong> Milyen vállalatok a legsikeresebbek a coopetition szempontjából?<br />
+<strong>Válasz:</strong> Azok, amelyek megtalálják az egyensúlyt a verseny és az együttműködés között, és rugalmasan alkalmazkodnak a változásokhoz.</p>
+<h3>A „Marshal-kereszt” működése: piaci verseny és együttműködés kapcsolata, vállalati hálók…</h3>
+<p>Az előző fejezetekben láttuk, hogy a piac verseny mechanizmusán alapul, és hogy a verseny alapvetően fontos a gazdaság hatékonyságához. Azonban a valódi gazdasági élet sokkal árnyaltabb, mint ezt az egyszerű verseny-modell sugallja. A gyakorlatban a vállalatok nem csak versenyeznek – egyszerre versenyeznek és együttműködnek, gyakran ugyanazokkal a partnerekkel. Ez a látszólagos paradoxon az egyik legfontosabb jelenség a modern gazdaságban, és megértése kulcsfontosságú a vállalati stratégia megértéséhez.</p>
+<p>Az angol közgazdász, Alfred Marshall már a 19. század végén felfigyelt erre a jelenségre, amikor az angol ipari városokat tanulmányozta. Azt tapasztalta, hogy bizonyos városokban – például Sheffield-ben a fegyverek és az acél gyártásában, vagy Lancashire-ben a textiliparban – a vállalatok szoros kapcsolatban álltak egymással, versenyeztek, de ugyanakkor együttműködtek is. Marshall ezt a jelenséget az „ipari atmoszféra" fogalmával írta le. A későbbi közgazdászok ezt az elgondolást fejlesztették tovább, és létrehozták azt, amit ma <strong>„Marshal-kereszt"</strong> vagy <strong>„coopetition"</strong> (verseny és együttműködés kombinációja) modellnek nevezünk.</p>
+<p>A Marshal-kereszt lényege az, hogy a vállalatok versenyhelyzete és együttműködési lehetőségei nem egymást kizáró alternatívák, hanem egy dinamikus rendszer két dimenziója. Az egyik dimenzió a <strong>horizontális verseny</strong> – az azonos szintű vállalatok egymás közötti versenye. A másik dimenzió az <strong>együttműködés</strong> – az ugyanazon értéklánc különböző szintjein vagy azonos szinten működő vállalatok közötti kooperáció. Ez a két dimenzió egy keresztet alkot, amely a modern gazdaság szerkezetét jellemzi.</p>
+<p><figure class="diagram" data-diagram-index="11"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP4nRiCm34LtdOB8xWjqA58W0RfqxQxQZAEAbWgHTX3Ve6EEaD5Z5a_P1D-hJ9gsJZU2__F_1sd9OfEq3HbnGWWlDl7MKk4n8VS2JQoGo9Y4fTXGgsFn79FhOv1y9CVGOM8C-mLOXjVlUMvUr_jy5cccayzZbGU-6dNRwhBrcix6tEwWgE8k58_tCZp0oWNREDyoUFjHSYGhneGe2CdLMu6u-Qq6U5AsoC2z2pATe5DCideHlOeAqUTHnFrm6mmLNA9kWOIRQzuz8K3-J987J_aOIaqvKnx3cuPD1-XiVUcrizvtT04e3zrqK6M60FZ_FV2FOAcJ_iGN" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az alapvető paradoxon, amit a Marshal-kereszt modell ír le?<br />
+<strong>Válasz:</strong> A vállalatok egyszerre versenyeznek és együttműködnek, gyakran ugyanazokkal a partnerekkel.</p>
+<p><strong>Kérdés:</strong> Mit jelent a horizontális verseny a Marshal-kereszt modellben?<br />
+<strong>Válasz:</strong> Az azonos szintű vállalatok egymás közötti versenyét jelenti.</p>
+<p><strong>Kérdés:</strong> Ki volt az a közgazdász, aki először felfigyelt az ipari atmoszféra jelenségére?<br />
+<strong>Válasz:</strong> Alfred Marshall.</p>
+<h2>A vállalati hálók: az egyedi vállalattól az ökoszisztémáig</h2>
+<p>Ahhoz, hogy megértsük a Marshal-kereszt működését, először azt kell megértenünk, hogy a modern vállalatok nem szigetelt entitások. Helyette egy összetett hálózat részei, amely más vállalatokkal, szállítókkal, vevőkkel, kutatási intézetekkel és még az állami szervekkel is összekapcsolódik. Ezt az összekapcsolódott rendszert nevezzük <strong>vállalati hálónak</strong> vagy <strong>üzleti ökoszisztémának</strong>.</p>
+<p>A vállalati háló fogalmának megértéséhez képzeljük el egy autógyártó vállalatot. Az első pillanatra úgy tűnhet, hogy az autógyártó önálló entitás – saját gyárai vannak, saját alkalmazottai, saját termékei. De ha mélyebben megvizsgáljuk, azt látjuk, hogy az autógyártó valójában egy hatalmas hálózat központja. Az autógyártó beszerzéseket végez több száz alkatrész-szállítótól. Ezek a szállítók maguk is beszerzéseket végeznek az alapanyag-szállítóktól. Az autógyártó értékesítéseket végez kereskedőkön keresztül, akik szervizeket is nyújtanak. Az autógyártó kutatási és fejlesztési projekteket végez egyetemekkel és kutatási intézetekkel közösen. Az autógyártó logisztikai partnerekkel dolgozik az autók szállítására. Az autógyártó pénzügyi intézményekkel dolgozik a finanszírozáshoz. Ez a hálózat olyan összetett, hogy az autógyártó valójában nem önálló – hanem egy hálózat csomópontja, amely összeköti az összes többi szereplőt.</p>
+<p><figure class="diagram" data-diagram-index="12"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PPAnQiCm48PtFyMHjVW5EfIqGnPt2EG93douGeeSh7F0UeECVGIF7ZAKGATi8k_LKstBDPqaz7_wkV-NjewnuVPeCbPi25vR3hUg2tqZAvn3RmmQP0KViWqtZunPPkkIOBD2Du0kNgvdqMZa9WpEvyv7bt0LIlzY1u_6AAvrOl64jiFgFvga2Ise8QUfV7ng47DmdfgpyZJIipeFKRIC77gdG5aEWoUUmIYWcx3tkbBEizAeu2HjMB4PkKMPq7qOh0_tgfijZtBGJVIUh6-hBijY3v3dBqjIU8OtYiDwcJfRZYEKCgwXP99IYHukKlQWoSMELj2OI93YQGSapt9dFZw-TFWkL-0IITX3whl_WqmvHDyfYrOUvThKFY9RigNybHy0" /></figure></p>
+<p>A vállalati háló nem véletlenül alakul ki. Az alakulása a <strong>költséghatékonyság</strong> és a <strong>specializáció</strong> logikáját követi. Az autógyártó nem gyártja meg saját maga az összes alkatrészt – ez túl drága és nem hatékony lenne. Helyette olyan szállítókat választ, akik specializálódtak az adott alkatrész gyártására, és ezért hatékonyabban tudják azt gyártani. Az autógyártó így a saját magának legfontosabb tevékenységekre – a tervezésre, az összeszerelésre és a marketingre – tudja koncentrálni az erőforrásait. Ez a felosztás azt jelenti, hogy az egész hálózat hatékonyabb, mint ha az autógyártó mindent saját maga csinálna.</p>
+<p>A vállalati háló azonban nem csak a költséghatékonyságról szól. Az is arról szól, hogy a hálózat tagjai közösen képesek olyan dolgokat megvalósítani, amelyeket egyedül nem tudnának. Egy kis alkatrész-szállító egyedül nem tudna kutatási és fejlesztési projekteket végezni – túl drága lenne. De ha az autógyártó közösen végez kutatási projekteket a szállítóval, akkor mindketten profitálnak. Az autógyártó jobb alkatrészeket kap, a szállító pedig új technológiákat tanul meg, amelyeket később más vevőknek is értékesíthet.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az a vállalati háló vagy üzleti ökoszisztéma?<br />
+<strong>Válasz:</strong> Egy összetett hálózat, amelyben a vállalatok más vállalatokkal, szállítókkal, vevőkkel, kutatási intézetekkel és állami szervekkel kapcsolódnak össze.</p>
+<p><strong>Kérdés:</strong> Miért nem gyártja meg az autógyártó saját maga az összes alkatrészt?<br />
+<strong>Válasz:</strong> Mert az túl drága és nem hatékony, ezért specializált szállítókat választ, akik hatékonyabban gyártják az adott alkatrészt.</p>
+<p><strong>Kérdés:</strong> Hogyan profitálnak a vállalati háló tagjai a közös kutatási és fejlesztési projektekből?<br />
+<strong>Válasz:</strong> Az autógyártó jobb alkatrészeket kap, a szállító pedig új technológiákat sajátít el, amelyeket később más vevőknek is értékesíthet.</p>
+<h2>Relációspecifikus befektetések: a bizalom alapja</h2>
+<p>A vállalati hálók működésének kulcsa a <strong>relációspecifikus befektetések</strong> fogalma. Ez egy olyan befektetés, amely csak egy adott kapcsolat kontextusában értékes, és más kontextusban kevésbé vagy egyáltalán nem értékes.</p>
+<p>Képzeljük el egy autógyártót és egy alkatrész-szállítót. Az autógyártó azt szeretné, hogy a szállító egy nagyon speciális alkatrészt gyártson, amely csak az autógyártó autóihoz illik. Ahhoz, hogy ezt az alkatrészt gyártani tudja, a szállítónak speciális berendezéseket kell vásárolnia, speciális technológiákat kell fejlesztenie, és speciálisan képzett alkalmazottakat kell alkalmaznia. Ez a berendezés, technológia és tudás csak az autógyártó számára értékes – más vevőknek nem tudja értékesíteni. Ez egy relációspecifikus befektetés.</p>
+<p>A relációspecifikus befektetések nagy kockázatot jelentenek a szállító számára. Ha az autógyártó egyszer azt mondja: „Sajnos már nem szükséges ez az alkatrész, vagy más szállítótól szerezzük be," akkor a szállító hatalmas veszteséget szenved. A berendezés értéktelenné válik, a speciális tudás már nem használható. Ez a kockázat azt jelenti, hogy a szállító csak akkor hajlandó ilyen befektetéseket végezni, ha biztos abban, hogy az autógyártó nem fog hirtelen elhagyni.</p>
+<p>Ebből fakad a <strong>bizalom</strong> szerepe. A bizalom az a tényező, amely lehetővé teszi a relációspecifikus befektetéseket. Ha az autógyártó és a szállító között erős bizalom van – azaz mindketten úgy érzik, hogy a másik nem fog őket megsérteni – akkor a szállító hajlandó relációspecifikus befektetéseket végezni. Az autógyártó pedig tudja, hogy a szállító jó minőségű alkatrészeket fog szállítani, mert a szállító saját érdekeit követve azt szeretné, hogy az autógyártó elégedett legyen.</p>
+<p>A bizalom azonban nem születik meg magától. A bizalmat fel kell építeni, és ez időt vesz igénybe. Az autógyártó és a szállító között hosszú időn keresztül kell jó kapcsolatnak lennie, hogy a bizalom kialakuljon. Ez azt jelenti, hogy az első relációspecifikus befektetések kockázatosabbak – a szállító nem biztos abban, hogy az autógyártó hosszú távú partner lesz. De ahogy az idő múlik, és az autógyártó és a szállító között jó kapcsolat alakul ki, a bizalom növekszik, és a szállító hajlandó nagyobb relációspecifikus befektetéseket végezni.</p>
+<p>A bizalom azonban nem csak az érzelmi kapcsolaton alapul. A bizalom a <strong>szerződéseken</strong> és a <strong>jogi kereteken</strong> is alapul. Az autógyártó és a szállító közötti szerződés meghatározza, hogy milyen feltételek mellett lehet a kapcsolatot befejezni. Ha a szerződés azt mondja, hogy az autógyártó csak egy év előzetes értesítéssel tudja befejezni a kapcsolatot, akkor a szállító tudja, hogy van egy év ideje, hogy új vevőt találjon. Ez a jogi keret csökkenti a szállító kockázatát, és lehetővé teszi a relációspecifikus befektetéseket.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az a relációspecifikus befektetés?<br />
+<strong>Válasz:</strong> Olyan befektetés, amely csak egy adott üzleti kapcsolatban értékes, más kontextusban kevésbé vagy egyáltalán nem.</p>
+<p><strong>Kérdés:</strong> Miért fontos a bizalom a relációspecifikus befektetések esetén?<br />
+<strong>Válasz:</strong> Mert a bizalom biztosítja, hogy a partner nem hagyja el hirtelen a kapcsolatot, így a befektetés nem válik értéktelenné.</p>
+<p><strong>Kérdés:</strong> Hogyan csökkenti a szerződés a szállító kockázatát?<br />
+<strong>Válasz:</strong> A szerződés előírhatja a kapcsolat megszüntetésének feltételeit, például előzetes értesítési időt, ami időt ad a szállítónak új vevő keresésére.</p>
+<h2>Klaszterek: a földrajzi koncentráció előnyei</h2>
+<p>A vállalati hálók gyakran nem szétszórtan helyezkednek el a világban, hanem <strong>klaszterekbe</strong> csoportosulnak. A klaszter egy olyan földrajzi terület, ahol nagy számú, ugyanazon vagy kapcsolódó iparágban működő vállalat koncentrálódik. A klaszterek az egyik legfontosabb jelenség a modern gazdaságban, és alapvetően befolyásolják a regionális fejlődést.</p>
+<p>A klaszterek kialakulásának több oka van. Az első ok a <strong>történeti véletlen</strong>. Egy adott helyen valamilyen oknál fogva elkezd egy iparág fejlődni – talán van ott egy természeti erőforrás, vagy egy karizmatikus vállalkozó alapít ott egy vállalatot. Ez az első vállalat vonzza az alkatrész-szállítókat, a munkaerőt és a szolgáltatókat. Ezek a szállítók és szolgáltatók vonzzák az újabb vállalatokat. Így egy önfenntartó folyamat indul el, amely egy klasztert hoz létre.</p>
+<p>A második ok a <strong>méretgazdaságosság</strong>. Egy klaszterben a vállalatok közösen használhatnak bizonyos infrastruktúrákat és szolgáltatásokat. Például egy autóipari klaszterben lehet egy közös kutatási intézet, amely az összes vállalat számára kutatási szolgáltatásokat nyújt. Egy közös szállítási infrastruktúra, amely az összes vállalat számára szállítási szolgáltatásokat nyújt. Ezek a közös infrastruktúrák csökkentik az egyes vállalatok költségeit.</p>
+<p>A harmadik ok a <strong>munkaerő-mobilitás</strong>. Egy klaszterben nagy számú szakképzett munkaerő van. Ez azt jelenti, hogy egy vállalat könnyen találhat új alkalmazottakat, ha szüksége van rájuk. Az alkalmazottak pedig könnyen találnak új munkát, ha az egyik vállalatból a másikba szeretnének menni. Ez a munkaerő-mobilitás azt jelenti, hogy a tudás gyorsan terjedhet a klaszterben – egy alkalmazott, aki az egyik vállalatban tanult meg valamit, azt a tudást magával viszi az új vállalathoz.</p>
+<p>A negyedik ok az <strong>innováció</strong>. Egy klaszterben a vállalatok szorosan kapcsolódnak egymáshoz, és gyakran beszélgetnek egymással. Ez a szoros kapcsolat azt jelenti, hogy az ötletek gyorsan terjednek. Egy vállalat innovációja gyorsan ismertté válik a klaszterben, és más vállalatok adaptálják azt. Ez az innovációs dinamika azt jelenti, hogy a klaszter egésze innovatívabb, mint az egyedi vállalatok.</p>
+<p>Az ötödik ok a <strong>verseny és együttműködés kombinációja</strong>. Egy klaszterben a vállalatok versenyeznek egymással az ügyfelekért, de ugyanakkor együttműködnek is. Ez a kombinációja azt jelenti, hogy a vállalatok folyamatosan javítják a termékeit és a szolgáltatásait, hogy versenyképesek maradjanak, de ugyanakkor tudják, hogy az egész klaszter sikere az ő sikerükön is múlik. Ez a dinamika azt jelenti, hogy a klaszter egésze hatékonyabb, mint az egyedi vállalatok.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az a klaszter?<br />
+<strong>Válasz:</strong> Egy földrajzi terület, ahol sok, ugyanazon vagy kapcsolódó iparágban működő vállalat koncentrálódik.</p>
+<p><strong>Kérdés:</strong> Milyen előnyei vannak a klasztereknek a méretgazdaságosság szempontjából?<br />
+<strong>Válasz:</strong> A vállalatok közösen használhatnak infrastruktúrákat és szolgáltatásokat, ami csökkenti az egyéni költségeket.</p>
+<p><strong>Kérdés:</strong> Hogyan segíti a munkaerő-mobilitás a klaszterek innovációját?<br />
+<strong>Válasz:</strong> A dolgozók könnyen váltanak vállalatot, így a tudás gyorsan terjed a klaszterben.</p>
+<h2>Szilícium-völgy: az innovációs klaszter prototípusa</h2>
+<p>A Szilícium-völgy (Silicon Valley) az Egyesült Államok Kaliforniájában, San Francisco mellett található, és az egyik legjobb példa arra, hogy hogyan működik egy klaszter. A Szilícium-völgy az elektronika és a szoftver iparág központja, és a világon a legtöbb technológiai innovációt itt hozzák létre.</p>
+<p>A Szilícium-völgy története az 1950-es évekből kezdődik, amikor a Stanford Egyetem mellett elkezd egy elektronikai iparág fejlődni. Az első vállalatok közül az egyik a Hewlett-Packard volt, amelyet William Hewlett és David Packard alapított 1939-ben. A Hewlett-Packard sikere vonzotta az alkatrész-szállítókat és az egyéb elektronikai vállalatokat. Az 1960-as és 1970-es évekre a Szilícium-völgy az elektronikai iparág központjává vált. Az 1980-as és 1990-es évekre a személyi számítógépek és az internet fejlődésével a Szilícium-völgy a szoftver iparág központjává is vált.</p>
+<p>A Szilícium-völgy sikerének kulcsa az volt, hogy egy olyan ökoszisztéma alakult ki, amely az innovációt támogatta. Az első elem a <strong>kutatási intézmények</strong> voltak. A Stanford Egyetem és a Berkeley Egyetem világszínvonalú kutatási intézmények voltak, amelyek alapvető kutatásokat végeztek az elektronika és az informatika területén. Ezek az intézmények képeztek ki szakképzett mérnököket és kutatókat, akik később a vállalatok alapítói vagy alkalmazottai lettek.</p>
+<p>A második elem a <strong>vállalatok</strong> voltak. A Szilícium-völgyben számos vállalat alakult meg, amely az új technológiákat kereskedelmi termékekké alakította. Az Intel, az Apple, a Microsoft, a Google, a Facebook – mindegyik ezekben az évtizedekben alakult meg a Szilícium-völgyben vagy a közelében. Ezek a vállalatok versenyeztek egymással, de ugyanakkor együttműködtek is. Az egyik vállalat innovációja gyorsan terjedt a klaszterben, és más vállalatok adaptálták azt.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hol található a Szilícium-völgy?<br />
+<strong>Válasz:</strong> Kaliforniában, San Francisco mellett.</p>
+<p><strong>Kérdés:</strong> Milyen szerepet játszottak a kutatási intézmények a Szilícium-völgy fejlődésében?<br />
+<strong>Válasz:</strong> Világszínvonalú kutatásokat végeztek, és szakképzett mérnököket, kutatókat képeztek, akik később vállalatokat alapítottak vagy dolgoztak bennük.</p>
+<p><strong>Kérdés:</strong> Hogyan viszonyultak egymáshoz a Szilícium-völgy vállalatai?<br />
+<strong>Válasz:</strong> Versenyeztek egymással, de ugyanakkor együttműködtek is, és gyorsan terjedtek az innovációk a klaszterben.</p>
+<p>A harmadik elem a <strong>kockázati tőke</strong> volt. A Szilícium-völgyben egy olyan kockázati tőke-iparág alakult ki, amely fiatal, innovatív vállalatokba fektetett. A kockázati tőke-befektetők nem csak pénzt adtak – tanácsot is adtak, és segítették a vállalatokat abban, hogy kapcsolatokat építsenek ki más vállalatokkal és intézményekkel. Ez a kockázati tőke-iparág azt jelenti, hogy a fiatal vállalatok könnyebben tudtak tőkét szerezni, mint más helyeken.</p>
+<p><figure class="diagram" data-diagram-index="13"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0n3i8m34NtdCBgtWim82OaX8IGu0AcDIXAcbIDAO9RS8IC7Ne3Dejx4IfQnC1e-_t_RIy2OyFdoYeis3UGhNrX9DwGDV3pRYW_q94CKoeom00hrr98f2B7cg-GBJKoMj3E-HPP-XPQYTQYHHu4ko6WdlWrraNmQUeDL1B35_V6e1qq6-ABRunIOnha-NnqWXbifNCtUPok6iRrf0l_w3qwYKN0CgNzCf-Sn4nRILTB_tO3bbZvK-h4W6fq-wDAjnWzIKajo9NfgIy0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a kockázati tőke szerepe a Szilícium-völgyben?<br />
+<strong>Válasz:</strong> Fiatal, innovatív vállalatokba fektet be, pénzt és tanácsot ad, valamint segíti a kapcsolatépítést más vállalatokkal és intézményekkel.</p>
+<p><strong>Kérdés:</strong> Hogyan segítette a kockázati tőke a fiatal vállalatokat?<br />
+<strong>Válasz:</strong> Könnyebben tudtak tőkét szerezni, és tanácsadással, valamint kapcsolatok építésével támogatták őket.</p>
+<p><strong>Kérdés:</strong> Milyen plusz szolgáltatásokat nyújtottak a kockázati tőke-befektetők a pénzügyi támogatáson kívül?<br />
+<strong>Válasz:</strong> Tanácsot adtak és segítették a vállalatokat kapcsolatokat építeni más vállalatokkal és intézményekkel.</p>
+<hr />
+<p>A negyedik elem az <strong>infrastruktúra</strong> volt. A Szilícium-völgyben jó közlekedési infrastruktúra volt, jó telekommunikációs infrastruktúra, és jó lakóhelyi infrastruktúra. Ez azt jelenti, hogy a vállalatok és az alkalmazottak könnyebben tudtak mozogni, és könnyebben tudtak kommunikálni.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen típusú infrastruktúrák voltak fontosak a Szilícium-völgyben?<br />
+<strong>Válasz:</strong> Közlekedési, telekommunikációs és lakóhelyi infrastruktúra.</p>
+<p><strong>Kérdés:</strong> Miért volt fontos a jó infrastruktúra a Szilícium-völgyben?<br />
+<strong>Válasz:</strong> Mert megkönnyítette a vállalatok és az alkalmazottak mozgását és kommunikációját.</p>
+<p><strong>Kérdés:</strong> Hogyan járult hozzá az infrastruktúra a Szilícium-völgy sikeréhez?<br />
+<strong>Válasz:</strong> Lehetővé tette a hatékonyabb együttműködést és gyorsabb információáramlást.</p>
+<hr />
+<p>Az ötödik elem a <strong>munkaerő-mobilitás</strong> volt. A Szilícium-völgyben az alkalmazottak gyakran váltottak munkahelyet – az egyik vállalatból a másikba mentek. Ez a munkaerő-mobilitás azt jelenti, hogy a tudás gyorsan terjedt a klaszterben. Egy alkalmazott, aki az Apple-nél tanult meg valamit, azt a tudást magával vitte a Google-hoz. Ez az ötletcsere azt jelenti, hogy a Szilícium-völgy egésze innovatívabb volt, mint az egyedi vállalatok.</p>
+<p><figure class="diagram" data-diagram-index="14"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VOyn3eCm34Ltdy9Yvm8TAZfKlK0lO85LfKr8X0qI7AKRP-5Y3GcAr0xTlls_d-r6b0OTdGNkrUYCrIK4onMIO5AbV_F-SHXP0hNgXpXWNsGTBLurkLSNh9-P0H80w_fSUdZ2-zXjg-2sAks2e7XxCAE_OfDHZjiEvuUslP-eVudvY0ASZCX2hP1w6sjekE_Y-ny0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a munkaerő-mobilitás a Szilícium-völgyben?<br />
+<strong>Válasz:</strong> Az alkalmazottak gyakori munkahelyváltását, amely során a tudás gyorsan terjed a vállalatok között.</p>
+<p><strong>Kérdés:</strong> Hogyan járult hozzá a munkaerő-mobilitás az innovációhoz?<br />
+<strong>Válasz:</strong> Az alkalmazottak által megszerzett tudás átadása más vállalatoknak elősegítette az ötletcserét és az innovációt.</p>
+<p><strong>Kérdés:</strong> Miért volt előnyös, hogy az alkalmazottak egyik vállalattól a másikhoz mentek?<br />
+<strong>Válasz:</strong> Mert így a tudás és tapasztalat gyorsan terjedt, ami növelte a klaszter innovációs képességét.</p>
+<hr />
+<p>A hatodik elem az <strong>informális hálózatok</strong> voltak. A Szilícium-völgyben számos informális hálózat alakult ki – például a Stanford Egyetem körül alakult meg egy olyan közösség, ahol a vállalkozók, a befektetők és az akadémikusok gyakran találkoztak és beszélgettek egymással. Ezek az informális hálózatok azt jelentik, hogy az ötletek és az információk gyorsan terjedtek.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemezte a Szilícium-völgy informális hálózatait?<br />
+<strong>Válasz:</strong> Vállalkozók, befektetők és akadémikusok rendszeres találkozói és beszélgetései.</p>
+<p><strong>Kérdés:</strong> Miért voltak fontosak az informális hálózatok?<br />
+<strong>Válasz:</strong> Mert elősegítették az ötletek és információk gyors terjedését.</p>
+<p><strong>Kérdés:</strong> Hol alakult ki jelentős informális hálózat a Szilícium-völgyben?<br />
+<strong>Válasz:</strong> A Stanford Egyetem körül.</p>
+<hr />
+<p>A Szilícium-völgy sikerének eredménye az volt, hogy az egyik legfontosabb technológiai innovációk itt jöttek létre. Az Intel a mikroprocesszort fejlesztette ki, amely az összes modern számítógép alapja. Az Apple a személyi számítógépet fejlesztette ki. A Microsoft az operációs rendszert fejlesztette ki. A Google a keresőmotort fejlesztette ki. A Facebook a közösségi hálózatot fejlesztette ki. Ezek az innovációk nem csak a Szilícium-völgyet, hanem az egész világot megváltoztatták.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen jelentős technológiai innovációk születtek a Szilícium-völgyben?<br />
+<strong>Válasz:</strong> Mikroprocesszor (Intel), személyi számítógép (Apple), operációs rendszer (Microsoft), keresőmotor (Google), közösségi hálózat (Facebook).</p>
+<p><strong>Kérdés:</strong> Milyen hatással voltak ezek az innovációk a világra?<br />
+<strong>Válasz:</strong> Megváltoztatták az egész világot, nem csak a Szilícium-völgyet.</p>
+<p><strong>Kérdés:</strong> Melyik vállalat fejlesztette ki a mikroprocesszort?<br />
+<strong>Válasz:</strong> Az Intel.</p>
+<h2>A kaliforniai borklaszter: a tradicionális iparág modernizációja</h2>
+<p>Míg a Szilícium-völgy a high-tech iparág prototípusa, a kaliforniai borklaszter azt mutatja, hogy a klaszter-logika a tradicionális iparágakra is alkalmazható. A kaliforniai borklaszter, amely főleg a Napa Valley és a Sonoma Valley vidékén található, az egyik legfontosabb bortermelő régió az Egyesült Államokban, és világszinten is jelentős.</p>
+<p>A kaliforniai borklaszter története az 1800-as évekből kezdődik, amikor az első szőlőültetvényeket alapítottak Kaliforniában. Az első világháborút követően, amikor az Egyesült Államok betiltotta az alkoholt (a Prohibition időszaka), a kaliforniai bortermelés szinte teljesen leállt. De az 1960-as évekre a Prohibition után a bortermelés újra elkezdett fejlődni. Az 1970-es és 1980-as évekre a kaliforniai borok világszinten is elismertté váltak, és versenyezni kezdtek az európai borokkal.</p>
+<p>A kaliforniai borklaszter sikerének kulcsa hasonló volt a Szilícium-völgyéhez, de az iparág sajátosságaihoz igazodva. Az első elem a <strong>kutatási intézmények</strong> voltak. Az Egyetem Kaliforniában (UC Davis) világszínvonalú borászati kutatási intézmény volt, amely új borászati technológiákat fejlesztett ki. Ezek a technológiák lehetővé tették a kaliforniai borászoknak, hogy jobb minőségű borokat termeljenek.</p>
+<p>A második elem a <strong>vállalatok</strong> voltak. A kaliforniai borklaszterben számos borászat alakult meg, amely a tradicionális európai borászati módszereket adaptálta a kaliforniai körülményekhez. Ezek a borászatok versenyeztek egymással az ízről és a minőségről, de ugyanakkor együttműködtek is. Az egyik borászat innovációja gyorsan terjedt a klaszterben, és más borászatok adaptálták azt.</p>
+<p>A harmadik elem a <strong>turizmus</strong> volt. A kaliforniai borklaszter híres lett a borturizmusáról – az emberek szívesen utaznak a Napa Valley-be, hogy meglátogassák a borászatokat, és megkóstolják a borokat. Ez a turizmus azt jelenti, hogy a borászatok közvetlenül tudnak értékesíteni a fogyasztóknak, ami magasabb nyereséget jelent. A turizmus azt is jelenti, hogy a borászatok marketing-csatornákat kapnak – az emberek, akik meglátogatják a borászatot, később otthonukban is vásárolnak a borászat borait.</p>
+<p>A negyedik elem az <strong>infrastruktúra</strong> volt. A kaliforniai borklaszterben jó közlekedési infrastruktúra volt, amely lehetővé tette a borászatok közötti kapcsolatot. Jó szállítási infrastruktúra volt, amely lehetővé tette a borok szállítását az egész világra.</p>
+<p>Az ötödik elem az <strong>informális hálózatok</strong> voltak. A kaliforniai borklaszterben számos informális hálózat alakult ki – például a borászatok közötti szövetségek, amelyek közösen dolgoztak a borászat fejlesztésén. Ezek az informális hálózatok azt jelentik, hogy az ötletek és az információk gyorsan terjedtek.</p>
+<p>A kaliforniai borklaszter sikerének eredménye az volt, hogy a kaliforniai borok világszinten is elismertté váltak. A kaliforniai borászatok ma az egyik legfontosabb bortermelő régió az Egyesült Államokban, és világszinten is versenyeznek az európai borokkal.</p>
+<p><figure class="diagram" data-diagram-index="15"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP0zQWD138NxFOLmxnmWHJ3fp2QTIMDSYFLuBERFp8_14tAOBRT8jP0YhIuMJI09WIq63U9zJq_Qf8mn5sUx2mu6jO9LZvPE8Nf2WiSGZSLKiuehUEq0zdt9Tx3rcQVgUF8tPGwmNZ_0_eL7Qz5Y3jAvXvqQpZvOddNp8U_3bSU1U6uc_xJVzAv4ggwaXZvZD2gJry1JaXTbc569twMcPNph9R6JDYKuI-6v_WOfHnwJKph86l9h1YAFc78i9lDdnEKDde8cGSX8VW5TqFZ3_wLT0dl-g5ULhV9m2lhMpiSpWS7Ba8AekhTke_nHZlu5" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mely két vidéken található a kaliforniai borklaszter főként?<br />
+<strong>Válasz:</strong> Napa Valley és Sonoma Valley vidékén.</p>
+<p><strong>Kérdés:</strong> Milyen hatással volt a Prohibition a kaliforniai bortermelésre?<br />
+<strong>Válasz:</strong> A bortermelés szinte teljesen leállt a Prohibition időszakában.</p>
+<p><strong>Kérdés:</strong> Milyen öt fő elemből állt a kaliforniai borklaszter sikerének kulcsa?<br />
+<strong>Válasz:</strong> Kutatási intézmények, vállalatok, turizmus, infrastruktúra, informális hálózatok.</p>
+<hr />
+<h2>Stratégiai szövetségek: a formális együttműködés</h2>
+<p>Míg a klaszterek az informális együttműködés példái, a <strong>stratégiai szövetségek</strong> a formális együttműködés példái. A stratégiai szövetség egy olyan megállapodás két vagy több vállalat között, amelynek célja közös célok elérése. A stratégiai szövetségek számos formát ölthetnek – lehet közös vállalat, lehet kutatási partnerség, lehet értékesítési partnerség, vagy lehet bármilyen más forma.</p>
+<p>A stratégiai szövetségek azért alakulnak ki, mert a vállalatok tudják, hogy egyedül nem tudnak olyan dolgokat megvalósítani, amelyeket közösen tudnának. Egy kis szoftver-vállalat egyedül nem tudna olyan nagy projekteket megvalósítani, mint egy nagy szoftver-vállalat. De ha a kis szoftver-vállalat szövetséget köt egy nagy szoftver-vállalattal, akkor közösen tudnak olyan projekteket megvalósítani, amelyeket egyedül nem tudnának.</p>
+<p>A stratégiai szövetségek előnyei világosak. Az első előny az, hogy a szövetség csökkenti a költségeket. Ha két vállalat közösen fejleszt ki egy terméket, akkor az egyes vállalat költsége alacsonyabb, mint ha egyedül fejlesztene ki. A második előny az, hogy a szövetség lehetővé teszi a nagyobb projekteket. Egy vállalat egyedül nem tudna felépíteni egy nagy kutatási intézetet, de két vállalat közösen megteheti. A harmadik előny az, hogy a szövetség csökkenti a kockázatot. Ha egy projekt meghiúsul, a veszteség két vállalat között oszlik meg.</p>
+<p>De a stratégiai szövetségeknek vannak veszélyei is. Az első veszély az, hogy a szövetség információ-szivárgáshoz vezethet. Ha a vállalatok megosztják az információkat a szövetség keretében, az információ kiszivároghat a versenytársakhoz. A második veszély az, hogy a szövetség csökkenti az innovációs ösztönzéseket. Ha a vállalatok tudják, hogy az innovációs eredmények megosztódnak a szövetség tagjai között, akkor kevésbé motiváltak az innovációra. A harmadik veszély az, hogy a szövetség vezetésének összetettségéből fakad. Két vagy több vállalat közötti szövetség vezetése nehéz, mert a vállalatok különböző érdekekkel rendelkeznek, és ezeket az érdekeit egyensúlyozni kell.</p>
+<p><figure class="diagram" data-diagram-index="16"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PP0nRiCm34LtduB8xWjuA68N7Oe27JrrKHpQTIIBXgG6jMxH8sZqNC0N87glIWe2kEZAz_0_oQDrmhYFIHMYSsJWq79GIYZXe3w0i53_1qq6JL7KK9OFq405BxnvtYnCE6HjfZC7knEUTKzcuj2D_9qiijxzDUuHFLuK9hhQGfD3CEFmxYfuKZzVUk5DLc-wJBPobjUXit4aKIS_WLSnB7GwmMpeWjAXp3PraeCNRjUSinNsCRgDVRog1M_P-rrBwySh1nFFol6FzpeOjQRhJKgWHOzf1v0qpGe_nrnoH7sEp_q5" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a stratégiai szövetség lényege?<br />
+<strong>Válasz:</strong> Két vagy több vállalat közötti megállapodás, amely közös célok elérésére irányul.</p>
+<p><strong>Kérdés:</strong> Milyen előnyökkel járhat egy stratégiai szövetség?<br />
+<strong>Válasz:</strong> Költségcsökkentés, nagyobb projektek megvalósítása, kockázatmegosztás.</p>
+<p><strong>Kérdés:</strong> Milyen veszélyei lehetnek a stratégiai szövetségeknek?<br />
+<strong>Válasz:</strong> Információ-szivárgás, innovációs ösztönzések csökkenése, vezetési nehézségek.</p>
+<hr />
+<h2>Összegzés: A Marshal-kereszt mint a modern gazdaság szerkezete</h2>
+<p>A Marshal-kereszt, a vállalati hálók, a relációspecifikus befektetések, a bizalom, a klaszterek és a stratégiai szövetségek mind-mind azt mutatják, hogy a modern gazdaság nem tisztán versengő, hanem egy összetett rendszer, amely verseny és együttműködés kombinációjából áll. Ez a rendszer sokkal hatékonyabb, mint egy tisztán versengő rendszer lenne, mert lehetővé teszi az innovációt, a költségcsökkentést és a nagyobb projektek megvalósítását.</p>
+<p>A vállalatok számára ez azt jelenti, hogy a siker nem csak az egyedi vállalat hatékonyságán múlik, hanem azon is, hogy a vállalat mennyire tudja hatékonyan beépíteni magát a vállalati hálóba, és mennyire tudja kihasználni a klaszter és a stratégiai szövetségek előnyeit. A sikeres vállalatok azok, amelyek megértik ezt a dinamikát, és képesek rugalmasan alkalmazkodni a változó körülményekhez.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit mutat a Marshal-kereszt és a vállalati hálók rendszere a modern gazdaságról?<br />
+<strong>Válasz:</strong> Hogy a modern gazdaság verseny és együttműködés kombinációjából áll, nem tisztán versengő.</p>
+<p><strong>Kérdés:</strong> Miért hatékonyabb ez a rendszer, mint a tisztán versengő rendszer?<br />
+<strong>Válasz:</strong> Mert lehetővé teszi az innovációt, költségcsökkentést és nagyobb projektek megvalósítását.</p>
+<p><strong>Kérdés:</strong> Mitől függ a vállalatok sikere a modern gazdaságban?<br />
+<strong>Válasz:</strong> Attól, hogy mennyire tudják beépíteni magukat a vállalati hálóba, és kihasználni a klaszterek és stratégiai szövetségek előnyeit.</p>
+<section class="case-studies">
+<h2>Hibakeresési esettanulmányok</h2>
+<p class="case-intro">Az alábbi helyzetek szándékosan hibásak. Olvasd el a szituációt, gondold végig a választ, és csak utána nyisd ki a megoldást.</p>
+<details class="case-study"><summary><span class="case-number">1. eset</span> <span class="case-title">Nem megfelelő piackör meghatározás</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalat új termékkel szeretne belépni a piacra, de a piaci elemzés során túl széles piacot határoz meg, amely magában foglal olyan szegmenseket is, amelyek nem versenytársai a terméknek. Ennek következtében a vállalat túl sok versenytársat azonosít, és a piaci stratégia túlzottan konzervatív, ami miatt lemarad a valódi, releváns piaci lehetőségekről.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba abban rejlik, hogy a releváns piacot nem pontosan, hanem túl szélesen határozták meg. Ez torzítja a versenytársak és a piac méretének megítélését, ami rossz stratégiai döntésekhez vezethet. A javítás érdekében a vállalatnak pontosan meg kell határoznia a releváns piacot a közeli helyettesíthetőség alapján mind a vevői, mind a termelői oldalon. Ez azt jelenti, hogy csak azokat a piacrészeket kell figyelembe venni, ahol a termék vagy szolgáltatás valóban versenyképes, és ahol a vevők hasonló igényeket elégítenek ki. Általános tanulság, hogy a releváns piac pontos körülhatárolása nélkülözhetetlen a helyes piaci stratégia kialakításához.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">2. eset</span> <span class="case-title">Állami szabályozás figyelmen kívül hagyása</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy új vállalat belép a gyógyszeriparba anélkül, hogy figyelembe venné az állami engedélyezési és minőségellenőrzési követelményeket. A termék bevezetése késik, mert nem rendelkezik a szükséges klinikai vizsgálatok engedélyével, és a vállalat jelentős büntetéseket kap. A piacra lépés sikertelen és költséges lesz.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a vállalat nem vette figyelembe a piacra lépéskor az állami szabályozási és jogi korlátokat, amelyek a gyógyszeriparban különösen szigorúak. Ezek a szabályozások jelentős belépési korlátot jelentenek, és nélkülük a piacra lépés nem lehetséges vagy kockázatos. A javítás érdekében a vállalatnak előzetesen fel kell mérnie az összes vonatkozó jogi és szabályozási követelményt, és be kell építenie a fejlesztési és engedélyeztetési folyamatokat a piacra lépési stratégiába. Általános tanulság, hogy az állami szabályozás figyelmen kívül hagyása súlyos piaci kudarchoz vezethet.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">3. eset</span> <span class="case-title">Méretgazdaságosság alábecslése</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy kis startup cég úgy dönt, hogy belép az autóiparba, de alábecsüli a méretgazdaságosság jelentőségét. Kisebb gyártókapacitással és korlátozott forrásokkal indul, ezért a termelési költségek magasak, az árak versenyképtelenek, és a vállalat nem tudja felvenni a versenyt a nagyobb, már meglévő gyártókkal. Ennek következtében a piacra lépés sikertelen.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a vállalat nem vette figyelembe a méretgazdaságosságot, amely kritikus tényező a versenyképesség szempontjából, különösen olyan iparágakban, mint az autóipar. A kisebb méretű termelés magasabb fajlagos költségeket eredményez, ami rontja a versenyképességet. A javítás érdekében a vállalatnak reálisan kell felmérnie a szükséges minimális gyártási méretet és a kapcsolódó beruházásokat, vagy alternatív stratégiákat kell keresnie, például együttműködést vagy specializálódást. Általános tanulság, hogy a méretgazdaságosság figyelmen kívül hagyása a piacra lépés egyik leggyakoribb oka a kudarcoknak.</p></div></div></details>
+</section>
+</article>
+<footer class="doc-footer">Generálva: 2026-12-12 12:17</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+<script>
+(function () {
+    var server = "https://www.plantuml.com/plantuml/svg";
+    var diagrams = ["@startuml\nactor Vevő\nactor Eladó\n\nVevő -> Eladó : Ajánlat (pénz)\nEladó -> Vevő : Termék vagy szolgáltatás\nnote right: Csere önkéntes alapon, kölcsönös előnyök\n@enduml", "@startuml\nrectangle \"Vállalat\" {\n  rectangle \"Eladó\" as Seller\n  rectangle \"Vevő\" as Buyer\n  rectangle \"Versenytárs\" as Competitor\n  rectangle \"Kooperációs partner\" as Partner\n}\n\nSeller --> Buyer : Termékek/szolgáltatások eladása\nBuyer --> Seller : Beszerzések\nSeller <--> Competitor : Verseny a vevőkért\nSeller <--> Partner : Együttműködés\n@enduml", "@startuml\npackage \"Világpiac\" {\n  [Termelés] --> [Kína]\n  [Tervezés] --> [Amerika]\n  [Értékesítés] --> [Világszerte]\n}\n\npackage \"Pénzügyi piac\" {\n  [Tőke] --> [Kontinensek közötti mozgás]\n}\n\n[Világpiac] --> [Verseny intenzitása]\n[Verseny intenzitása] --> [Információ szabad mozgása]\n[Verseny intenzitása] --> [Tőke szabad mozgása]\n[Információ szabad mozgása] --> [Hatékony piac koncepciója]\n[Tőke szabad mozgása] --> [Hatékony piac koncepciója]\n@enduml", "@startuml\nactor Vállalat\n\nrectangle \"Piaci szintek\" {\n  [Helyi piac]\n  [Regionális piac]\n  [Nemzetközi piac]\n}\n\nVállalat --> [Helyi piac]\nVállalat --> [Regionális piac]\nVállalat --> [Nemzetközi piac]\n\nrectangle \"Belépési korlátok\" {\n  [Állami szabályozás]\n  [Jogi korlátok]\n  [Méretgazdaságosság]\n}\n\nVállalat --> \"Belépési korlátok\"\n\nrectangle \"Stratégiai döntés\" {\n  [Piac kiválasztása]\n  [Jövedelmezőség elemzése]\n  [Kockázatértékelés]\n}\n\nVállalat --> \"Stratégiai döntés\"\n\"Stratégiai döntés\" --> [Piac kiválasztása]\n\"Stratégiai döntés\" --> [Jövedelmezőség elemzése]\n\"Stratégiai döntés\" --> [Kockázatértékelés]\n@enduml", "@startuml\npackage \"Releváns piac\" {\n  rectangle \"Felhasználói oldal\" as UserSide {\n    note right: Helyettesíthetőség\\n- Hasonló cél\\n- Hasonló ár\\n- Hasonló minőség\n  }\n  rectangle \"Termelői oldal\" as ProducerSide {\n    note right: Helyettesíthetőség\\n- Hasonló technológia\\n- Hasonló költségviszonyok\n  }\n}\nUserSide --> ProducerSide : Közös határok meghatározása\n@enduml", "@startuml\nactor \"Új belépő\" as NewEntrant\nrectangle \"Belépési korlátok\" {\n  rectangle \"Állami szabályozás\" as Regulation\n  rectangle \"Technológiai követelmények\" as TechReq\n  rectangle \"Méretgazdaságosság\" as Economies\n  rectangle \"Szabadalmi védelem\" as Patents\n  rectangle \"Versenytársak reakciói\" as Competitors\n}\nNewEntrant --> Regulation : Megfelelés szükséges\nNewEntrant --> TechReq : Technológia fejlesztés\nNewEntrant --> Economies : Nagy beruházás\nNewEntrant --> Patents : Licencdíj vagy várakozás\nNewEntrant --> Competitors : Versenyreakciók kezelése\n@enduml", "@startuml\nactor \"Vállalat A\" as A\nactor \"Vállalat B\" as B\nactor \"Vállalat C\" as C\n\nA -> B : Verseny árban, minőségben\nB -> C : Innovációs fejlesztés\nC -> A : Marketing kampány\n\nnote right: Dinamikus verseny\\nsok szereplő között\n\n@enduml", "@startuml\npackage \"Verseny funkciói\" {\n  [Jóléti funkció] --> [Fogyasztói választás]\n  [Allokációs funkció] --> [Erőforrások hatékony elosztása]\n  [Hatékonysági funkció] --> [Költségcsökkentés és innováció]\n\n  [Fogyasztói választás] --> [Jóléti funkció]\n  [Erőforrások hatékony elosztása] --> [Gazdasági hatékonyság]\n  [Költségcsökkentés és innováció] --> [Gazdasági növekedés]\n}\n@enduml", "@startuml\npackage \"Versenyszabályok szintjei\" {\n  [Gazdaság belső logikája] --> [Informális szabályok]\n  [Állami törvények] --> [Formális szabályok]\n  [Nemzetközi szabályok] --> [Globális versenyszabályok]\n}\n\n[Informális szabályok] --> [Vállalatok viselkedése]\n[Formális szabályok] --> [Piaci keretek]\n[Globális versenyszabályok] --> [Nemzetközi piacok]\n\n@enduml", "@startuml\npackage \"Autóipar\" {\n  [Autógyártók] --> [Verseny az értékesítésben]\n  [Autógyártók] --> [Együttműködés az akkumulátor-fejlesztésben]\n  [Autógyártók] --> [Alkatrész-szállítók]\n  [Autógyártók] --> [Kutatási intézetek]\n}\nnote right of [Autógyártók] : Coopetition: verseny + együttműködés\n@enduml", "@startuml\nactor Vállalat1\nactor Vállalat2\nactor Iparági Szereplők\n\nrectangle \"Szövetség\" {\n  Vállalat1 --> \"Közös projekt\"\n  Vállalat2 --> \"Közös projekt\"\n}\n\nrectangle \"Értéklánc-partnerség\" {\n  Vállalat1 --> \"Értéklánc szakasz 1\"\n  Vállalat2 --> \"Értéklánc szakasz 2\"\n}\n\nrectangle \"Iparági szövetség\" {\n  Iparági Szereplők --> \"Iparági szabványok, normák\"\n}\n@enduml", "@startuml\ntitle Marshal-kereszt modell\n\nrectangle \"Horizontális verseny\" as Verseny\nrectangle \"Együttműködés\" as Egyuttmukodes\n\nVerseny -down-> Egyuttmukodes : Dinamikus kapcsolat\n\nnote right of Verseny\n  Azonos szintű vállalatok\n  közötti verseny\nend note\n\nnote left of Egyuttmukodes\n  Értéklánc különböző vagy\n  azonos szintjein lévő\n  vállalatok együttműködése\nend note\n@enduml", "@startuml\ntitle Autógyártó vállalati hálózata\n\nnode \"Autógyártó\" as Auto\nnode \"Alkatrész-szállítók\" as Szallitok\nnode \"Alapanyag-szállítók\" as Alapanyag\nnode \"Kereskedők és szervizek\" as Kereskedo\nnode \"Kutatási intézetek\" as Kutatas\nnode \"Logisztikai partnerek\" as Logisztika\nnode \"Pénzügyi intézmények\" as Penzugy\n\nAuto --> Szallitok : Beszerzés\nSzallitok --> Alapanyag : Beszerzés\nAuto --> Kereskedo : Értékesítés\nAuto --> Kutatas : K+F együttműködés\nAuto --> Logisztika : Szállítás\nAuto --> Penzugy : Finanszírozás\n@enduml", "@startuml\nactor \"Kockázati tőke-befektető\" as Investor\nentity \"Fiatal innovatív vállalat\" as Startup\nentity \"Kapcsolatok más vállalatokkal\" as Network\n\nInvestor --> Startup : Pénzügyi befektetés\nInvestor --> Startup : Tanácsadás\nInvestor --> Network : Kapcsolatépítés támogatása\nStartup --> Network : Kapcsolatok kiépítése\n@enduml", "@startuml\nentity \"Apple\" as Apple\nentity \"Google\" as Google\nactor \"Alkalmazott\" as Employee\n\nApple --> Employee : Tudás átadása\nEmployee --> Google : Tudás átvitele\nGoogle --> Employee : Új tudás átadása\nEmployee --> Apple : Tudás visszacsatolás\n@enduml", "@startuml\npackage \"Kaliforniai Borklaszter\" {\n  [Kut. Intézmények] --> [Vállalatok] : Technológiai innováció\n  [Vállalatok] --> [Turizmus] : Marketing és értékesítés\n  [Vállalatok] --> [Informális hálózatok] : Tudásmegosztás\n  [Infrastruktúra] --> [Vállalatok] : Logisztikai támogatás\n  [Turizmus] --> [Vállalatok] : Közvetlen fogyasztói kapcsolat\n}\n@enduml", "@startuml\nactor \"Vállalat A\" as A\nactor \"Vállalat B\" as B\n\nA --> B : Közös megállapodás\nA --> B : Információ megosztás\nA --> B : Közös fejlesztés\nnote right: Előnyök:\\n- Költségcsökkentés\\n- Nagyobb projektek\\n- Kockázatmegosztás\nnote left: Veszélyek:\\n- Információ-szivárgás\\n- Csökkent innováció\\n- Vezetés komplexitás\n@enduml"];
+
+    function renderWithEncoder(source, image) {
+        try {
+            if (window.plantumlEncoder && window.plantumlEncoder.encode) {
+                var encoded = window.plantumlEncoder.encode(source);
+                image.src = server + "/" + encoded;
+                return true;
+            }
+        } catch (e) {
+            /* fall back to the server side URL */
+        }
+        return false;
+    }
+
+    diagrams.forEach(function (source, index) {
+        var figure = document.querySelector(
+            'figure.diagram[data-diagram-index="' + index + '"]'
+        );
+        if (!figure) {
+            return;
+        }
+        var image = figure.querySelector("img");
+        var ok = renderWithEncoder(source, image);
+        if (!ok && image.getAttribute("data-fallback-src")) {
+            image.src = image.getAttribute("data-fallback-src");
+        }
+        image.onerror = function () {
+            figure.innerHTML =
+                '<figcaption>A diagram nem tölthető be (PlantUML szerver hiba).</figcaption>';
+        };
+    });
+})();
+</script>
+</body>
+</html>
