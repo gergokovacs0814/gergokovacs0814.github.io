@@ -3,53 +3,246 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Main</title>
+<title>Államvizsga - Tananyagok</title>
+<style>
+:root {
+    --ink: #172033;
+    --muted: #64748b;
+    --surface: #ffffff;
+    --canvas: #f3f6fa;
+    --line: #dde4ee;
+    --accent: #315a87;
+    --accent-soft: #eaf1f8;
+    --shadow: 0 12px 30px rgba(24, 39, 75, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, rgba(49, 90, 135, 0.10), transparent 24rem), var(--canvas);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+}
+.page {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 36px 0 64px;
+}
+.hero {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.hero-copy { max-width: 760px; }
+.eyebrow {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+}
+.hero p:last-child { margin: 10px 0 0; color: var(--muted); }
+.play-all {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+.play-all:hover { background: #244a70; }
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 34px 0 14px;
+}
+.section-heading h2 { margin: 0; font-size: 1.15rem; }
+.count { color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.topic-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 34px;
+    align-items: center;
+    gap: 12px;
+    min-height: 92px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.topic-card:hover {
+    border-color: #aebed1;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(24, 39, 75, 0.08);
+}
+.topic-number {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+}
+.topic-title { min-width: 0; font-weight: 750; line-height: 1.35; }
+.topic-arrow { color: var(--muted); font-size: 1.25rem; text-align: center; }
+.audio-list { display: grid; gap: 10px; }
+.audio-card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    transition: border-color 150ms ease, background 150ms ease;
+}
+.audio-card.playing { border-color: #91a9c4; background: #f8fbfe; }
+.audio-number {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.88rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.audio-card strong { display: block; margin-bottom: 8px; line-height: 1.35; }
+audio { display: block; width: 100%; height: 40px; }
+@media (max-width: 760px) {
+    .page { width: min(100% - 20px, 1120px); padding-top: 10px; }
+    .hero { align-items: stretch; flex-direction: column; padding: 20px; }
+    .play-all { width: 100%; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .topic-card { min-height: 82px; }
+    .audio-card { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 12px; }
+    .audio-number { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .topic-card { transition: none; }
+}
+</style>
 </head>
 <body>
-    <div style="margin: 40px 0;">
-       <a href="1-az-uzleti-vallalat-mint-specialis-szervezet-az-erintett-felfogas-leny-85b60ba4.html">1-az-uzleti-vallalat-mint-specialis-szervezet-az-erintett-felfogas-leny</a>
-    </div>
-    <div style="margin: 40px 0;">
-        <a href="2-vallalkozasok-jogi-formai-az-egyeni-vallalkozasok-tarsasagok-es-reszv-6b97e7ec.html">2-vallalkozasok-jogi-formai-az-egyeni-vallalkozasok-tarsasagok-es-reszv</a>
-    </div>
-    <div style="margin: 40px 0;">
-       <a href="3-a-piac-fogalma-tipusai-jellemzoi-a-vallalat-verseny-helyzete-a-piacra-08aab78a.html">3-a-piac-fogalma-tipusai-jellemzoi-a-vallalat-verseny-helyzete-a-piacra</a>
-    </div>
-    <div style="margin: 40px 0;">
-        <a href="4-a-vallalatelmeletek-szerepe-a-vallalati-mukodes-erdekviszonyainak-meg-507a1731.html">4-a-vallalatelmeletek-szerepe-a-vallalati-mukodes-erdekviszonyainak-meg</a>
-    </div>
-    <div style="margin: 40px 0;">
-        <a href="5-a-tarsadalmi-munkamegosztas-szerepe-es-a-koordinacios-mechanizmusok-l-619e5d40.html">5-a-tarsadalmi-munkamegosztas-szerepe-es-a-koordinacios-mechanizmusok</a>
-    </div>
-    <hr>
-    <div style="margin: 50px 0;">
-        <p >1-az-uzleti-vallalat-mint-specialis-szervezet-az-erintett-felfogas-leny-85b60ba4_monologue</p>
-        <audio controls style="width: 100%;">
-            <source src="1-az-uzleti-vallalat-mint-specialis-szervezet-az-erintett-felfogas-leny-85b60ba4_monologue.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-        </audio>
-        <hr>
-        <p>2-vallalkozasok-jogi-formai-az-egyeni-vallalkozasok-tarsasagok-es-reszv</p>
-        <audio controls style="width: 100%;">
-            <source src="2-vallalkozasok-jogi-formai-az-egyeni-vallalkozasok-tarsasagok-es-reszv-6b97e7ec_monologue.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-        </audio>
-        <p >3-a-piac-fogalma-tipusai-jellemzoi-a-vallalat-verseny-helyzete-a-piacra</p>
-        <audio controls style="width: 100%;">
-            <source src="3-a-piac-fogalma-tipusai-jellemzoi-a-vallalat-verseny-helyzete-a-piacra-08aab78a_monologue.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-        </audio>
-        <hr>
-        <p>4-a-vallalatelmeletek-szerepe-a-vallalati-mukodes-erdekviszonyainak-meg</p>
-        <audio controls style="width: 100%;">
-            <source src="4-a-vallalatelmeletek-szerepe-a-vallalati-mukodes-erdekviszonyainak-meg-507a1731_monologue.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-        </audio>
-         <p>5-a-tarsadalmi-munkamegosztas-szerepe-es-a-koordinacios-mechanizmusok</p>
-        <audio controls style="width: 100%;">
-            <source src="5-a-tarsadalmi-munkamegosztas-szerepe-es-a-koordinacios-mechanizmusok-l-619e5d40_monologue.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-        </audio>
-    </div>
+<main class="page">
+    <header class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Államvizsga</p>
+            <h1>Tananyagok</h1>
+            <p>Vállalkozás-gazdaságtani témakörök jegyzetei és hanganyaggal.</p>
+        </div>
+        <button class="play-all" id="playAll" type="button">Összes hanganyag</button>
+    </header>
+
+    <section aria-labelledby="topics-heading">
+        <div class="section-heading">
+            <h2 id="topics-heading">Témakörök</h2>
+            <span class="count">8 téma</span>
+        </div>
+        <div class="topic-grid">
+            <a class="topic-card" href="1-az-uzleti-vallalat-mint-specialis-szervezet-az-erintett-felfogas-leny-85b60ba4.html"><span class="topic-number">1</span><span class="topic-title">Az üzleti vállalat mint különleges szervezet</span><span class="topic-arrow" aria-hidden="true">›</span></a>
+            <a class="topic-card" href="2-vallalkozasok-jogi-formai-az-egyeni-vallalkozasok-tarsasagok-es-reszv-6b97e7ec.html"><span class="topic-number">2</span><span class="topic-title">Vállalkozások jogi formái</span><span class="topic-arrow" aria-hidden="true">›</span></a>
+            <a class="topic-card" href="3-a-piac-fogalma-tipusai-jellemzoi-a-vallalat-verseny-helyzete-a-piacra-08aab78a.html"><span class="topic-number">3</span><span class="topic-title">A piac fogalma, típusai és jellemzői</span><span class="topic-arrow" aria-hidden="true">›</span></a>
+            <a class="topic-card" href="4-a-vallalatelmeletek-szerepe-a-vallalati-mukodes-erdekviszonyainak-meg-507a1731.html"><span class="topic-number">4</span><span class="topic-title">A vállalatelméletek szerepe</span><span class="topic-arrow" aria-hidden="true">›</span></a>
+            <a class="topic-card" href="5-a-tarsadalmi-munkamegosztas-szerepe-es-a-koordinacios-mechanizmusok-l-619e5d40.html"><span class="topic-number">5</span><span class="topic-title">Társadalmi munkamegosztás és koordináció</span><span class="topic-arrow" aria-hidden="true">›</span></a>
+            <a class="topic-card" href="6-a-piaci-kereslet-es-kinalat-viszonya-a-kereslet-es-kinalat-rugalmassa-ed849a81.html"><span class="topic-number">6</span><span class="topic-title">Piaci kereslet, kínálat és rugalmasság</span><span class="topic-arrow" aria-hidden="true">›</span></a>
+            <a class="topic-card" href="7-az-allam-szerepe-a-vallalati-gazdalkodasban-es-ennek-hatasai-a.html"><span class="topic-number">7</span><span class="topic-title">Az állam szerepe a vállalati gazdálkodásban</span><span class="topic-arrow" aria-hidden="true">›</span></a>
+            <a class="topic-card" href="8-az-erteklancelmelet-lenyege-az-erteklanc-elsodleges-es-tamogato-tevek-6b4e7e55.html"><span class="topic-number">8</span><span class="topic-title">Az értékláncelmélet és értékteremtés</span><span class="topic-arrow" aria-hidden="true">›</span></a>
+        </div>
+    </section>
+
+    <section aria-labelledby="audio-heading">
+        <div class="section-heading">
+            <h2 id="audio-heading">Hanganyagok</h2>
+            <span class="count">A tételek egymás után játszhatók</span>
+        </div>
+        <div class="audio-list">
+            <article class="audio-card"><span class="audio-number">01</span><div><strong>Az üzleti vállalat mint különleges szervezet</strong><audio controls preload="metadata"><source src="1-az-uzleti-vallalat-mint-specialis-szervezet-az-erintett-felfogas-leny-85b60ba4_monologue.mp3" type="audio/mpeg" /></audio></div></article>
+            <article class="audio-card"><span class="audio-number">02</span><div><strong>Vállalkozások jogi formái</strong><audio controls preload="metadata"><source src="2-vallalkozasok-jogi-formai-az-egyeni-vallalkozasok-tarsasagok-es-reszv-6b97e7ec_monologue.mp3" type="audio/mpeg" /></audio></div></article>
+            <article class="audio-card"><span class="audio-number">03</span><div><strong>A piac fogalma, típusai és jellemzői</strong><audio controls preload="metadata"><source src="3-a-piac-fogalma-tipusai-jellemzoi-a-vallalat-verseny-helyzete-a-piacra-08aab78a_monologue.mp3" type="audio/mpeg" /></audio></div></article>
+            <article class="audio-card"><span class="audio-number">04</span><div><strong>A vállalatelméletek szerepe</strong><audio controls preload="metadata"><source src="4-a-vallalatelmeletek-szerepe-a-vallalati-mukodes-erdekviszonyainak-meg-507a1731_monologue.mp3" type="audio/mpeg" /></audio></div></article>
+            <article class="audio-card"><span class="audio-number">05</span><div><strong>Társadalmi munkamegosztás és koordináció</strong><audio controls preload="metadata"><source src="5-a-tarsadalmi-munkamegosztas-szerepe-es-a-koordinacios-mechanizmusok-l-619e5d40_monologue.mp3" type="audio/mpeg" /></audio></div></article>
+            <article class="audio-card"><span class="audio-number">06</span><div><strong>Piaci kereslet, kínálat és rugalmasság</strong><audio controls preload="metadata"><source src="6-a-piaci-kereslet-es-kinalat-viszonya-a-kereslet-es-kinalat-rugalmassa-ed849a81_monologue.mp3" type="audio/mpeg" /></audio></div></article>
+            <article class="audio-card"><span class="audio-number">07</span><div><strong>Az állam szerepe a vállalati gazdálkodásban</strong><audio controls preload="metadata"><source src="7-az-allam-szerepe-a-vallalati-gazdalkodasban-es-ennek-hatasai-a-ef98fc6c_monologue.mp3" type="audio/mpeg" /></audio></div></article>
+            <article class="audio-card"><span class="audio-number">08</span><div><strong>Az értékláncelmélet és értékteremtés</strong><audio controls preload="metadata"><source src="8-az-erteklancelmelet-lenyege-az-erteklanc-elsodleges-es-tamogato-tevek-6b4e7e55_monologue.mp3" type="audio/mpeg" /></audio></div></article>
+        </div>
+    </section>
+</main>
+<script>
+(function () {
+    const players = Array.from(document.querySelectorAll(".audio-card audio"));
+    const cards = players.map(function (player) { return player.closest(".audio-card"); });
+
+    function clearPlaying() {
+        cards.forEach(function (card) { card.classList.remove("playing"); });
+    }
+
+    players.forEach(function (player, index) {
+        player.addEventListener("play", function () {
+            clearPlaying();
+            cards[index].classList.add("playing");
+            players.forEach(function (other, otherIndex) {
+                if (otherIndex !== index && !other.paused) other.pause();
+            });
+        });
+
+        player.addEventListener("pause", function () {
+            cards[index].classList.remove("playing");
+        });
+
+        player.addEventListener("ended", function () {
+            cards[index].classList.remove("playing");
+            const next = players[index + 1];
+            if (next) next.play().catch(function () {});
+        });
+    });
+
+    document.getElementById("playAll").addEventListener("click", function () {
+        const running = players.find(function (player) { return !player.paused; });
+        if (running) {
+            running.pause();
+            return;
+        }
+        const firstNotFinished = players.find(function (player) {
+            return player.currentTime === 0 || player.ended;
+        }) || players[0];
+        firstNotFinished.play().catch(function () {});
+    });
+})();
+</script>
 </body>
 </html>

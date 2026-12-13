@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6. A piaci kereslet és kínálat viszonya. A kereslet és kínálat rugalmasságának fogalma és alakító tényezői. Miben nyilvánul meg a kexreslet-kínálat aszimmetrikus rugalmassága?</title>
+<style>
+:root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1d2430;
+    --muted: #5a6472;
+    --accent: #2f5d8a;
+    --accent-soft: #e8eef6;
+    --border: #dfe4ea;
+    --code-bg: #f2f4f7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+}
+header.doc-header {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+header.doc-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+}
+header.doc-header .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+article.doc-body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 34px 44px;
+}
+article.doc-body h1 { font-size: 1.7rem; margin-top: 1.4em; }
+article.doc-body h2 {
+    font-size: 1.4rem;
+    margin-top: 1.8em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+article.doc-body h3 { font-size: 1.15rem; margin-top: 1.5em; color: var(--accent); }
+article.doc-body h4 {
+    font-size: 1rem;
+    margin-top: 1.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+article.doc-body p { margin: 0.85em 0; }
+article.doc-body ul, article.doc-body ol { padding-left: 1.4em; }
+article.doc-body li { margin: 0.25em 0; }
+article.doc-body code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+article.doc-body pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+}
+article.doc-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+figure.diagram {
+    margin: 26px 0;
+    padding: 16px;
+    background: #fbfcfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+figure.diagram img { max-width: 100%; height: auto; }
+figure.diagram figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ---- Debugging case studies ---- */
+section.case-studies {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 3px solid var(--accent-soft);
+}
+section.case-studies h2 {
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+.case-intro {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+}
+details.case-study {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fbfcfd;
+    overflow: hidden;
+}
+details.case-study[open] {
+    border-color: var(--accent);
+}
+details.case-study summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+}
+details.case-study summary::-webkit-details-marker { display: none; }
+details.case-study summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+}
+details.case-study[open] summary::before { transform: rotate(90deg); }
+.case-number {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+}
+.case-title { color: var(--ink); }
+.case-question {
+    display: block;
+    margin-top: 4px;
+    padding-left: 1.1em;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.88rem;
+}
+.case-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+}
+.case-scenario {
+    background: #fff;
+    border-left: 4px solid #d98324;
+    border-radius: 4px;
+    padding: 2px 14px;
+    margin: 14px 0;
+}
+.case-solution {
+    background: #f0f6f2;
+    border-left: 4px solid #2f8a5d;
+    border-radius: 4px;
+    padding: 2px 14px;
+}
+.case-solution h4 {
+    color: #2f8a5d;
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+}
+footer.doc-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    article.doc-body { padding: 20px 18px 30px; }
+    .page { padding: 18px 10px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc-header">
+    <h1>6. A piaci kereslet és kínálat viszonya. A kereslet és kínálat rugalmasságának fogalma és alakító tényezői. Miben nyilvánul meg a kexreslet-kínálat aszimmetrikus rugalmassága?</h1>
+    <div class="subtitle">Államvizsga tétel &mdash; interaktív tananyag</div>
+</header>
+<article class="doc-body">
+<h3>A piaci kereslet és kínálat viszonya: nyomásos (túlkínálatos) és szívásos (túlkeresletes)…</h3>
+<p>A gazdaság működésének megértéséhez elengedhetetlen, hogy felismerjük: a kereslet és a kínálat közötti viszony nem véletlenül alakul ki, hanem egy adott gazdasági rendszer alapvető jellemzőjét tükrözi. Ez a viszony nemcsak az árakat befolyásolja, hanem alapvetően meghatározza, hogy a piacon ki van erőfölényben – a vevő vagy az eladó – és ennek következtében hogyan viselkednek a gazdasági szereplők.</p>
+<h4>A nyomásos piac: amikor az eladó kell, hogy versenyezzen</h4>
+<p>Képzeljünk el egy piacot, ahol az eladók által kínált termékek és szolgáltatások mennyisége rendszeresen meghaladja azt, amit a vevők megvásárolni szeretnének. Ezt az állapotot nevezzük <strong>nyomásos piacnak</strong>, vagy másik elnevezéssel <strong>vevői piacnak</strong>. A "nyomás" kifejezés arra utal, hogy az eladók nyomás alatt vannak – versenyezniük kell a vevőkért.</p>
+<p>Ilyen piacon az eladó helyzete kényes. Nem elég, hogy jó terméket gyárt; aktívan meg kell győznie a vevőket, hogy éppen az ő termékét válasszák. Ez azt jelenti, hogy az eladók reklámoznak, igyekeznek a lehető legjobb minőséget nyújtani, gyors és megbízható szállítást biztosítanak, és gyakran árengedménnyel vagy részletfizetési lehetőséggel csábítják a vevőket. Az eladó lényegében a vevő igényei után igazodik.</p>
+<p>A vevő ezzel szemben kényelmes helyzetben van. Pontosan tudja, hogy mit szeretne, és mivel több lehetőség közül választhat, diktálhatja a feltételeket. Ha az egyik eladó nem elég rugalmas, egyszerűen átmegy a másikhoz. Ez a helyzet a fejlett piacgazdaságokban tipikus – gondoljunk csak az elektronikai vagy ruházati piacra, ahol a választék bőséges, és az eladók folyamatosan igyekeznek a vevőket megtartani.</p>
+<p><figure class="diagram" data-diagram-index="0"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/LO-z3S8m48LxJt43X0Ke40qBKAIty15CpaQoZqXXYuoGqWLL91OuPI-S7q1qJq_VlVTk7ra7lZjI-iIt02KsOxVg0saZWrAp1vlTQcoXb9vqVB3qqGBX1NdiegHABS24pZUPn13Hjw2XoR3qWMIG5FXB_j0ZrYIzAo1Jw2iqJf9l2t3MB-bNtSXpwlmC-b-qfbimyl8iAHPmHig2aR06O-jycnkYLdlq9h_y1W00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a nyomásos piac fogalma?<br />
+<strong>Válasz:</strong> Olyan piacot, ahol a kínálat meghaladja a keresletet, és az eladóknak versenyezniük kell a vevőkért.</p>
+<p><strong>Kérdés:</strong> Milyen magatartást tanúsítanak az eladók nyomásos piacon?<br />
+<strong>Válasz:</strong> Reklámoznak, javítják a minőséget, árengedményt adnak, és igyekeznek a vevő igényeihez igazodni.</p>
+<p><strong>Kérdés:</strong> Miért van előnyben a vevő nyomásos piacon?<br />
+<strong>Válasz:</strong> Mert több eladó közül választhat, és diktálhatja a feltételeket.</p>
+<h4>A szívásos piac: amikor a vevő kell, hogy versenyezzen</h4>
+<p>Az ellenkező véglet a <strong>szívásos piac</strong>, amelyet <strong>túlkeresletes piacnak</strong> is nevezünk. Itt a kereslet lényegesen és tartósan meghaladja a kínálatot. A "szívás" szó arra utal, hogy a vevők szívják fel az eladók által kínált árut – szinte minden, amit az eladó előállít, azonnal talál vevőt.</p>
+<p>Ebben az esetben az erőviszonyok teljesen megfordulnak. Az eladók nem versenyeznek a vevőkért; ehelyett a vevők versenyeznek az eladók által kínált korlátozott mennyiségű termékekért. Az eladók ebben az erőfölényes helyzetben válogathatnak a vevők között, és ezt az előnyüket ki is használják. Gyakran előfordul, hogy a költségeket áthárítják a vevőkre, a termékek minősége és választéka elhanyagolható, és az eladók kevésbé motiváltak az innovációra. A vevőknek pedig sorban kell állniuk, várakozniuk, és gyakran kénytelenek olyan termékeket elfogadni, amelyek nem teljesen felelnek meg az igényeiknek – ezt nevezzük <strong>kényszerhelyettesítésnek</strong>.</p>
+<p><figure class="diagram" data-diagram-index="1"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/JKyn3eCm3Dpp2Z-W_G13nSBKlNlK65J542bn8y7M9_G9Z0oTAl41g_zgGgbWidq-tvtBmDhplIMbh-myN31-dcjVaJRoLch1u7XQWIAHVC2k1mtMUPAHtU2OWT6tCbcPFAiVDHyjrmMSzqmhhqv6qdo0cAfhDCiOabxCP9lsyo0pRpARZZmyjaWoXGFKI2mJ8w45SxD98ra4_G-yIrnHdKnCDecwwO6mTLqULOcTIUz_0G00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a szívásos piacot?<br />
+<strong>Válasz:</strong> A kereslet tartósan meghaladja a kínálatot, és a vevők versenyeznek az eladók termékeiért.</p>
+<p><strong>Kérdés:</strong> Hogyan viselkednek az eladók szívásos piacon?<br />
+<strong>Válasz:</strong> Áremelést alkalmaznak, válogatnak a vevők között, és kevésbé motiváltak az innovációra.</p>
+<p><strong>Kérdés:</strong> Mit jelent a kényszerhelyettesítés?<br />
+<strong>Válasz:</strong> Hogy a vevők kénytelenek olyan termékeket elfogadni, amelyek nem teljesen felelnek meg az igényeiknek.</p>
+<h4>Kornai János elmélete: a piacok aszimmetriája</h4>
+<p>A magyar közgazdász, Kornai János az 1970-es és 1980-as évek során egy fontos megfigyelést tett: a szívásos vagy nyomásos jelleg nem véletlen, hanem egy adott gazdasági rendszer alapvető és tartós jellemzője. Kornai elmélete szerint a piacok aszimmetriája – vagyis az, hogy a kereslet vagy a kínálat van-e túlsúlyban – szorosan kapcsolódik a gazdasági rendszer típusához.</p>
+<p>A fejlett piacgazdaságokban, ahol a magántulajdon és a piaci mechanizmus dominál, általában <strong>nyomásos piacok</strong> jellemzőek. Az eladók versenyeznek, és ez az állapot hosszú ideig fennmarad. Ezzel szemben a szocialista tervutasításos rendszerekben, ahol a központi tervbürokratia irányította a termelést, <strong>szívásos piacok</strong> voltak jellemzőek. A központi terv nem tudta pontosan megjósolni a kereslet alakulását, így gyakran hiány keletkezett, és az eladók erőfölénybe kerültek.</p>
+<p>Kornai elméletének lényege, hogy ez az aszimmetria nem csupán egy-egy termék vagy iparág szintjén fordul elő, hanem a gazdaság egészét jellemzi. Természetesen előfordulnak eltérések – egyes részpiacokon rövidebb-hosszabb ideig más viszonyok alakulhatnak ki – de az alapvető jelleg tartós marad.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit állít Kornai János a piacok aszimmetriájáról?<br />
+<strong>Válasz:</strong> Hogy a kereslet vagy kínálat túlsúlya tartósan jellemzi az adott gazdasági rendszert.</p>
+<p><strong>Kérdés:</strong> Milyen piac jellemző a fejlett piacgazdaságokra Kornai szerint?<br />
+<strong>Válasz:</strong> Nyomásos piac, ahol az eladók versenyeznek a vevőkért.</p>
+<p><strong>Kérdés:</strong> Milyen piac jellemző a tervutasításos rendszerekre Kornai elmélete szerint?<br />
+<strong>Válasz:</strong> Szívásos piac, ahol a vevők versenyeznek a korlátozott kínálatért.</p>
+<h4>Az erőfölény gyakorlati következményei</h4>
+<p>Az erőfölény gyakorlati értelemben azt jelenti, hogy aki erőfölényben van, az képes a piaci feltételeket saját érdekei szerint alakítani. A vevői erőfölény (nyomásos piacon) azt eredményezi, hogy az eladók kénytelenek rugalmasak lenni, innoválni, és a vevő igényeit előtérbe helyezni. Az eladói erőfölény (szívásos piacon) pedig azt, hogy a vevőknek kell alkalmazkodniuk az eladók feltételeihez, és gyakran nem kapnak azt, amit szeretnének.</p>
+<p>Ez az aszimmetria nem csak az egyedi tranzakciók szintjén fontos, hanem a gazdaság egészének fejlődésére is hatással van. A nyomásos piacok ösztönzik az innovációt és a hatékonyságot, míg a szívásos piacok gyakran stagnáláshoz vezetnek.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent az erőfölény a piacon?<br />
+<strong>Válasz:</strong> A piaci szereplő képes saját érdekei szerint alakítani a piaci feltételeket.</p>
+<p><strong>Kérdés:</strong> Milyen hatással van a vevői erőfölény a piacra?<br />
+<strong>Válasz:</strong> Az eladók rugalmasabbak lesznek, innoválnak, és a vevő igényeit helyezik előtérbe.</p>
+<p><strong>Kérdés:</strong> Milyen következményei vannak az eladói erőfölénynek?<br />
+<strong>Válasz:</strong> A vevők alkalmazkodnak az eladók feltételeihez, és gyakran nem kapják meg a kívánt terméket.</p>
+<hr />
+<h3>A kereslet és kínálat rugalmasságának fogalma: árérzékenység, kereslet-kínálat…</h3>
+<p>Az előző fejezetben megismertük, hogy a piacon a kereslet és kínálat közötti viszony alapvetően aszimmetrikus: vagy nyomásos (vevői), vagy szívásos (eladói) jellegű. Most azonban egy mélyebb kérdésre kell válaszolnunk: miért alakul ki ez az aszimmetria, és hogyan reagálnak a piaci szereplők az ebből adódó feszültségekre? A válasz a <strong>rugalmasság</strong> fogalmában rejlik.</p>
+<h4>A rugalmasság: az árérzékenység mérése</h4>
+<p>Képzeljük el, hogy egy kenyérbolt tulajdonosa úgy dönt, hogy tíz százalékkal megemeli a kenyér árát. Mit fog történni? Valószínűleg néhány vásárló máshova megy, de nem mindenki – hiszen a kenyér alapvető élelmiszer, és az emberek nem hagyhatják el az étkezéseket. Ezzel szemben, ha egy luxus csokoládé gyártó emeli meg az árát ugyanennyivel, sokkal több vásárlót veszíthet, mert az emberek könnyebben lemondhatnak a csokoládéról, vagy helyette más édességet vásárolnak.</p>
+<p>Ez a különbség az <strong>árrugalmasság</strong> fogalmában ragadható meg. Az árrugalmasság azt mutatja meg, hogy a kereslet vagy kínálat mennyire érzékeny az árváltozásokra. Formálisan azt mérjük, hogy az ár egy százalékos változása hány százalékos kereslet- vagy kínálatváltozást okoz.</p>
+<p>Ha a kereslet nagyon érzékeny az árra – vagyis az ár kis emelkedése nagy keresletcsökkenéshez vezet – akkor azt mondjuk, hogy a kereslet <strong>rugalmas</strong>. Ilyen például a luxuscikkek piaca. Ezzel szemben, ha a kereslet kevésbé érzékeny az árra – az ár változása csak kis mértékben befolyásolja a kereslet mennyiségét – akkor a kereslet <strong>rugalmatlan</strong>. Az alapvető élelmiszerek vagy az energia tipikus példái a rugalmatlan keresletnek.</p>
+<p>Ez a megkülönböztetés nem csupán elméleti érdekesség. Gyakorlati szempontból azt jelenti, hogy az eladók eltérő stratégiákat követhetnek attól függően, hogy milyen rugalmasságú termékkel van dolguk. Ha a kereslet rugalmatlan, az eladó nagyobb szabadságot élvez az áremelésnél, mert tudja, hogy a vevők nem fognak drasztikusan csökkenteni a vásárlásaikat. Ha azonban a kereslet rugalmas, az áremelés veszélyes lehet, mert a vevők könnyen átpártolnak a konkurenciához.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit mér az árrugalmasság?<br />
+<strong>Válasz:</strong> Azt, hogy az ár egy százalékos változása hány százalékos kereslet- vagy kínálatváltozást okoz.</p>
+<p><strong>Kérdés:</strong> Mikor mondjuk, hogy a kereslet rugalmas?<br />
+<strong>Válasz:</strong> Ha az ár kis változása nagy keresletváltozást eredményez.</p>
+<p><strong>Kérdés:</strong> Milyen termékekre jellemző a rugalmatlan kereslet?<br />
+<strong>Válasz:</strong> Alapvető élelmiszerekre és energiára.</p>
+<h4>Az egyensúly ritkasága: miért nem találkozik a kereslet és kínálat?</h4>
+<p>Az elméleti közgazdaságtan gyakran azt feltételezi, hogy a piacok egyensúlyban vannak – vagyis a kereslet és kínálat mennyisége megegyezik, és az ár olyan szinten alakul ki, ahol minden eladó el tudja adni azt, amit szeretne, és minden vevő meg tudja vásárolni azt, amit szeretne. Ez azonban az ideális eset. A valóságban az egyensúly <strong>rendkívül ritka</strong>.</p>
+<p>Miért? Azért, mert az egyensúly egy nagyon szűk pont a piacon. Ahhoz, hogy pontosan az egyensúlyi ár alakuljon ki, számos feltételnek egyszerre kell teljesülnie: a vevők preferenciáinak stabilnak kell lenniük, az eladók költségeinek kiszámíthatónak, és az információnak szabad áramlásúnak. A valóságban azonban az ízlések változnak, az időjárás befolyásolja a termelést, új technológiák jelennek meg, és az információ nem mindig áll mindenki rendelkezésére. Ezért a piac folyamatosan mozgásban van, és az egyensúly csak egy elméleti referenciapont.</p>
+<p>Sokkal gyakoribb, hogy a piacon vagy túlkínálat, vagy túlkereslet alakul ki. Ez pedig azt jelenti, hogy a piaci szereplőknek alkalmazkodniuk kell az adott helyzethez.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért ritka a piaci egyensúly a valóságban?<br />
+<strong>Válasz:</strong> Mert sok feltételnek kell egyszerre teljesülnie, és a piac folyamatosan változik.</p>
+<p><strong>Kérdés:</strong> Milyen piaci állapotok a gyakoribbak az egyensúly helyett?<br />
+<strong>Válasz:</strong> Túlkínálat vagy túlkereslet.</p>
+<p><strong>Kérdés:</strong> Miért kell a piaci szereplőknek alkalmazkodniuk?<br />
+<strong>Válasz:</strong> Mert a kereslet és kínálat nem mindig egyezik meg, így változó feltételekhez kell igazodniuk.</p>
+<h4>Piaci szereplők magatartása túlkínálat esetén</h4>
+<p>Amikor túlkínálat alakul ki – vagyis az eladók által kínált mennyiség meghaladja a vevők által keresett mennyiséget – a piaci szereplők jellegzetes viselkedésmintákat követnek.</p>
+<p>Az <strong>eladók</strong> ebben a helyzetben nyomás alatt vannak. Mivel nem tudják eladni az összes terméket, amelyet előállítottak, több lehetőségük van. Az első és leggyakoribb válasz az <strong>árcsökkentés</strong>. Az eladó reménye, hogy az alacsonyabb ár több vevőt vonz, és így sikerül elhelyezni a felesleges készleteket. Azonban az árcsökkentésnek vannak korlátai – nem lehet az ár alá menni, mert akkor veszteséges lesz a termelés.</p>
+<p>Ha az árcsökkentés nem elegendő, az eladók más stratégiákat alkalmaznak. <strong>Reklámoznak</strong> és igyekeznek a termék értékét hangsúlyozni. <strong>Javítják a minőséget</strong> vagy <strong>bővítik a választékot</strong>, hogy vonzóbbá tegyék az ajánlatot. Egyes eladók <strong>részletfizetési lehetőséget</strong> kínálnak, vagy <strong>szállítási kedvezményt</strong> adnak. Mindezek célja ugyanaz: a vevőket arra ösztönözni, hogy vásároljanak.</p>
+<p>A <strong>vevők</strong> ezzel szemben előnyös helyzetben vannak. Tudják, hogy az eladók versenyeznek az ő figyelmükért, ezért diktálhatják a feltételeket. Válogathatnak az eladók között, megvárhatják az árcsökkentéseket, és követelhetnek jobb minőséget vagy szolgáltatást. Ebben a helyzetben a vevőknek nincs sietségük – tudják, hogy ha most nem vásárolnak, később még jobb feltételeket kaphatnak.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az eladók első reakciója túlkínálat esetén?<br />
+<strong>Válasz:</strong> Árcsökkentés, hogy több vevőt vonzanak.</p>
+<p><strong>Kérdés:</strong> Milyen egyéb stratégiákat alkalmazhatnak az eladók túlkínálat esetén?<br />
+<strong>Válasz:</strong> Reklám, minőségjavítás, választékbővítés, részletfizetés, szállítási kedvezmény.</p>
+<p><strong>Kérdés:</strong> Milyen helyzetben vannak a vevők túlkínálat esetén?<br />
+<strong>Válasz:</strong> Előnyös helyzetben, mert válogathatnak és diktálhatják a feltételeket.</p>
+<h4>Piaci szereplők magatartása túlkereslet esetén</h4>
+<p>Az ellenkező helyzet a túlkereslet, amikor a vevők által keresett mennyiség meghaladja az eladók által kínált mennyiséget. Ebben az esetben az erőviszonyok teljesen megfordulnak.</p>
+<p>Az <strong>eladók</strong> most az erőfölényes helyzetben vannak. Mivel minden terméket el tudnak adni, nincs szükségük az árcsökkentésre. Sőt, gyakran <strong>emelik az árakat</strong>, hogy maximalizálják a profitjukat. Az eladók kevésbé motiváltak a minőség javítására vagy a reklámozásra, mert a vevők úgyis vásárolnak. Ebben a helyzetben az eladók azt tehetik, hogy <strong>szelektálnak</strong> a vevők között – csak azoknak adnak el, akik a legjobb feltételeket kínálják, vagy akik hosszú ideje hűséges vásárlók.</p>
+<p>A <strong>vevők</strong> azonban nehéz helyzetben vannak. Mivel a termék hiányos, és sok más vevő is szeretné megvásárolni, a vevőknek <strong>versenyezniük kell</strong> az eladó figyelméért. Ez azt jelenti, hogy hajlandóak magasabb árat fizetni, vagy elfogadják az eladó által diktált feltételeket. Egyes vevők <strong>sorban állnak</strong> a termékért, vagy <strong>előrendeléseket</strong> adnak le. Ebben a helyzetben a vevőknek nincs választásuk – vagy elfogadják az eladó feltételeit, vagy nem kapnak semmit.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan viselkednek az eladók túlkereslet esetén?<br />
+<strong>Válasz:</strong> Áremelést alkalmaznak, szelektálnak a vevők között, és kevésbé motiváltak a minőségjavításra.</p>
+<p><strong>Kérdés:</strong> Milyen helyzetben vannak a vevők túlkereslet esetén?<br />
+<strong>Válasz:</strong> Nehéz helyzetben, mert versenyezniük kell az eladó figyelméért és elfogadniuk a feltételeket.</p>
+<p><strong>Kérdés:</strong> Milyen magatartásformák jellemzőek a vevőkre túlkereslet esetén?<br />
+<strong>Válasz:</strong> Hajlandóak magasabb árat fizetni, sorban állnak, vagy előrendeléseket adnak le.</p>
+<h4>Az alkalmazkodás dinamikája</h4>
+<p>Fontos megérteni, hogy a túlkínálat és túlkereslet nem statikus állapotok. Az eladók és vevők viselkedése folyamatosan visszahat a piaci helyzetre. Például, ha az eladók túlkínálat esetén csökkentik az árakat, ez vonzza az új vevőket, és a kereslet nő. Ezzel párhuzamosan az eladók, látva, hogy az alacsonyabb áron több terméket tudnak eladni, csökkenthetik a termelést. Ezek az alkalmazkodások lassacskán az egyensúly felé viszik a piacot – bár, mint említettük, az igazi egyensúly ritka marad.</p>
+<p>A rugalmasság fogalma ebben a folyamatban kulcsfontosságú. Ha a kereslet rugalmas, az árcsökkentés gyorsan növeli a kereslet mennyiségét, és a túlkínálat hamar feloldódik. Ha azonban a kereslet rugalmatlan, az árcsökkentés kevésbé hatékony, és a túlkínálat hosszabb ideig fennmaradhat. Hasonlóképpen, a kínálat rugalmassága is befolyásolja, hogy az eladók milyen gyorsan tudnak alkalmazkodni a keresletváltozásokhoz.</p>
+<p>Ezért a rugalmasság nem csupán egy statisztikai mérőszám – ez a piaci dinamika alapja, amely meghatározza, hogy a piaci szereplők hogyan viselkednek, és hogy a piac milyen gyorsan tud alkalmazkodni a változásokhoz.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan hat a kereslet rugalmassága a piaci alkalmazkodásra?<br />
+<strong>Válasz:</strong> Ha a kereslet rugalmas, az árcsökkentés gyorsan növeli a keresletet és csökkenti a túlkínálatot.</p>
+<p><strong>Kérdés:</strong> Mi történik, ha a kereslet rugalmatlan?<br />
+<strong>Válasz:</strong> Az árcsökkentés kevésbé hatékony, és a túlkínálat hosszabb ideig fennmaradhat.</p>
+<p><strong>Kérdés:</strong> Miért fontos a rugalmasság a piaci dinamikában?<br />
+<strong>Válasz:</strong> Mert meghatározza, hogy a piaci szereplők hogyan alkalmazkodnak a változásokhoz és milyen gyorsan alakul ki az egyensúly.</p>
+<h3>A kereslet és kínálat rugalmasságát befolyásoló tényezők: piaci struktúra…</h3>
+<p>Az előző fejezetekben megismertük, hogy a piacon a kereslet és kínálat közötti viszony alapvetően aszimmetrikus, és hogy a rugalmasság fogalma segít megérteni, hogyan reagálnak a piaci szereplők az árváltozásokra. Most azonban egy még mélyebb rétegre kell ásni: mi az oka annak, hogy egyes piacokon a kereslet rugalmas, másutt rugalmatlan? Miért versenyeznek az eladók az egyik piacon, míg másutt a vevőknek kell versenyezniük? A válasz a <strong>piaci struktúra</strong> jellemzőiben rejlik.</p>
+<p>A piaci struktúra nem véletlen, hanem egy adott piac alapvető és tartós jellemzője, amely meghatározza, hogy a piaci szereplők hogyan viselkednek, és hogy a kereslet és kínálat rugalmassága milyen szintű lesz. Ebben a fejezetben azt fogjuk megvizsgálni, hogy a piaci struktúra mely összetevői – a versenyfokozat, a belépési korlátok, a piaci koncentráció, a termékdifferenciálás és a vertikális integráció – hogyan befolyásolják a rugalmasságot, és ezáltal a piaci dinamikát.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért fontos a piaci struktúra a kereslet és kínálat rugalmasságának megértéséhez?<br />
+<strong>Válasz:</strong> Mert a piaci struktúra alapvetően meghatározza a piaci szereplők viselkedését és a kereslet-kínálat rugalmasságának szintjét.  </p>
+<p><strong>Kérdés:</strong> Melyek a piaci struktúra fő összetevői?<br />
+<strong>Válasz:</strong> A versenyfokozat, a belépési korlátok, a piaci koncentráció, a termékdifferenciálás és a vertikális integráció.  </p>
+<p><strong>Kérdés:</strong> Hogyan kapcsolódik a piaci struktúra a piaci dinamikához?<br />
+<strong>Válasz:</strong> A piaci struktúra összetevői befolyásolják a rugalmasságot, ami meghatározza a piaci szereplők közötti versenyt és együttműködést, így alakítva a piaci dinamikát.</p>
+<hr />
+<h4>A piaci struktúra: az alapvetések</h4>
+<p>Mielőtt a rugalmasságra fókuszálnánk, meg kell értenünk, hogy mit értünk piaci struktúrán. A piaci struktúra egy piac alapvető jellemzőinek összessége, amely meghatározza, hogy a piacon hogyan működnek a vállalatok, és hogy milyen típusú verseny alakul ki. A piaci struktúra legfontosabb összetevői a következők:</p>
+<ul>
+<li>
+<p><strong>A piaci szereplők száma és piaci részesedésük megoszlása</strong>: Hány vállalat működik a piacon, és mekkora az egyes vállalatok piaci részesedése? Ha sok vállalat van, és mindegyiknek hasonló a piaci részesedése, akkor a piac versenyesnek tekinthető. Ha azonban néhány nagy vállalat uralja a piacot, akkor oligopóliumról vagy monopoliumról beszélünk.</p>
+</li>
+<li>
+<p><strong>A piaci koncentráció foka</strong>: Ez azt mutatja meg, hogy a piaci erő mennyire koncentrálódik néhány vállalat kezében. Magas koncentráció esetén az erőfölény az eladók kezében van, és a kereslet általában rugalmatlan lesz.</p>
+</li>
+<li>
+<p><strong>A belépési korlátok</strong>: Mennyire könnyű vagy nehéz új vállalatoknak belépni a piacra? Ha magas a belépési korlát, az meglévő vállalatok védett helyzetben vannak, és hosszú ideig fenntarthatják az erőfölényüket.</p>
+</li>
+<li>
+<p><strong>A termékdifferenciálás mértéke</strong>: Mennyire különböznek egymástól a piacon lévő termékek? Ha a termékek nagyon hasonlóak (homogén), akkor az eladók könnyen helyettesíthetőek, és a kereslet rugalmas. Ha azonban a termékek erősen differenciáltak, a vevők kevésbé érzékenyek az árra.</p>
+</li>
+<li>
+<p><strong>A vertikális integráció</strong>: Mennyire függetlenek az eladók és vevők egymástól? Ha egy vállalat vertikálisan integrált – vagyis saját beszerzési és értékesítési csatornáit irányítja – akkor nagyobb erőfölénye van a piacon.</p>
+</li>
+</ul>
+<p>Ezek az összetevők nem függetlenek egymástól – sőt, szorosan összefüggnek. Például, a magas belépési korlátok általában a piaci koncentrációt növelik, és a termékdifferenciálás gyakran a belépési korlátok egyik formája. Ezért a piaci struktúrát egészként kell vizsgálni, nem pedig az egyes összetevőket elkülönítve.</p>
+<p><figure class="diagram" data-diagram-index="2"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/ZP4nRiCm34LtdOB8dWjaA8AS84FH9UYWEhIXI9OCYGaG5ps4Z-3HGwO27h8IlbTffsWpn4KtGV__nqzmdKX7EfPELJgpka1OR8tE32IAHqjyZHguJwb6mjFGc0MyAu3TjwV6Y9KR6YjFRaknTWbAB4Ag7RT9l_vwRV0PUehSPeO_9s63ZhjA8gCQ9K31Ji8pnf8xkpTvBWEy1DeHDsal6CbO-J09Z2SiVeWVIlsx5ooNJpFDO0Llc0Tt5cDm1wqUz_oRuBa_eJDgTfLR_35v1HY79l65132xxts1qPzpBp1_lX-lrkZtSjml" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a versenyes piacot a piaci szereplők számát és megoszlását tekintve?<br />
+<strong>Válasz:</strong> Sok vállalat van, és mindegyiknek hasonló a piaci részesedése.  </p>
+<p><strong>Kérdés:</strong> Hogyan hat a magas belépési korlát a piaci koncentrációra?<br />
+<strong>Válasz:</strong> Növeli a piaci koncentrációt, mert megnehezíti az új vállalatok belépését.  </p>
+<p><strong>Kérdés:</strong> Miért fontos a termékdifferenciálás a piaci struktúrában?<br />
+<strong>Válasz:</strong> Mert a termékek egyedisége csökkenti a vevők árérzékenységét, és gyakran belépési korlátként is működik.</p>
+<hr />
+<h4>A versenyfokozat és a rugalmasság kapcsolata</h4>
+<p>A versenyfokozat – vagyis az, hogy mennyire versenyesnek tekinthető egy piac – alapvetően befolyásolja a kereslet rugalmasságát. Képzeljünk el egy erősen versenyző piacot, ahol sok vállalat kínál hasonló termékeket. Ebben az esetben, ha az egyik vállalat megemeli az árát, a vevők könnyen átmehetnek a konkurenciához. Ez azt jelenti, hogy az egyes vállalat kereslete nagyon rugalmas – az ár kis emelkedése nagy keresletcsökkenéshez vezet.</p>
+<p>Ezzel szemben, ha a piacon csak néhány vállalat működik, vagy ha az egyik vállalat monopolhelyzetben van, a helyzet teljesen más. A vevőknek nincs sok választásuk, ezért nem tudnak könnyen átpártolni. Ebben az esetben a kereslet rugalmatlan – az ár emelkedése nem vezet drasztikus keresletcsökkenéshez. A monopolista vagy oligopolista vállalat tudja ezt, és ezért nagyobb szabadságot élvez az árképzésben.</p>
+<p>Ez a kapcsolat azonban nem egyirányú. A rugalmasság nem csak a versenyfokozattól függ, hanem a termék jellegétől is. Például, még egy monopolista is kénytelen figyelembe venni a kereslet rugalmasságát. Ha a termék kereslete rugalmas – például azért, mert vannak helyettesítő termékek – akkor az áremeléssel óvatosnak kell lennie, mert a vevők helyettesítő termékekre térhetnek át. De ha a kereslet rugalmatlan – például azért, mert a termék alapvető szükséglet – akkor a monopolista nagyobb szabadságot élvez.</p>
+<p><figure class="diagram" data-diagram-index="3"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XOyn2i9044NxFSMmVIwGGgAjsAOVuh069xDXTX8GyH0UmKjuWU2z7D32Gh7zx_7vloc6QjF00JlB2YtDZsjGwWmbCK5iIGl9YGgCFNOHpW5U4bJLol5oOqP6WtM46exBNLmMc3stN-ecEf5i1DgdWzMm9QN2PA1JGXwmXCldXbsMF6R-lk0DUp_ohzOOnPiRahq_VW80" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi történik, ha egy vállalat árat emel egy erősen versenyző piacon?<br />
+<strong>Válasz:</strong> A vevők könnyen átváltanak a konkurenciához, ezért a kereslet az adott vállalatnál jelentősen csökken.  </p>
+<p><strong>Kérdés:</strong> Miért élvez nagyobb szabadságot az árképzésben egy monopolista?<br />
+<strong>Válasz:</strong> Mert a vevőknek nincs sok választási lehetőségük, így a kereslet rugalmatlanabb.  </p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja a termék jellege a kereslet rugalmasságát monopolhelyzetben?<br />
+<strong>Válasz:</strong> Ha a termék helyettesíthető, a kereslet rugalmasabb, ha alapvető szükséglet, akkor rugalmatlanabb.</p>
+<hr />
+<h4>A belépési korlátok: az erőfölény védelme</h4>
+<p>A belépési korlátok talán a piaci struktúra legfontosabb összetevői, amikor a rugalmasságról van szó. A belépési korlátok olyan akadályok, amelyek megnehezítik vagy lehetetlenné teszik az új vállalatok piacra lépését. Ezek lehetnek technológiai, jogi, vagy pénzügyi jellegűek.</p>
+<p>Miért fontosak a belépési korlátok a rugalmasság szempontjából? Azért, mert ha magas a belépési korlát, az meglévő vállalatok védett helyzetben vannak. Nem kell attól tartaniuk, hogy új konkurensek lépnek be a piacra, és ezért hosszú ideig fenntarthatják az erőfölényüket. Ez azt jelenti, hogy a kereslet rugalmassága alacsony marad – a vevőknek nincs lehetőségük más vállalatok termékeihez fordulni.</p>
+<p>Konkrét példaként gondoljunk az autóipar belépési korlátaira. Az autógyártáshoz óriási tőkebefektetésre van szükség, fejlett technológiára, és hosszú termelési láncra. Ezek a korlátok megakadályozzák, hogy új vállalatok könnyen belépjenek a piacra. Ennek eredménye, hogy az autóiparban az erőfölény az etablált gyártók kezében van, és a kereslet viszonylag rugalmatlan – az autóvásárlók nem tudnak könnyen más gyártóhoz fordulni, ha az ár megemelkedik.</p>
+<p>Ezzel szemben, ha az belépési korlátok alacsonyak – például egy kis kisboltok piacán – akkor új vállalatok könnyen beléphetnek, és a verseny intenzív marad. Ebben az esetben a kereslet rugalmas, mert a vevőknek sok választásuk van.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mik a belépési korlátok?<br />
+<strong>Válasz:</strong> Olyan akadályok, amelyek megnehezítik vagy lehetetlenné teszik az új vállalatok piacra lépését.  </p>
+<p><strong>Kérdés:</strong> Hogyan hat a magas belépési korlát a kereslet rugalmasságára?<br />
+<strong>Válasz:</strong> Csökkenti a kereslet rugalmasságát, mert a vevőknek nincs alternatívájuk.  </p>
+<p><strong>Kérdés:</strong> Miért nehéz új vállalatoknak belépni az autóiparba?<br />
+<strong>Válasz:</strong> Mert nagy tőkebefektetés, fejlett technológia és hosszú termelési lánc szükséges.</p>
+<hr />
+<h4>A piaci koncentráció: az erőfölény mérése</h4>
+<p>A piaci koncentráció azt mutatja meg, hogy a piaci erő mennyire koncentrálódik néhány vállalat kezében. Ez közvetlenül befolyásolja a kereslet rugalmasságát. Magas piaci koncentráció esetén – vagyis amikor az eladások nagy része néhány nagy vállalat kezében van – az eladók erőfölénye nagy, és a kereslet rugalmatlan. Az alacsony piaci koncentráció – amikor sok vállalat osztozik a piaci erőn – azt jelenti, hogy a verseny intenzív, és a kereslet rugalmas.</p>
+<p>A piaci koncentráció mérésére különféle mutatókat használnak. Az egyik leggyakoribb a <strong>Herfindahl-index</strong>, amely az egyes vállalatok piaci részesedésének négyzetösszege. Ha a Herfindahl-index magas, az azt jelenti, hogy a piaci erő koncentrálódott. Ha alacsony, az azt jelenti, hogy az erő szétszórt.</p>
+<p>Azonban a piaci koncentráció nem csupán egy statisztikai szám – ez a piaci dinamika alapja. Magas koncentráció esetén az eladók könnyebben tudnak megállapodni egymással az árról vagy a piaci részesedésről, ami még tovább csökkenti a kereslet rugalmasságát. Alacsony koncentráció esetén az ilyen megállapodások nehézkesek vagy lehetetlen, és a verseny erősebb marad.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit mutat meg a piaci koncentráció?<br />
+<strong>Válasz:</strong> Hogy a piaci erő mennyire koncentrálódik néhány vállalat kezében.  </p>
+<p><strong>Kérdés:</strong> Hogyan hat a magas piaci koncentráció a kereslet rugalmasságára?<br />
+<strong>Válasz:</strong> Csökkenti a kereslet rugalmasságát, mert az eladók erőfölénye nagyobb.  </p>
+<p><strong>Kérdés:</strong> Mi a Herfindahl-index?<br />
+<strong>Válasz:</strong> Egy mutató, amely az egyes vállalatok piaci részesedésének négyzetösszegét méri, és a piaci koncentrációt jelzi.</p>
+<hr />
+<h4>A termékdifferenciálás: az egyediség mint rugalmatlanság forrása</h4>
+<p>A termékdifferenciálás azt jelenti, hogy az eladók igyekeznek termékeiket egyedivé tenni, és ezáltal megkülönböztetni őket a konkurencia termékeitől. Ez történhet a termék fizikai jellemzőin keresztül – például egy autó motorja vagy kényelme – vagy az imázs és márka értékén keresztül – például egy luxusmárka presztízse.</p>
+<p>A termékdifferenciálás alapvetően befolyásolja a kereslet rugalmasságát. Ha a termékek erősen differenciáltak, a vevők kevésbé érzékenyek az árra, mert azt gondolják, hogy az adott termék egyedi és nem helyettesíthető. Például, ha valaki egy Rolex órát szeretne, az ár emelkedése nem fogja eltántorítani – a vevő azt gondolja, hogy a Rolex egyedi és presztízse miatt megéri a magas ár. Ebben az esetben a kereslet rugalmatlan.</p>
+<p>Ezzel szemben, ha a termékek homogének – vagyis nagyon hasonlóak egymáshoz – akkor a vevők könnyen átmehetnek az egyik termékről a másikra, ha az ár változik. Például, a búza vagy a cukor piacán a termékek gyakorlatilag azonosak, és az ár az egyetlen megkülönböztetési tényező. Ebben az esetben a kereslet rugalmas.</p>
+<p>A termékdifferenciálás gyakran a belépési korlátok egyik formája is. Ha egy vállalat erős márkát épített fel, az új konkurenseknek nehéz lesz belépni a piacra, mert a vevők már az etablált márkához kötődnek. Ez tovább csökkenti a kereslet rugalmasságát.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a termékdifferenciálás?<br />
+<strong>Válasz:</strong> A termékek egyedivé tétele és megkülönböztetése a konkurenciától.  </p>
+<p><strong>Kérdés:</strong> Hogyan hat a termékdifferenciálás a kereslet rugalmasságára?<br />
+<strong>Válasz:</strong> Csökkenti a kereslet rugalmasságát, mert a vevők kevésbé érzékenyek az árra.  </p>
+<p><strong>Kérdés:</strong> Miért számít a termékdifferenciálás belépési korlátként?<br />
+<strong>Válasz:</strong> Mert az erős márka megnehezíti az új vállalatok piacra lépését.</p>
+<hr />
+<h4>A vertikális integráció: az erőfölény kiterjesztése</h4>
+<p>A vertikális integráció azt jelenti, hogy egy vállalat saját beszerzési és értékesítési csatornáit irányítja, vagy más szóval, az értéklánc több szintjét ellenőrzi. Például, egy autógyártó saját alkatrészgyárakat és szalonokat működtethet, vagy egy ruhaipari vállalat saját farmokat és boltokat üzemeltethet.</p>
+<p>A vertikális integráció alapvetően megerősíti a vállalat piaci erőfölényét, és ezáltal csökkenti a kereslet rugalmasságát. Miért? Azért, mert a vertikálisan integrált vállalat nagyobb kontrollt gyakorol az értéklánc felett, és ezáltal képes az árakat és a feltételeket saját érdekei szerint alakítani. Például, ha egy autógyártó saját alkatrészgyárakat működtet, nem kell attól tartania, hogy az alkatrészszállítók megemeljék az árakat – saját magának szállít. Ez csökkenti a költségeket, és nagyobb profitot tesz lehetővé.</p>
+<p>A vertikális integráció azonban nem csak az eladó erőfölényét erősíti meg. Ha egy nagy vevő – például egy nagy kereskedőlánc – vertikálisan integrálódik, és saját beszerzési csatornákat hoz létre, az az eladók erőfölényét csökkenti. Ebben az esetben a kereslet rugalmassága nő, mert a vevő nagyobb szabadságot élvez az árképzésben.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent a vertikális integráció?<br />
+<strong>Válasz:</strong> Egy vállalat irányítja az értéklánc több szintjét, például saját beszerzési és értékesítési csatornákat.  </p>
+<p><strong>Kérdés:</strong> Hogyan hat a vertikális integráció az eladó erőfölényére?<br />
+<strong>Válasz:</strong> Növeli az eladó erőfölényét, mert nagyobb kontrollt biztosít az értéklánc felett.  </p>
+<p><strong>Kérdés:</strong> Mi történik, ha egy nagy vevő vertikálisan integrálódik?<br />
+<strong>Válasz:</strong> Csökken az eladók erőfölénye, és nő a kereslet rugalmassága.</p>
+<hr />
+<h4>A piaci struktúrák sokfélesége</h4>
+<p>Fontos megérteni, hogy a valóságban nem csak tiszta monopolium vagy tökéletes verseny létezik. A piacok sokféle struktúrát mutathatnak, és ezek a struktúrák folyamatosan változnak. Például, egy piac kezdetben versenyesnek tekinthető, de az idő múlásával, ahogy az egyik vállalat növekszik és a konkurensek kilépnek, oligopóliummá válhat. Vagy fordítva – egy monopolium fragmentálódhat, ha az új technológia csökkenti a belépési korlátokat.</p>
+<p>Ezek a változások alapvetően befolyásolják a kereslet és kínálat rugalmasságát. Ezért a piaci struktúra nem egy statikus jellemzője a piacnak, hanem egy dinamikus folyamat, amely folyamatosan alakul a gazdasági erők hatására.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Létezik-e csak tiszta monopolium vagy tökéletes verseny a valóságban?<br />
+<strong>Válasz:</strong> Nem, a piacok sokféle struktúrát mutatnak, amelyek folyamatosan változnak.  </p>
+<p><strong>Kérdés:</strong> Hogyan változhat egy piac struktúrája az idő múlásával?<br />
+<strong>Válasz:</strong> Például versenyes piacból oligopólium lehet, vagy monopolium fragmentálódhat.  </p>
+<p><strong>Kérdés:</strong> Miért fontos a piaci struktúra dinamikájának ismerete?<br />
+<strong>Válasz:</strong> Mert a változások befolyásolják a kereslet és kínálat rugalmasságát.</p>
+<hr />
+<h4>Az összefüggések: hogyan működnek együtt az összetevők</h4>
+<p>A piaci struktúra összetevői nem függetlenek egymástól – sőt, szorosan összefüggnek, és egymást erősítik vagy gyengítik. Például, a magas belépési korlátok általában a piaci koncentrációt növelik, mert az új vállalatok nem tudnak belépni, és az etablált vállalatok erőfölénye nő. A termékdifferenciálás szintén a belépési korlátok egyik formája, mert az új vállalatok nehezen tudnak olyan erős márkát felépíteni, mint az etablált vállalatok.</p>
+<p>Ezek az összefüggések azt jelenti, hogy a kereslet rugalmassága nem egy egyszerű függvénye az egyik vagy másik tényezőnek, hanem az összes tényező komplex interakciójának eredménye. Ezért a piaci struktúra elemzésekor az összes összetevőt figyelembe kell venni, és meg kell érteni, hogy hogyan hatnak egymásra.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen kapcsolat van a piaci struktúra összetevői között?<br />
+<strong>Válasz:</strong> Szorosan összefüggnek és egymást erősítik vagy gyengítik.  </p>
+<p><strong>Kérdés:</strong> Hogyan hat a magas belépési korlát a piaci koncentrációra?<br />
+<strong>Válasz:</strong> Növeli a piaci koncentrációt, mert megakadályozza az új belépést.  </p>
+<p><strong>Kérdés:</strong> Miért fontos az összetevők komplex interakciójának vizsgálata?<br />
+<strong>Válasz:</strong> Mert a kereslet rugalmassága ezek együttes hatásának eredménye.</p>
+<hr />
+<h4>Gyakorlati következmények: a rugalmasság és a piaci magatartás</h4>
+<p>Az eddig elmondottak gyakorlati értelemben azt jelenti, hogy a piaci szereplők – az eladók és vevők – viselkedése alapvetően függ a piaci struktúrától. Egy versenyesnek tekinthető piacon, ahol a kereslet rugalmas, az eladók kénytelenek az árakat alacsony szinten tartani, és igyekeznek a minőséget javítani és a költségeket csökkenteni. Ezzel szemben egy oligopol vagy monopol piacon, ahol a kereslet rugalmatlan, az eladók nagyobb szabadságot élveznek az árképzésben, és kevésbé motiváltak az innovációra.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan viselkednek az eladók egy versenyes piacon?<br />
+<strong>Válasz:</strong> Alacsonyan tartják az árakat, javítják a minőséget és csökkentik a költségeket.  </p>
+<p><strong>Kérdés:</strong> Milyen árképzési szabadságuk van az eladóknak monopol vagy oligopol piacon?<br />
+<strong>Válasz:</strong> Nagyobb szabadságuk van az árképzésben.  </p>
+<p><strong>Kérdés:</strong> Hogyan hat a kereslet rugalmassága az innovációra?<br />
+<strong>Válasz:</strong> Rugalmas kereslet esetén az eladók inkább motiváltak az innovációra, rugalmatlan kereslet esetén kevésbé.</p>
+<p>Ez a különbség nem csak az egyes vállalatok szintjén fontos, hanem a gazdaság egészének hatékonyságára is hatással van. A versenyesnek tekinthető piacok – ahol a kereslet rugalmas – általában hatékonyabbak és innovatívabbak, mert az eladók kénytelenek versenyezni. Az oligopol vagy monopol piacok – ahol a kereslet rugalmatlan – gyakran kevésbé hatékonyak és innovatívak, mert az eladók erőfölénye csökkenti a verseny intenzitását.</p>
+<p>Ezért a piaci struktúra és a rugalmasság megértése nem csupán elméleti érdekesség – ez a gazdaság működésének és hatékonyságának alapja.</p>
+<p><figure class="diagram" data-diagram-index="4"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP6nQiD038PtFuN87le69QLqA2MqPEWIF2YEUZtkScTEiY4jVOW-WaVFWGnTHT-h5qnBJPn98FsVzFzemO99cfqln8edUB9OMM19ZHFzIjevq9wXfSGKzZO8XJShsd5Hr5WvD0Ipvs5837McP_1U0AnNZK6_GmP7YTYJb32VNyFwBdr__kqhJyfnPr0jqMJq5KLx5yEUjJCNjVSXn5QxokgXB3x--NhqriGw-gjb3ASwOKyyXZE77hTwi43vreiUlVQ_HgS60tFBUdIEWeoIdNS7zOt7YdCit6mcCbwY7gWbfepOSU05XMr-u0y0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a versenyes piacokat a kereslet szempontjából?<br />
+<strong>Válasz:</strong> A versenyes piacokon a kereslet rugalmas.  </p>
+<p><strong>Kérdés:</strong> Hogyan hat a verseny intenzitása az innovációra?<br />
+<strong>Válasz:</strong> A verseny intenzitása növeli az innovációt, mert az eladók kénytelenek versenyezni.  </p>
+<p><strong>Kérdés:</strong> Miért kevésbé hatékonyak az oligopol vagy monopol piacok?<br />
+<strong>Válasz:</strong> Mert az eladók erőfölénye csökkenti a verseny intenzitását, ami alacsonyabb hatékonysághoz vezet.</p>
+<h3>A kereslet-kínálat aszimmetrikus rugalmassága: a nyomásos és szívásos piacok eltérő piaci…</h3>
+<p>Az előző fejezetekben megismertük, hogy a piacok alapvetően aszimmetrikusak – vagy nyomásos (túlkínálatos), vagy szívásos (túlkeresletes) jellegűek. Most azonban egy kritikus kérdésre kell válaszolnunk: miért viselkednek teljesen eltérően az eladók és vevők a két piactípusban, és hogyan befolyásolja ez az árakat, a minőséget és a szolgáltatásokat? A válasz a <strong>rugalmasság aszimmetriájában</strong> rejlik – vagyis abban, hogy a kereslet és kínálat rugalmassága a nyomásos és szívásos piacokon alapvetően különbözik egymástól.</p>
+<h4>A rugalmasság aszimmetriája: miért nem szimmetrikus a piaci válasz?</h4>
+<p>Kezdjük egy egyszerű megfigyeléssel. Képzeljünk el egy nyomásos piacot, ahol az eladók túlkínálattal küzdenek. Az egyik eladó úgy dönt, hogy tíz százalékkal csökkenti az árát, hogy több vevőt vonzzon. Mit történik? A kereslet jelentősen nő – talán húsz vagy harminc százalékkal. Ez azt jelenti, hogy a kereslet <strong>rugalmas</strong>: az ár csökkenése arányosan nagyobb keresletbővüléshez vezet.</p>
+<p>Most képzeljünk el egy szívásos piacot, ahol a vevők túlkeresletet tapasztalnak. Az eladó tíz százalékkal megemeli az árát. Mit történik? A kereslet csak kismértékben csökken – talán két vagy három százalékkal. Ez azt jelenti, hogy a kereslet <strong>rugalmatlan</strong>: az ár emelkedése nem vezet arányos keresletcsökkenéshez.</p>
+<p>Ez a különbség nem véletlen. A nyomásos piacon a vevőknek sok választásuk van, ezért érzékenyek az árra. Az ár csökkenése vonzó számukra, és könnyen átpártolnak az olcsóbb eladóhoz. A szívásos piacon azonban a vevőknek kevés választásuk van, és a termék hiányos. Az ár emelkedése nem tántorítja el őket, mert tudják, hogy máshol sem kapnak jobb ajánlatot.</p>
+<p>Ez a rugalmasság aszimmetriája az alapja annak, hogy a nyomásos és szívásos piacok teljesen eltérő dinamikát mutatnak. Az aszimmetria azt jelenti, hogy az eladók és vevők nem szimmetrikus helyzetben vannak – az egyik fél rugalmassága nagyobb, mint a másiké, és ez az erőfölényt az egyik félhez csoportosítja.</p>
+<p><figure class="diagram" data-diagram-index="5"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XP6_QW9148VxVOf122XoOBIp41khG8e4qW_dS6vk_yZEACIGmaVm4QvCaIgG5rXyBzViATfeESlts_b-p9G5WwoiKQB54BoiAZGMcMDJ0V96MqiIT6pU4H3SXxUnOSyGlnbu4t_MULngB7tjdL9OYWymCpYFl-tmHklzJgb0fQ2hqfBEy_cVOx03dmhQ21IJp8yXRWEK7F_gcfoaVGJTud7mq4liFt54SsWCJnI83GcuzDxj3mV5A9FE2q7GrK8keD2ML5zNLg_NVMveaIMJZVftZKuLalsm6DsL4eCkUKt9pTDL3W00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi a kereslet rugalmasságát egy nyomásos piacon?<br />
+<strong>Válasz:</strong> A kereslet rugalmas, az ár csökkenése arányosan nagyobb keresletbővülést eredményez.</p>
+<p><strong>Kérdés:</strong> Miért nem csökken jelentősen a kereslet egy szívásos piacon az ár emelkedésekor?<br />
+<strong>Válasz:</strong> Mert a vevőknek kevés választásuk van, és a termék hiányos, így az ár emelkedése nem tántorítja el őket.</p>
+<p><strong>Kérdés:</strong> Mit jelent a rugalmasság aszimmetriája a piaci szereplők szempontjából?<br />
+<strong>Válasz:</strong> Hogy az eladók és vevők nem egyenlő erőviszonyban vannak, az egyik fél rugalmassága nagyobb, ami erőfölényt biztosít számára.</p>
+<hr />
+<h4>Az árképzési stratégiák: hogyan reagálnak az eladók a rugalmasságra?</h4>
+<p>Az árképzés – vagyis az, hogy az eladók hogyan határozzák meg az árakat – közvetlenül függ a kereslet rugalmasságától. Ez az egyik legfontosabb gyakorlati következménye a rugalmasság aszimmetriájának.</p>
+<p>A <strong>nyomásos piacon</strong> az eladók olyan helyzetben vannak, hogy a kereslet rugalmas. Ez azt jelenti, hogy az ár az egyetlen – vagy legalábbis a legfontosabb – versenyeszköz. Az eladók tudják, hogy ha az áruk magasabb, mint a konkurenciáé, a vevők egyszerűen máshova mennek. Ezért az eladók az árakat alacsony szinten tartják, és gyakran még az alatt is, amit ideálisnak tartanának. Az árcsökkentés azonban nem vezethet végtelenül – az eladók csak addig csökkenthetik az árakat, amíg még nyereségesek maradnak. Ez a helyzet azt eredményezi, hogy a nyomásos piacokon az árak általában alacsonyak, és az eladók viszonylag alacsony profitokkal dolgoznak.</p>
+<p>Azonban az árcsökkentésnek van egy korlátja: az eladók nem tudják végtelenül csökkenteni az árakat, mert akkor veszteségesek lennének. Ezért az eladók más stratégiákat is alkalmaznak. Például, az eladók igyekeznek a <strong>költségeket csökkenteni</strong> – hatékonyabbá teszik a termelést, vagy olcsóbb anyagokat használnak. Az eladók azt is tehetik, hogy <strong>differenciálják a terméket</strong> – egyedi jellemzőket adnak hozzá, amelyek indokolják az árprémiumot. Például, egy ruhaipari vállalat nem csak az árral versenyez, hanem a dizájnnal, a minőséggel és a márkával is.</p>
+<p>A <strong>szívásos piacon</strong> az eladók teljesen más helyzetben vannak. A kereslet rugalmatlan, ami azt jelenti, hogy az ár nem az egyetlen versenyeszköz. Az eladók tudják, hogy még ha az áruk magasabb is, mint a konkurenciáé, a vevők nem tudnak máshova menni, mert a termék hiányos. Ez azt jelenti, hogy az eladók <strong>szabadon emelik az árakat</strong>. Az áremeléssel az eladók maximalizálják a profitjukat, és nem kell attól tartaniuk, hogy a vevők elfordulnak tőlük. Ebben a helyzetben az árak általában magasak, és az eladók magas profitokkal dolgoznak.</p>
+<p>Azonban az áremelésnél is van egy korlát: az ár nem lehet olyan magas, hogy a vevők teljesen lemondanak a termékről, vagy hogy helyettesítő termékekre térnek át. De a szívásos piacon ez a korlát általában messze van, ezért az eladók jelentős áremeléseket hajthatnak végre.</p>
+<p><figure class="diagram" data-diagram-index="6"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP6nJiD038RtF8NL2QJo0XbG4NH2PG6ncyG9fxlSLMUtKeCOU8G-GiOEJ4XzWLFV2wSjg56xdUNV_l_lF671A8l6PMB44QIlo19HqgOsgRFWLw597GU6j67WDdql3-NSO15iy5aMgH3qjGwFdlxLVNi47nc03qBWg98S7YaIEnA8YnfTWwpjgSCo_S3DRM-TmpsdhRNafRUxiY6wr4beWwZ5zK3-Gh596vl3WwagNUmB3Qng7eDDMoUi2CN9DXrMXtxobPQxTGvt3WiEVWMfYsF0lseUGsKa-no0FG_1JyYYgTyle8b3VqutRSZjmRZ5Dop37ccOQeOryY5IityUyrn4dnc_M_UWn-i4L-iVY9wlOpY59-MPa2_rqBy0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért tartják az eladók alacsonyan az árakat a nyomásos piacon?<br />
+<strong>Válasz:</strong> Mert a kereslet rugalmas, és ha az ár magasabb, a vevők máshova mennek.</p>
+<p><strong>Kérdés:</strong> Milyen stratégiákat alkalmaznak az eladók a nyomásos piacon az árak csökkentésén túl?<br />
+<strong>Válasz:</strong> Költségcsökkentést és termékdifferenciálást alkalmaznak.</p>
+<p><strong>Kérdés:</strong> Miért emelik szabadon az árakat az eladók a szívásos piacon?<br />
+<strong>Válasz:</strong> Mert a kereslet rugalmatlan, és a vevőknek nincs más választásuk.</p>
+<hr />
+<h4>A minőség és szolgáltatások: az árképzés mellett a másik versenyeszköz</h4>
+<p>Az árképzés mellett a minőség és a szolgáltatások szintén fontos versenyeszközök. Azonban a nyomásos és szívásos piacokon ezek az eszközök teljesen eltérően működnek.</p>
+<p>A <strong>nyomásos piacon</strong> az eladók igyekeznek a <strong>minőséget javítani</strong> és a <strong>szolgáltatásokat bővíteni</strong>, hogy vonzóbbá tegyék az ajánlatukat. Mivel az ár már alacsony, az eladók azt gondolják, hogy a minőség és a szolgáltatások javítása lehet az egyetlen módja annak, hogy megkülönböztetik magukat a konkurenciától. Például, egy elektronikai boltban az eladók ingyenes szállítást, hosszú garanciát és jó ügyfélszolgálatot kínálnak. Egy ruhaipari vállalat pedig igyekszik a legújabb dizájnokat és a legjobb minőséget nyújtani. Ezek az erőfeszítések célja, hogy a vevőket arra ösztönözzék, hogy az adott eladót válasszák, még akkor is, ha az ár hasonló a konkurenciáéhoz.</p>
+<p>A <strong>szívásos piacon</strong> az eladók kevésbé motiváltak a minőség javítására vagy a szolgáltatások bővítésére. Mivel a termék hiányos, és a vevőknek nincs választásuk, az eladók azt gondolják, hogy a minőség és a szolgáltatások javítása nem szükséges. Sőt, az eladók gyakran <strong>csökkentik a minőséget</strong> vagy a <strong>szolgáltatások szintjét</strong>, hogy költségeket spóroljanak és a profitot maximalizálják. Például, egy szívásos piacon az eladók rövidebb garanciát kínálnak, vagy az ügyfélszolgálat lassabb és kevésbé segítőkész. Ez a helyzet azt eredményezi, hogy a szívásos piacokon a minőség és a szolgáltatások általában alacsonyabbak, mint a nyomásos piacokon.</p>
+<p>Ez a különbség nem csupán egy megfigyelés – ez a piaci dinamika alapja. A nyomásos piacon az eladók versenyeznek a vevőkért, és ezért igyekeznek a legjobb minőséget és szolgáltatásokat nyújtani. A szívásos piacon az eladók erőfölényben vannak, és ezért kevésbé motiváltak az ilyen erőfeszítésekre.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan viszonyulnak az eladók a minőséghez és szolgáltatásokhoz a nyomásos piacon?<br />
+<strong>Válasz:</strong> Javítják a minőséget és bővítik a szolgáltatásokat, hogy megkülönböztessék magukat.</p>
+<p><strong>Kérdés:</strong> Miért csökkentik a minőséget és szolgáltatásokat a szívásos piacon az eladók?<br />
+<strong>Válasz:</strong> Mert erőfölényben vannak, és költségmegtakarítással maximalizálják a profitot.</p>
+<p><strong>Kérdés:</strong> Milyen példákat találunk a minőség és szolgáltatások javítására nyomásos piacon?<br />
+<strong>Válasz:</strong> Ingyenes szállítás, hosszú garancia, jó ügyfélszolgálat, egyedi dizájn.</p>
+<hr />
+<h4>A vevői és eladói pozíció: az erőfölény gyakorlati megnyilvánulása</h4>
+<p>Az árképzés és a minőség mellett az erőfölény a <strong>vevői és eladói pozícióban</strong> is megnyilvánul. Ez azt jelenti, hogy az egyik fél nagyobb szabadságot élvez az üzleti tárgyalásokban, és képes a feltételeket saját érdekei szerint alakítani.</p>
+<p>A <strong>nyomásos piacon</strong> a <strong>vevő pozíciója erős</strong>. A vevőknek sok választásuk van, és tudják, hogy az eladók versenyeznek az ő figyelmükért. Ez azt jelenti, hogy a vevőknek nagy szabadságuk van az üzleti tárgyalásokban. A vevő például követelheti az árcsökkentést, vagy azt, hogy az eladó ingyenes szállítást biztosítson. Az eladó kénytelen ezekre a követelésekre reagálni, mert tudja, hogy ha nem teljesíti őket, a vevő máshova megy. Ebben a helyzetben a vevő gyakorlatilag diktálja a feltételeket.</p>
+<p>A <strong>szívásos piacon</strong> az <strong>eladó pozíciója erős</strong>. Az eladók tudják, hogy a vevőknek nincs sok választásuk, és ezért az eladók diktálhatják a feltételeket. Az eladó például meghatározhatja az árakat, a fizetési feltételeket, és még azt is, hogy mely vevőknek adhat el. A vevőknek kénytelenek ezekre a feltételekre reagálni, mert tudják, hogy ha nem teljesítik őket, nem kapnak semmit. Ebben a helyzetben az eladó gyakorlatilag diktálja a feltételeket.</p>
+<p>Ez az erőfölény-különbség alapvetően befolyásolja a piaci dinamikát. A nyomásos piacon az eladók kénytelenek rugalmasak lenni, és a vevő igényeit előtérbe helyezni. A szívásos piacon az eladók merevek, és a vevőknek kell alkalmazkodniuk az eladó feltételeihez.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen pozícióban van a vevő a nyomásos piacon?<br />
+<strong>Válasz:</strong> Erős pozícióban, mert sok választása van és diktálhatja a feltételeket.</p>
+<p><strong>Kérdés:</strong> Ki diktálja a feltételeket a szívásos piacon?<br />
+<strong>Válasz:</strong> Az eladó, mert a vevőknek kevés választásuk van.</p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja az erőfölény a piaci magatartást?<br />
+<strong>Válasz:</strong> Az erőfölényben lévő fél képes saját érdekei szerint alakítani az árakat és feltételeket.</p>
+<hr />
+<h4>Az alkalmazkodási folyamatok: hogyan alakulnak ki az eltérő magatartások?</h4>
+<p>Az eddig elmondottak azt sugallják, hogy a nyomásos és szívásos piacok teljesen eltérő magatartásmintákat mutatnak. De hogyan alakulnak ki ezek a minták? A válasz az <strong>alkalmazkodási folyamatban</strong> rejlik.</p>
+<p>Amikor egy piac nyomásos jellegűvé válik – vagyis túlkínálat alakul ki – az eladók azonnal érzékelik, hogy a vevőknek több választásuk van. Az eladók tudják, hogy ha nem versenyeznek, vevőket veszítenek. Ezért az eladók azonnal csökkentik az árakat, javítják a minőséget, és bővítik a szolgáltatásokat. Ez az alkalmazkodás gyors és automatikus – az eladók nem gondolkodnak rajta, hanem egyszerűen reagálnak a piaci nyomásra.</p>
+<p>Ezzel szemben, amikor egy piac szívásos jellegűvé válik – vagyis túlkereslet alakul ki – az eladók azonnal érzékelik, hogy az erőfölény az ő kezükben van. Az eladók tudják, hogy a vevőknek nincs sok választásuk, és ezért az eladók megemelhetik az árakat, csökkenthetik a minőséget, és szűkíthetik a szolgáltatásokat. Ez az alkalmazkodás szintén gyors és automatikus – az eladók nem gondolkodnak rajta, hanem egyszerűen kihasználják a piaci helyzetet.</p>
+<p>Ez az alkalmazkodási folyamat azt jelenti, hogy a nyomásos és szívásos piacok nem csupán elméleti kategóriák – ezek a valóságban létező piaci állapotok, amelyekben a szereplők jellegzetes viselkedésmintákat követnek. Az alkalmazkodás azonban nem egyirányú – a vevők és eladók viselkedése folyamatosan visszahat a piaci helyzetre, és ezáltal az alkalmazkodási folyamat folyamatosan zajlik.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan reagálnak az eladók egy nyomásos piac kialakulására?<br />
+<strong>Válasz:</strong> Csökkentik az árakat, javítják a minőséget és bővítik a szolgáltatásokat.</p>
+<p><strong>Kérdés:</strong> Mi történik az eladók magatartásával egy szívásos piacon?<br />
+<strong>Válasz:</strong> Megemelik az árakat, csökkentik a minőséget és szűkítik a szolgáltatásokat.</p>
+<p><strong>Kérdés:</strong> Mi jellemzi az alkalmazkodási folyamatot a piacokon?<br />
+<strong>Válasz:</strong> Gyors, automatikus, és a szereplők viselkedése folyamatosan visszahat a piaci helyzetre.</p>
+<hr />
+<h4>Az aszimmetria hosszú távú következményei</h4>
+<p>Az eddig elmondottak rövid távú hatásokra fókuszáltak – hogyan reagálnak az eladók és vevők az árváltozásokra, és hogyan alakulnak ki az eltérő magatartásmintázatok. De az aszimmetria hosszú távú következményei még fontosabbak.</p>
+<p>A nyomásos piacok hosszú távon az <strong>innovációt és a hatékonyságot</strong> ösztönzik. Az eladók, mivel versenyeznek a vevőkért, kénytelenek folyamatosan javítani a terméket, csökkenteni a költségeket, és új megoldásokat keresni. Ez az erőfeszítés az egész gazdaságot dinamikussá teszi, és a fogyasztók számára jó – alacsony árak, jó minőség, és folyamatos innováció.</p>
+<p>A szívásos piacok hosszú távon a <strong>stagnáláshoz és az elavuláshoz</strong> vezetnek. Az eladók, mivel erőfölényben vannak, kevésbé motiváltak az innovációra vagy a hatékonyságra. Az eladók azt gondolják, hogy a vevőknek úgyis vásárolniuk kell, ezért miért kellene erőfeszítéseket tenni? Ez az attitűd az egész gazdaságot merevvé teszi, és a fogyasztók számára rossz – magas árak, alacsony minőség, és kevés innováció.</p>
+<p>Ez az aszimmetria hosszú távú következménye az, hogy a nyomásos piacok gazdaságai általában fejlettebbek és dinamikusabbak, míg a szívásos piacok gazdaságai általában elmaradottabbak és merevek. Ez az egyik oka annak, hogy a fejlett piacgazdaságok általában nyomásos piacokkal jellemezhetőek, míg a kevésbé fejlett gazdaságok gyakran szívásos piacokkal küzdenek.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen hosszú távú hatásai vannak a nyomásos piacoknak?<br />
+<strong>Válasz:</strong> Innovációt és hatékonyságot ösztönöznek, dinamikus gazdaságot eredményeznek.</p>
+<p><strong>Kérdés:</strong> Mi jellemzi a szívásos piacok hosszú távú következményeit?<br />
+<strong>Válasz:</strong> Stagnálás, elavulás, magas árak és alacsony innováció.</p>
+<p><strong>Kérdés:</strong> Miért fejlettebbek általában a nyomásos piacok gazdaságai?<br />
+<strong>Válasz:</strong> Mert a verseny ösztönzi az innovációt és a hatékonyságot.</p>
+<hr />
+<h3>Piaci példák és összefüggések: a piacra lépés korlátai, hosszú távú jövedelmezőség és…</h3>
+<p>Amikor egy új vállalat belépni szeretne egy piacra, nem csupán azt kell megvizsgálnia, hogy van-e kereslet a termékére. Sokkal fontosabb kérdés az, hogy milyen <strong>akadályokkal</strong> kell szembenéznie. Ezeket az akadályokat nevezzük <strong>belépési korlátoknak</strong>, és ezek alapvetően meghatározzák, hogy egy piac mennyire nyitott az új versenytársak számára.</p>
+<p>A belépési korlátok sokféle formát ölthetnek. Lehetnek <strong>technológiai jellegűek</strong> – például az autóiparban óriási tőkebefektetésre és fejlett mérnöki tudásra van szükség. Lehetnek <strong>jogi jellegűek</strong> – például a gyógyszeripari vállalatok szabadalmi védelemben részesülnek, amely megakadályozza, hogy mások azonos termékeket gyártsanak. Lehetnek <strong>pénzügyi jellegűek</strong> – például egy nagy termelési kapacitás felépítéséhez hatalmas kezdeti beruházás szükséges. Végül, lehetnek <strong>piaci jellegűek</strong> – például ha egy nagy vállalat már olyan erős márkát épített fel, hogy az új belépőknek szinte lehetetlen versenyezniük vele.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a belépési korlát szerepe a piacon?<br />
+<strong>Válasz:</strong> Meghatározza, hogy mennyire nyitott a piac az új versenytársak számára.</p>
+<p><strong>Kérdés:</strong> Milyen típusai lehetnek a belépési korlátoknak?<br />
+<strong>Válasz:</strong> Technológiai, jogi, pénzügyi és piaci jellegűek.</p>
+<p><strong>Kérdés:</strong> Miért nehéz új belépőknek versenyezni egy erős márkával rendelkező piacon?<br />
+<strong>Válasz:</strong> Mert a márka erős piaci pozíciót biztosít, ami piaci jellegű belépési korlátot jelent.</p>
+<h1>A belépési korlátok gazdasági jelentősége</h1>
+<p>A belépési korlátok gazdasági jelentősége abban rejlik, hogy <strong>védelmet nyújtanak az etablált vállalatoknak</strong>. Ha magas a belépési korlát, az azt jelenti, hogy az új vállalatok nem tudnak könnyen belépni a piacra. Ez azt eredményezi, hogy az már bent lévő vállalatok hosszú ideig fenntarthatják az erőfölényüket, és nem kell attól tartaniuk, hogy új konkurensek csökkentik majd a profitjukat. Ez a helyzet azonban nem feltétlenül jó a gazdaság egészének szempontjából.</p>
+<p>Miért? Azért, mert a belépési korlátok <strong>csökkentik a tőkemozgás szabadságát</strong>. A tőke – vagyis a pénz és az erőforrások – nem tudnak szabadon áramlani azokra a piacokra, ahol a legmagasabb hozamot ígérnek. Ehelyett a tőke az etablált vállalatok kezében marad, még akkor is, ha azok nem használják fel hatékonyan. Ez azt jelenti, hogy az erőforrások nem optimálisan allokálódnak, és a gazdaság egészének hatékonysága csökken.</p>
+<p><figure class="diagram" data-diagram-index="7"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP0n3i8m34NtdC8Z3Br01rGXTUyLJ9kWq3H5YK4gjs1bovWBS06BUv5MI3HIr_V_zxTTUK97jy48R6bqmAyBt3aOWmRfnsh2aqcCLag72QANq6XiXSXYK1I7XKC9HsauNZbw3Vx1mNOSUx5eiocFPUv-TAcJO3VW6VrUR2onxgdTvwdudU9s0YMjdS_YuF5VjZMXXCQDIfEefEtI5xu0" /></figure></p>
+<p>A belépési korlátok továbbá <strong>csökkentik a versenyt</strong>, amely azt eredményezi, hogy az eladók kevésbé motiváltak az innovációra és a költségcsökkentésre. Végül, a belépési korlátok <strong>monopol- vagy oligopolhelyzeteket tarthatnak fenn</strong>, amelyekben az eladók erőfölénye nagy, és a fogyasztók magasabb árakat fizetnek, valamint alacsonyabb minőséget kapnak.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a belépési korlátok elsődleges gazdasági szerepe?<br />
+<strong>Válasz:</strong> Védelmet nyújtanak az etablált vállalatoknak, megakadályozva az új versenytársak könnyű belépését a piacra.</p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolják a belépési korlátok a tőkemozgás szabadságát?<br />
+<strong>Válasz:</strong> Csökkentik a tőkemozgás szabadságát, mert a tőke nem tud szabadon áramlani a legjövedelmezőbb piacokra.</p>
+<p><strong>Kérdés:</strong> Milyen hatással vannak a belépési korlátok a versenyre?<br />
+<strong>Válasz:</strong> Csökkentik a versenyt, ami kevesebb innovációhoz és magasabb árakhoz vezethet.</p>
+<hr />
+<h1>A belépési korlátok pozitív és negatív hatásai</h1>
+<p>Fontos megjegyezni, hogy a belépési korlátok nem feltétlenül rosszak. Egyes esetekben – például az innovációs iparágakban – a belépési korlátok szükségesek ahhoz, hogy az innovátorok megtérüljenek a kutatás-fejlesztésre fordított költségekből. A szabadalmi védelem, amely egy típusa a belépési korlátoknak, ösztönzi az innovációt, mert az innovátorok tudják, hogy egy ideig monopolhelyzetben lesznek.</p>
+<p>De ha a belépési korlátok túl magasak, vagy túl hosszú ideig tartanak, az innovációt és a gazdasági fejlődést gátolhatják.</p>
+<p><figure class="diagram" data-diagram-index="8"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RO-n3e9044Hxlc9ZpoyOMcEij2CK2wo8B7U4EqZ4-35NKfjGsEwFUK1Z3EtCl9sTo5XiRLTpq61MOK6mEoYbUt5PAMy3POEjk687pm0WFdOMhJWJNkdEP0OheqaW3FSGdmTCCKUkI-Xbp8cfJcPaIr-9arQwqNmZVWnab_2VjEP-_W6Pvj993RwO5kGY7uOQ2pIG4ilOUAU4IhSiRkj2uMLl6Ko2Ln2HoltsBm00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért lehet szükséges a belépési korlát az innovációs iparágakban?<br />
+<strong>Válasz:</strong> Mert segít az innovátoroknak megtéríteni a kutatás-fejlesztés költségeit, és ösztönzi az innovációt.</p>
+<p><strong>Kérdés:</strong> Milyen szerepet játszik a szabadalmi védelem a belépési korlátok között?<br />
+<strong>Válasz:</strong> A szabadalmi védelem egyfajta belépési korlát, amely monopolhelyzetet biztosít az innovátoroknak egy ideig.</p>
+<p><strong>Kérdés:</strong> Mi történik, ha a belépési korlátok túl magasak vagy túl hosszú ideig fennállnak?<br />
+<strong>Válasz:</strong> Gátolják az innovációt és a gazdasági fejlődést.</p>
+<h2>A hosszú távú jövedelmezőség és a kockázat-hozam kapcsolata</h2>
+<p>Amikor egy vállalat döntést hoz arról, hogy melyik piacra lépjen be, vagy melyik piacban maradjon, nem csupán az aktuális profitot kell figyelembe vennie. Sokkal fontosabb a <strong>hosszú távú jövedelmezőség</strong> – vagyis az, hogy az adott piac hosszú ideig képes-e nyereséges működést biztosítani.</p>
+<p>A hosszú távú jövedelmezőség azonban szorosan kapcsolódik a <strong>kockázathoz</strong>. Ez az alapvető közgazdasági elv: a nagyobb kockázat általában nagyobb hozamot ígér, de nem garantál. Képzeljünk el egy vállalat vezetőjét, aki két befektetési lehetőség közül választhat. Az egyik egy stabil, érett piac, ahol a kereslet kiszámítható, és az eladók között erős a verseny – ez alacsony kockázatot, de alacsony hozamot is jelent. A másik egy új, fejlődő piac, ahol a kereslet gyorsan nő, de a jövő bizonytalan – ez magas kockázatot, de potenciálisan magas hozamot is jelent.</p>
+<p>A vállalat vezetőjének ezt a kockázat-hozam kompromisszumot kell mérlegelnie. Ha a vállalat kockázatkerülő – vagyis nem szereti a bizonytalanságot – akkor valószínűleg az első lehetőséget választja, még akkor is, ha az alacsonyabb hozamot ígér. Ha azonban a vállalat kockázatvállalóbb, akkor a második lehetőséget választhatja, remélve, hogy a magasabb kockázat magasabb hozammal fog járni.</p>
+<p>Ez a döntés azonban nem egyszerű. A vállalat vezetőjének figyelembe kell vennie a vállalat pénzügyi helyzetét, a versenytársak viselkedését, és a makrogazdasági trendeket. Továbbá, a vállalat vezetőjének meg kell értenie, hogy a kockázat nem csupán egy szám – ez a bizonytalanság mérése. Egy piac lehet kockázatos azért, mert a kereslet ingadozó, vagy azért, mert az új technológia gyorsan elavulttá teheti a jelenlegi termékeket, vagy azért, mert az új konkurensek bármikor beléphetnek a piacra.</p>
+<p>A gyakorlatban a vállalatok ezt a kockázat-hozam mérlegelést úgy végzik el, hogy <strong>összehasonlítják az egyes piacok várható hozamait és kockázati tényezőit</strong>. Például, egy vállalat kiszámíthatja, hogy az A piacban az átlagos éves nyereség tíz százalék, de az ingadozás nagy – néhány évben húsz százalék, máskor nulla. A B piacban az átlagos éves nyereség nyolc százalék, de az ingadozás kicsi – mindig hét és kilenc százalék között van. A vállalat vezetőjének ezután döntenie kell, hogy melyik piacot preferálja: a magasabb átlagos hozamot, vagy az alacsonyabb ingadozást.</p>
+<p><figure class="diagram" data-diagram-index="9"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP5DQiCm48NtEiMGLGlr1R8eAPHI28508QjiflRKLYnBHfe6h5lu25vcNUYgE-5xLRQJODBknDDxt_oj7AFbpqe9bgm8rYOjG-UHarVZiO8rrgap2ba8JDbOs8LEAOp2aJnntmfXAMNKUGmltXZVfO9QOhhNTqyAOrOtK5wW3tjz5Ok1Vxy0T335vg0NEgY-pVhsmjfW7erpqAJCA4F6P4Q8snOXIHxFDM0v3e3ESn5d-jTvvjnOXJPCO6LUC9YFlsi0U0xVciF9IN2UgjfeDkKowWbimqdxy9Ct4WfIJGoCyewi8zrmwAp3SfGsM5gJey_GXIwNm9PqHjFVzJJ7gNReOga23mfr5hu6luXc6FeKg_YAH_q5" /></figure></p>
+<p>A gazdasági döntéshozók többsége <strong>kockázatkerülő</strong>, ami azt jelenti, hogy a kockázat mértékével arányosan várják el a nagyobb hozamokat. Ez azt jelenti, hogy egy kockázatos befektetésnek szignifikánsan magasabb hozamot kell ígérnie ahhoz, hogy a vállalat vezetője elfogadja azt. Ez a preferencia nem irracionális – az emberek általában nem szeretik a bizonytalanságot, és csak akkor vállalnak nagyobb kockázatot, ha a potenciális nyereség elég nagy ahhoz, hogy kompenzálja a bizonytalanságot.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a hosszú távú jövedelmezőség jelentősége egy vállalat piacválasztásánál?<br />
+<strong>Válasz:</strong> A hosszú távú jövedelmezőség azt jelenti, hogy a piac hosszú ideig képes nyereséges működést biztosítani, ami fontosabb, mint az aktuális profit.</p>
+<p><strong>Kérdés:</strong> Hogyan kapcsolódik a kockázat a hozamhoz a vállalati döntésekben?<br />
+<strong>Válasz:</strong> Általában a nagyobb kockázat magasabb hozamot ígér, de nem garantál, ezért a vállalatok mérlegelik a kockázat-hozam kompromisszumot.</p>
+<p><strong>Kérdés:</strong> Miért választ egy kockázatkerülő vállalat alacsonyabb hozamú piacot?<br />
+<strong>Válasz:</strong> Mert nem szereti a bizonytalanságot, és inkább az alacsonyabb kockázatot választja, még ha az alacsonyabb hozamot is jelent.</p>
+<hr />
+<h2>A releváns piac meghatározása: a piaci határok felismerése</h2>
+<p>Egy vállalat számára kritikus fontosságú, hogy helyesen definiálja azt, hogy <strong>melyik piac az a releváns piac</strong>, amelyben működik. Ez nem olyan egyszerű, mint amilyennek első pillantásra tűnik. A releváns piac ugyanis nem egy objektív, előre meghatározott kategória – hanem a vállalat igénykielégítési törekvéseitől függ.</p>
+<p>Képzeljünk el egy autógyártó vállalatot. Melyik piacban működik? Az első válasz az lenne, hogy az autóiparban. De ez túl általános. Valójában a vállalat több szűkebb piacon is működhet: a luxusautók piacán, az elektromos autók piacán, vagy az olcsó városi autók piacán. Mindegyik piacnak más a kereslete, más a konkurencia, és más a jövedelmezőség. Ezért a vállalat vezetőjének pontosan meg kell határoznia, hogy melyik szegmensben szeretne versenyezni.</p>
+<p>A releváns piac meghatározásához három dimenzió mentén kell gondolkodni. Az első a <strong>termék dimenziója</strong> – pontosan milyen igényt szeretne a vállalat kielégíteni? Például, egy autógyártó nem csupán az "autók" piacán működik, hanem a "luxusautók" vagy az "elektromos autók" piacán. Ez a meghatározás alapvetően befolyásolja, hogy kik a konkurensek, és milyen áron lehet versenyezni.</p>
+<p>A második a <strong>földrajzi dimenzió</strong> – melyik földrajzi területen szeretne a vállalat versenyezni? Például, egy autógyártó működhet a helyi piacon, a nemzeti piacon, vagy a világpiacon. Mindegyik piacnak más a mérete, más a konkurencia, és más a jövedelmezőség. Egy vállalat, amely csak a helyi piacon szeretne versenyezni, nem kell attól tartania, hogy a világpiaci óriások belépnek – de cserébe a piaci mérete is korlátozott.</p>
+<p>A harmadik az <strong>időbeli dimenzió</strong> – milyen időtávon szeretne a vállalat versenyezni? Például, egy autógyártó rövid távon az aktuális autók piacán versenyez, de hosszú távon az elektromos autók piacán szeretne versenyezni. Ez az időbeli perspektíva alapvetően befolyásolja a vállalat stratégiáját – például, az elektromos autók piacára való felkészüléshez jelentős kutatás-fejlesztésre van szükség.</p>
+<p><figure class="diagram" data-diagram-index="10"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/PP4zRiCm34PtdOB8r09E3z2XI9S0sJjcKIBMPgsVGAADnhVe4Jnw3k2XAz5xLOxHEa0sak9x-41j4kl8ZREAYIt2AqIqs4hl4vn87y6GGz-HN4YfY4VMlinhgpUCJePwUTxxXvDz0jjyDaatB9UwW6ogEGON4ioZnnNe11EBzQrjAwCrKNzqT2Uiq9wf08-kGyv5IrRwSeesoxPX9czrE_FpTK1xBuiojcI0fMyBg49AdNnVkzcrCs72b9eJmdhzilZ_YklqVzC7HeXKLlnyVpk7PQMpFePE-gJttf4trTIx9HgyKtdEd3jaT62qChHeSweniWoUQhL1R_8F_G80" /></figure></p>
+<p>A releváns piac helyes meghatározása azért kritikus, mert ez alapján határozza meg a vállalat a konkurenseket, az árképzési stratégiát, és a hosszú távú fejlesztési irányokat. Ha a vállalat helytelenül határozza meg a releváns piacot, akkor hibás döntéseket hozhat – például olyan konkurenseket figyelmen kívül hagyhat, amelyek később nagy fenyegetést jelentenek, vagy olyan piacokra léphet be, amelyekben nem képes versenyezni.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért nem egyszerű a releváns piac meghatározása?<br />
+<strong>Válasz:</strong> Mert a releváns piac nem objektív kategória, hanem a vállalat igénykielégítési törekvéseitől függ.</p>
+<p><strong>Kérdés:</strong> Milyen három dimenzió mentén kell meghatározni a releváns piacot?<br />
+<strong>Válasz:</strong> Termék dimenzió, földrajzi dimenzió és időbeli dimenzió.</p>
+<p><strong>Kérdés:</strong> Miért fontos a releváns piac pontos meghatározása?<br />
+<strong>Válasz:</strong> Mert ez alapján határozza meg a vállalat a konkurenseket, az árképzési stratégiát és a hosszú távú fejlesztési irányokat.</p>
+<hr />
+<h2>A piaci erőviszonyok és a rugalmasság: az erőfölény gyakorlati hatásai</h2>
+<p>Az eddig elmondottak alapján már megértettük, hogy a piaci struktúra – vagyis a piaci szereplők száma, a piaci részesedésük megoszlása, a belépési korlátok, és a termékdifferenciálás – alapvetően befolyásolja a kereslet rugalmasságát. Most azonban azt kell megvizsgálnunk, hogy ezek az erőviszonyok <strong>gyakorlatban</strong> hogyan nyilvánulnak meg, és hogyan befolyásolják a vállalatok viselkedését.</p>
+<p>A piaci erőviszonyok legfontosabb gyakorlati megnyilvánulása az <strong>árképzésben</strong> mutatkozik meg. Egy versenyesnek tekinthető piacon, ahol sok vállalat versenyez, és a kereslet rugalmas, az eladók kénytelenek az árakat alacsony szinten tartani. Az ár az egyetlen versenyeszköz, és az eladók tudják, hogy ha az áruk magasabb, mint a konkurenciáé, a vevők máshova mennek. Ezzel szemben egy oligopol vagy monopol piacon, ahol az erőfölény az eladók kezében van, és a kereslet rugalmatlan, az eladók nagyobb szabadságot élveznek az árképzésben. Az eladók tudják, hogy a vevőknek nincs sok választásuk, ezért az eladók megemelhetik az árakat anélkül, hogy drasztikus keresletcsökkenéstől kellene tartaniuk.</p>
+<p>A piaci erőviszonyok másik gyakorlati megnyilvánulása a <strong>minőség és szolgáltatások szintjében</strong> mutatkozik meg. Egy versenyesnek tekinthető piacon az eladók igyekeznek a minőséget javítani és a szolgáltatásokat bővíteni, hogy vonzóbbá tegyék az ajánlatukat. Egy oligopol vagy monopol piacon az eladók kevésbé motiváltak az ilyen erőfeszítésekre, mert tudják, hogy a vevőknek úgyis vásárolniuk kell.</p>
+<p>Végül, a piaci erőviszonyok a <strong>vevői és eladói pozícióban</strong> is megnyilvánulnak meg. Egy versenyesnek tekinthető piacon a vevő pozíciója erős – a vevőknek sok választásuk van, és diktálhatják a feltételeket. Egy oligopol vagy monopol piacon az eladó pozíciója erős – az eladók diktálhatják a feltételeket, és a vevőknek kénytelenek azokra reagálni.</p>
+<p>Ezek a gyakorlati megnyilvánulások azt mutatják, hogy a piaci erőviszonyok nem csupán elméleti kategóriák – ezek valódi, mérhető hatásokkal járnak a vállalatok viselkedésére, az árakra, a minőségre, és a fogyasztói jóllétre. Ezért a piaci struktúra és az erőviszonyok megértése elengedhetetlen ahhoz, hogy megértsük, hogyan működik a valódi gazdaság.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja a piaci struktúra az árképzést?<br />
+<strong>Válasz:</strong> Versenyes piacon az árak alacsonyak és rugalmasak, míg oligopol vagy monopol piacon az eladók magasabb árakat szabhatnak meg a kereslet rugalmatlansága miatt.</p>
+<p><strong>Kérdés:</strong> Milyen hatással van a piaci erőfölény a minőségre és szolgáltatásokra?<br />
+<strong>Válasz:</strong> Versenyes piacon az eladók motiváltak a minőség és szolgáltatások javítására, míg erőfölényes piacon kevésbé.</p>
+<p><strong>Kérdés:</strong> Milyen pozícióban vannak a vevők és eladók versenyes, illetve monopol/piacon?<br />
+<strong>Válasz:</strong> Versenyes piacon a vevők pozíciója erős, az eladók alkalmazkodnak; monopol vagy oligopol piacon az eladók pozíciója erős, és ők diktálják a feltételeket.</p>
+<section class="case-studies">
+<h2>Hibakeresési esettanulmányok</h2>
+<p class="case-intro">Az alábbi helyzetek szándékosan hibásak. Olvasd el a szituációt, gondold végig a választ, és csak utána nyisd ki a megoldást.</p>
+<details class="case-study"><summary><span class="case-number">1. eset</span> <span class="case-title">Árérzékenység figyelmen kívül hagyása</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalat új termékének árazásakor a menedzsment egy 20%-os áremelést vezet be anélkül, hogy figyelembe venné a termék keresletének árrugalmasságát. Az első hónapban jelentős eladások visszaesést tapasztalnak, és a bevétel is csökken, ami meglepi a vezetőséget, mert az árnövekedés elvileg magasabb bevételt eredményezett volna.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy az árképzés során nem vették figyelembe a kereslet árrugalmasságát. Ha a kereslet rugalmas, az ár emelése jelentős keresletcsökkenést okoz, ami összességében csökkenti a bevételt. A javítás érdekében először meg kell határozni a termék keresletének árrugalmasságát, például piackutatással vagy korábbi adatok elemzésével. Ha a kereslet rugalmas, az áremelés helyett inkább a termék differenciálására vagy a költségek csökkentésére kell fókuszálni. Általános tanulság, hogy az árképzés nem történhet árrugalmasság elemzése nélkül, mert az ár és kereslet közötti kölcsönhatás alapvetően befolyásolja a bevételt.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">2. eset</span> <span class="case-title">Túl magas belépési korlát figyelmen kívül hagyása</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy startup cég megpróbál belépni az autóiparba egy innovatív elektromos autóval, de nem számol azzal, hogy a piacon hatalmas tőkebefektetés és fejlett technológia szükséges. A cég nem tudja felvenni a versenyt a meglévő gyártókkal, és a piacról gyorsan kiszorul, miközben a termékük jó minőségű és innovatív lenne.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a cég nem vette figyelembe a piaci struktúra egyik legfontosabb elemét, a belépési korlátokat. Az autóiparban a magas tőkekövetelmény, technológiai komplexitás és hosszú termelési lánc jelentős akadályt jelentenek az új belépők számára. A startupnak először alapos piaci elemzést kellett volna végeznie, és olyan stratégiát kidolgoznia, amely vagy partnerségek révén csökkenti a belépési költségeket, vagy egy másik, alacsonyabb belépési korlátú piacon indul. Általános tanulság, hogy a piaci belépési korlátokat mindig figyelembe kell venni, mert ezek alapvetően meghatározzák a verseny lehetőségeit és a kereslet rugalmasságát.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">3. eset</span> <span class="case-title">Piaci koncentráció és verseny figyelmen kívül hagyása</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy cég monopolhelyzetben lévő terméket forgalmaz, és az árakat jelentősen megemeli, mert úgy gondolja, hogy a vevők nem tudnak más alternatívát választani. Azonban a vevők egy része áttér egy újonnan megjelenő, kisebb piaci részesedésű versenytárs termékére, amely hasonló minőséget kínál alacsonyabb áron. A cég bevétele és piaci részesedése váratlanul csökken.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy a cég tévesen feltételezte a piaci koncentráció és verseny hiányát, vagyis azt, hogy a kereslet teljesen rugalmatlan. Valójában a piacon vannak helyettesítő termékek és versenytársak, amelyek miatt a kereslet rugalmasabb, mint gondolták. A javítás érdekében a cégnek piaci elemzést kell végeznie a versenytársak és a termékek differenciáltsága tekintetében, és árképzési stratégiáját ennek megfelelően kell alakítania. Általános tanulság, hogy még monopolhelyzet esetén is figyelembe kell venni a piaci versenyt és a kereslet rugalmasságát, mert a verseny megjelenése gyorsan megváltoztathatja az erőviszonyokat.</p></div></div></details>
+</section>
+</article>
+<footer class="doc-footer">Generálva: 2026-12-13 12:19</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+<script>
+(function () {
+    var server = "https://www.plantuml.com/plantuml/svg";
+    var diagrams = ["@startuml\nactor Vevő\nactor Eladó\n\nVevő -> Eladó: Választási lehetőség\nEladó -> Vevő: Verseny a vásárlóért\nEladó --> Vevő: Reklám, árengedmény, minőségjavítás\nVevő --> Eladó: Vásárlói döntés, feltételek diktálása\n@enduml", "@startuml\nactor Vevő\nactor Eladó\n\nVevő -> Eladó: Verseny a korlátozott termékért\nEladó -> Vevő: Korlátozott kínálat, válogatás a vevők között\nEladó --> Vevő: Áremelés, feltételek diktálása\nVevő --> Eladó: Elfogadás vagy lemondás\n@enduml", "@startuml\npackage \"Piaci struktúra összetevői\" {\n  [Piaci szereplők száma és megoszlása]\n  [Piaci koncentráció]\n  [Belépési korlátok]\n  [Termékdifferenciálás]\n  [Vertikális integráció]\n}\n\n[Piaci szereplők száma és megoszlása] --> [Piaci koncentráció] : befolyásolja\n[Belépési korlátok] --> [Piaci koncentráció] : növeli\n[Termékdifferenciálás] --> [Belépési korlátok] : erősíti\n[Vertikális integráció] --> [Piaci erőfölény] : növeli\n\n@enduml", "@startuml\nactor Vevő\nrectangle \"Versenyes piac\" {\n  Vevő --> \"Vállalat A\" : könnyen vált\n  Vevő --> \"Vállalat B\"\n  note right: Kereslet rugalmas\n}\nrectangle \"Monopol piac\" {\n  Vevő --> \"Monopolista\"\n  note right: Kereslet rugalmatlan\n}\n@enduml", "@startuml\ntitle Piaci struktúrák és versenyintenzitás\n\npackage \"Versenyes piac\" {\n  [Rugalmas kereslet] --> [Erős verseny]\n  [Erős verseny] --> [Magas hatékonyság]\n  [Erős verseny] --> [Innováció]\n}\n\npackage \"Oligopol/Monopol piac\" {\n  [Rugalmatlan kereslet] --> [Eladói erőfölény]\n  [Eladói erőfölény] --> [Csökkent verseny]\n  [Csökkent verseny] --> [Alacsonyabb hatékonyság]\n  [Csökkent verseny] --> [Kevesebb innováció]\n}\n@enduml", "@startuml\ntitle Rugalmasság aszimmetriája a nyomásos és szívásos piacokon\n\nactor Eladó\nactor Vevő\n\nrectangle \"Nyomásos piac\" {\n  Eladó -> Vevő: Ár csökkentése (-10%)\n  Vevő -> Eladó: Kereslet nő (+20-30%)\n  note right: Kereslet rugalmas\n}\n\nrectangle \"Szívásos piac\" {\n  Eladó -> Vevő: Ár emelése (+10%)\n  Vevő -> Eladó: Kereslet csökken (-2-3%)\n  note right: Kereslet rugalmatlan\n}\n@enduml", "@startuml\ntitle Árstratégiák nyomásos és szívásos piacokon\n\nrectangle \"Nyomásos piac\" {\n  note left: Kereslet rugalmas\n  Eladó -> Ár: Csökkentés (korlátozottan)\n  Eladó -> Termék: Differenciálás, költségcsökkentés\n  Ár -> Vevő: Alacsony ár, alacsony profit\n}\n\nrectangle \"Szívásos piac\" {\n  note right: Kereslet rugalmatlan\n  Eladó -> Ár: Emelés (szabadon)\n  Ár -> Vevő: Magas ár, magas profit\n  Eladó -> Termék: Minőség és szolgáltatás csökkentése\n}\n@enduml", "@startuml\nactor Új vállalat\nactor Etablált vállalat\ndatabase Piac\n\nÚj vállalat --> Piac : Belépési szándék\nPiac --> Új vállalat : Belépési korlát (magas)\nEtablált vállalat --> Piac : Erőfölény fenntartása\nPiac --> Etablált vállalat : Profit\n@enduml", "@startuml\npackage \"Innovációs iparág\" {\n  [Kutatás-fejlesztés] --> [Szabadalmi védelem]\n  [Szabadalmi védelem] --> [Monopolhelyzet]\n  [Monopolhelyzet] --> [Innováció ösztönzése]\n  [Túl magas belépési korlát] --> [Innováció gátlása]\n}\n@enduml", "@startuml\ntitle Kockázat-Hozam Kapcsolat\n\nactor Vállalatvezető\n\nrectangle \"Stabil piac\\n(Alacsony kockázat,\\nAlacsony hozam)\" as Stabil\nrectangle \"Fejlődő piac\\n(Magas kockázat,\\nMagas hozam)\" as Fejlodo\n\nVállalatvezető --> Stabil : Választhat\nVállalatvezető --> Fejlodo : Választhat\n\nnote right of Vállalatvezető\n  Döntési szempontok:\n  - Pénzügyi helyzet\n  - Versenytársak\n  - Makrogazdasági trendek\n  - Kockázatvállalási hajlandóság\nend note\n@enduml", "@startuml\ntitle A releváns piac dimenziói\n\nrectangle \"Termék dimenzió\\n(pl. luxusautók, elektromos autók)\" as Termek\nrectangle \"Földrajzi dimenzió\\n(pl. helyi, nemzeti, világpiac)\" as Foldrajz\nrectangle \"Időbeli dimenzió\\n(pl. rövid táv, hosszú táv)\" as Idobeli\n\nTermek --> Foldrajz\nFoldrajz --> Idobeli\n\nnote right: A releváns piac meghatározása\\nmindhárom dimenzió figyelembevételével történik\n@enduml"];
+
+    function renderWithEncoder(source, image) {
+        try {
+            if (window.plantumlEncoder && window.plantumlEncoder.encode) {
+                var encoded = window.plantumlEncoder.encode(source);
+                image.src = server + "/" + encoded;
+                return true;
+            }
+        } catch (e) {
+            /* fall back to the server side URL */
+        }
+        return false;
+    }
+
+    diagrams.forEach(function (source, index) {
+        var figure = document.querySelector(
+            'figure.diagram[data-diagram-index="' + index + '"]'
+        );
+        if (!figure) {
+            return;
+        }
+        var image = figure.querySelector("img");
+        var ok = renderWithEncoder(source, image);
+        if (!ok && image.getAttribute("data-fallback-src")) {
+            image.src = image.getAttribute("data-fallback-src");
+        }
+        image.onerror = function () {
+            figure.innerHTML =
+                '<figcaption>A diagram nem tölthető be (PlantUML szerver hiba).</figcaption>';
+        };
+    });
+})();
+</script>
+</body>
+</html>

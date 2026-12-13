@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kód: 06</title>
+<style>
+:root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #1d2430;
+    --muted: #5a6472;
+    --accent: #2f5d8a;
+    --accent-soft: #e8eef6;
+    --border: #dfe4ea;
+    --code-bg: #f2f4f7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+}
+header.doc-header {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+}
+header.doc-header h1 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+}
+header.doc-header .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+article.doc-body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 34px 44px;
+}
+article.doc-body h1 { font-size: 1.7rem; margin-top: 1.4em; }
+article.doc-body h2 {
+    font-size: 1.4rem;
+    margin-top: 1.8em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+article.doc-body h3 { font-size: 1.15rem; margin-top: 1.5em; color: var(--accent); }
+article.doc-body h4 {
+    font-size: 1rem;
+    margin-top: 1.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+article.doc-body p { margin: 0.85em 0; }
+article.doc-body ul, article.doc-body ol { padding-left: 1.4em; }
+article.doc-body li { margin: 0.25em 0; }
+article.doc-body code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+article.doc-body pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+}
+article.doc-body pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+figure.diagram {
+    margin: 26px 0;
+    padding: 16px;
+    background: #fbfcfd;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+figure.diagram img { max-width: 100%; height: auto; }
+figure.diagram figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+/* ---- Debugging case studies ---- */
+section.case-studies {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 3px solid var(--accent-soft);
+}
+section.case-studies h2 {
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-soft);
+}
+.case-intro {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+}
+details.case-study {
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fbfcfd;
+    overflow: hidden;
+}
+details.case-study[open] {
+    border-color: var(--accent);
+}
+details.case-study summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+}
+details.case-study summary::-webkit-details-marker { display: none; }
+details.case-study summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.1em;
+    transition: transform 0.15s ease;
+}
+details.case-study[open] summary::before { transform: rotate(90deg); }
+.case-number {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+}
+.case-title { color: var(--ink); }
+.case-question {
+    display: block;
+    margin-top: 4px;
+    padding-left: 1.1em;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.88rem;
+}
+.case-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+}
+.case-scenario {
+    background: #fff;
+    border-left: 4px solid #d98324;
+    border-radius: 4px;
+    padding: 2px 14px;
+    margin: 14px 0;
+}
+.case-solution {
+    background: #f0f6f2;
+    border-left: 4px solid #2f8a5d;
+    border-radius: 4px;
+    padding: 2px 14px;
+}
+.case-solution h4 {
+    color: #2f8a5d;
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+}
+footer.doc-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    article.doc-body { padding: 20px 18px 30px; }
+    .page { padding: 18px 10px 60px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc-header">
+    <h1>Kód: 06</h1>
+    <div class="subtitle">Államvizsga tétel &mdash; interaktív tananyag</div>
+</header>
+<article class="doc-body">
+<ol start="7">
+<li>Az állam szerepe a vállalati gazdálkodásban, és ennek hatásai a vállalati működésre. Tendenciák napjainkban. Az állami szerepvállalás szférái, és az anticiklikus gazdaságpolitika céljai, eszközei.</li>
+</ol>
+<h3>Az állam és a piaci mechanizmus kapcsolata, a társadalmi létszférák önállósága és…</h3>
+<p>A modern gazdaságok működésének megértéséhez szükséges felismernünk, hogy az állam és a piac nem egymás ellentétei, hanem egymást kiegészítő, összefonódó rendszerek. Ez a fejezet azt mutatja be, hogyan működnek együtt, hol vannak a piac határai, és miért nélkülözhetetlen az állami szerepvállalás a gazdaság szabályozásában.</p>
+<h4>A társadalmi létszférák és azok önállósága</h4>
+<p>Kezdjük egy alapvető megfigyeléssel: a modern társadalom nem egy egységes, összefonódott tömeg, hanem különálló szférákra tagolódik. A gazdaság, a politika, a kultúra, a tudomány és más területek viszonylagos függetlenséggel működnek. Ez az önállóság nem azt jelenti, hogy teljesen elszigeteltek egymástól – éppen ellenkezőleg. A gazdaság például anyagi alapokat teremt a többi szféra számára. Az oktatás, az egészségügy vagy a kutatás nem működhetne gazdasági erőforrások nélkül.</p>
+<p>A kulcs azonban az, hogy ezek a szférák saját belső logikájuk szerint működnek. A gazdaság a hatékonyságot, a profit maximalizálását követi. A tudomány az igazság keresésére törekszik. A kultúra az értékek és a szimbólumok világában él. Ezek a különböző logikák nem keverednek össze – a pénz, mint közvetítő médium, lehetővé teszi, hogy az egyik szféra támogassa a másikat anélkül, hogy beavatkozna annak belső folyamataiba.</p>
+<p><figure class="diagram" data-diagram-index="0"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP4zJWCn48NxFSKeDSa1KaHf40K5IAIBKWoirnZ_HRPNoXfn69TRKD4XkhaOiokqa8HKjkJtlddFiuu9GsgjgVRuf54Ac6seX8Wr6giWveRwG4NFuBK2sDvWhZ5IaJkOprUmlVT69QLn1qj0rw5KaAXOBv6F-9_ZJgVnRN0qog6BcTw3pnVarvBwc2FrahvaDvfyu43Hwq6-QMjlgRZkHtxRcaIVOSp3mHFrMkWJxcAnEZ8kOK-zomF_EFrRvNmI49HyJk2Rln16Fk0BbGJ6I-xFZE0RbImUb4MZk8uP4CBLC41EIR_ZpqbAOXw6W1P1SFCeBcAckkUKgVqLBr7PH_emhULFcr1hll7Ulm40" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen viszonyban állnak egymással az állam és a piac a modern gazdaságban?<br />
+<strong>Válasz:</strong> Nem ellentétei egymásnak, hanem egymást kiegészítő, összefonódó rendszerek.  </p>
+<p><strong>Kérdés:</strong> Mit jelent a társadalmi szférák önállósága?<br />
+<strong>Válasz:</strong> A különböző társadalmi szférák saját belső logikájuk szerint működnek, viszonylagos függetlenséggel, de egymást támogatva.  </p>
+<p><strong>Kérdés:</strong> Mi a pénz szerepe a társadalmi szférák között?<br />
+<strong>Válasz:</strong> Közvetítő médiumként lehetővé teszi az egyik szféra támogatását a másik számára anélkül, hogy beavatkozna annak belső folyamataiba.  </p>
+<h4>A piaci koordináció működése és előnyei</h4>
+<p>A piaci mechanizmus egy rendkívüli koordinációs eszköz. Képes arra, hogy számos szereplő – termelők, fogyasztók, kereskedők – közötti kapcsolatokat önszerveződő módon rendezze. Ez azért lehetséges, mert a piac alapvető elemei – a döntési szabadság, a tisztességes verseny és a szereplők egyenrangúsága – konzisztens szabályozási alapelveket nyújtanak.</p>
+<p>Gondoljunk erre úgy: amikor egy fogyasztó vásárol, és egy termelő eladja, nem szükséges központi hatóság, amely megmondaná, hogy mit kell termelni vagy vásárolni. Az árak, mint információs jelek, közvetítik az igényeket és a lehetőségeket. Ez a mechanizmus hatékony, rugalmas, és nem igényel bürokratikus felügyeletet. A piaci koordináció tehát a társadalmi szférák közötti kapcsolatteremtés egyik legfontosabb eszköze.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen alapelvek teszik lehetővé a piaci koordinációt?<br />
+<strong>Válasz:</strong> Döntési szabadság, tisztességes verseny és a szereplők egyenrangúsága.  </p>
+<p><strong>Kérdés:</strong> Hogyan közvetítik az árak az információkat a piacon?<br />
+<strong>Válasz:</strong> Az árak jelekként közvetítik az igényeket és a lehetőségeket a termelők és fogyasztók között.  </p>
+<p><strong>Kérdés:</strong> Miért nem szükséges központi hatóság a piaci koordinációhoz?<br />
+<strong>Válasz:</strong> Mert a piac önszerveződő módon, az árak és verseny által hatékonyan rendezi a kapcsolatokat.  </p>
+<h4>A piac korlátai: ahol a mechanizmus megbukik</h4>
+<p>Azonban a piac nem csodamitológia. Vannak olyan kérdések és szükségletek, amelyeket a piaci mechanizmus nem képes kezelni.</p>
+<p>Először is, a piac nem foglalkozik az igazságossággal és a méltányossággal. Ha valaki szegény, a piac nem ad neki semmit – csak azoknak, akiknek van pénzük. A társadalmi egyenlőtlenségek a piac működésének természetes velejárói, de a társadalom nem fogadja el, hogy az alapvető szükségletek – élelmiszer, lakás, egészségügy – csak a gazdagok számára legyenek elérhetők.</p>
+<p>Másodszor, vannak olyan szükségletek, amelyeket a pénz nem vagy csak nagyon nehezen mér meg. A biztonság, a tiszta levegő, a közrend – ezek közjavak. Senki sem zárható ki azok fogyasztásából, és az egyik személy fogyasztása nem csökkenti a másik fogyasztási lehetőségét. A piac nem képes közjavakat előállítani, mert nincs mód arra, hogy az emberek fizetésre kényszerítsék őket. Ki fizetne a közrend fenntartásáért, ha úgyis élvezi annak előnyeit?</p>
+<p>Harmadszor, a piac nem képes kezelni az olyan helyzeteket, ahol az információ aszimmetrikus, vagy ahol a szereplők nem egyenlő erőből indulnak. A monopóliumok, a kartellek, a gyenge fogyasztók – ezek mind olyan problémák, amelyeket a tiszta piaci mechanizmus nem old meg.</p>
+<p><figure class="diagram" data-diagram-index="1"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP31IiGm48RlVOgXPultWh8W28i8Un1FNeRkR3QRQKQILDYA1n_1H-ZHWwU2Bn1yBwTTBEebWVp_F_FbNyM48NKj5zWa2L1UYpbYx5CUIy08L-9ZrrBuaUyejCHVRxEu2RBj6XK3DGczOO9oOx4fuRc09GfLTRbOeORxFCGy1DPBNOimkPP83TEY_ExEOoziyi09qodW9H44Q_QfXlmQu0AitucQXyRcCSA1k7ZvJmHEfeK9xObj7iAqqnaLh0tsIcGaJYViRHxy4Hzy1JVvip_W4pgO_gmKd3_IZE_rxPTn_GT1-xDjIodOMRmLBuzvPDkruix0QU74J4unL-ItMlut" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen társadalmi problémákat nem képes kezelni a piac?<br />
+<strong>Válasz:</strong> Az igazságosságot, méltányosságot, közjavak előállítását és az információs aszimmetriát.  </p>
+<p><strong>Kérdés:</strong> Miért nem képes a piac közjavakat előállítani?<br />
+<strong>Válasz:</strong> Mert nincs mód arra, hogy az embereket fizetésre kényszerítsék, és a közjavak fogyasztása nem kizárható.  </p>
+<p><strong>Kérdés:</strong> Milyen piaci problémák merülnek fel az információ aszimmetria miatt?<br />
+<strong>Válasz:</strong> Monopóliumok, kartellek kialakulása és a gyenge fogyasztók kiszolgáltatottsága.  </p>
+<h4>Az állam szükségessége a gazdaság szabályozásában</h4>
+<p>Éppen ezért van szükség az államra. Az állam – Max Weber meghatározása szerint – egy politikai egyesülés, amely a legfőbb hatalmat gyakorolja egy meghatározott földrajzi terület felett. Intézményrendszere a szabályok, normák és törvények létrehozásáért és működtetéséért felelős.</p>
+<p>Az állam gazdasági szerepe több szinten jelenik meg. Egyrészt jogi kereteket hoz létre: meghatározza a tulajdonjogokat, a szerződések szabályait, a verseny szabályait. Másrészt gazdaságpolitikát alakít: döntéseket hoz a kamatokról, az adózásról, a költségvetésről. Harmadszor alapvető szolgáltatásokat és infrastruktúrát hoz létre – utakat, iskolákat, kórházakat. Negyedszer védi a hátrányos helyzetűeket, és végül – de nem utolsósorban – védi a környezetet.</p>
+<p>Az állam gazdaságpolitikai céljai összhangban vannak a társadalmi igényekkel: stabilitást biztosít, növekedést serkent, versenyképességet előmozdít, és szabályozza a jövedelmeket. Ezek a célok nem mindig könnyű összeegyeztetni, de az állam feladata, hogy egyensúlyt találjon közöttük.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi Max Weber államdefiníciója?<br />
+<strong>Válasz:</strong> Az állam egy politikai egyesülés, amely a legfőbb hatalmat gyakorolja egy meghatározott földrajzi terület felett.  </p>
+<p><strong>Kérdés:</strong> Milyen fő gazdasági szerepei vannak az államnak?<br />
+<strong>Válasz:</strong> Jogi keretek létrehozása, gazdaságpolitika alakítása, alapvető szolgáltatások és infrastruktúra biztosítása, hátrányos helyzetűek védelme, környezetvédelem.  </p>
+<p><strong>Kérdés:</strong> Milyen gazdaságpolitikai célokat követ az állam?<br />
+<strong>Válasz:</strong> Stabilitás biztosítása, növekedés serkentése, versenyképesség előmozdítása, jövedelmek szabályozása.  </p>
+<h4>Az állami vállalatok szerepe</h4>
+<p>Az állam nem csak szabályozó, hanem gazdasági szereplő is. Az állami vállalatok olyan szervezetek, ahol az állam többségi tulajdonos. Ezek nem feltétlenül profitmaximalizálásra törekednek – céljuk lehet a kormányzati törekvések támogatása, közjavak előállítása, vagy társadalmi célok megvalósítása. Az állami vállalatok sikerkritériumai nem pusztán pénzügyi jellegűek, és gyakran erőteljesebb a dolgozók részvétele a döntéshozatalban.</p>
+<p>Természetesen vannak olyan állami vállalatok, amelyek pénznyelők – alacsony hatékonyságúak és veszteségesek. De ez nem feltétlenül hiba: ha egy vállalat közszolgáltatást nyújt, vagy olyan területen működik, ahol a piaci logika nem működik, akkor az alacsony profitabilitás elfogadható.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen tulajdonságokkal rendelkeznek az állami vállalatok?<br />
+<strong>Válasz:</strong> Az állam a többségi tulajdonos, nem feltétlenül profitmaximalizálásra törekednek, közjavak előállítása és társadalmi célok megvalósítása a céljuk.  </p>
+<p><strong>Kérdés:</strong> Miért lehet elfogadható az állami vállalatok alacsony profitabilitása?<br />
+<strong>Válasz:</strong> Ha közszolgáltatást nyújtanak vagy olyan területen működnek, ahol a piaci logika nem működik.  </p>
+<p><strong>Kérdés:</strong> Miben különböznek az állami vállalatok a magánvállalatoktól?<br />
+<strong>Válasz:</strong> Gyakran alacsonyabb hatékonyságúak, és sikerkritériumaik nem csak pénzügyi jellegűek, valamint a dolgozók részvétele erőteljesebb a döntéshozatalban.  </p>
+<h4>Összegzés</h4>
+<p>Az állam és a piac tehát nem ellentétes erők. A piac hatékony koordinációs mechanizmus, amely lehetővé teszi a társadalmi szférák önállóságát és együttműködését. De a piac korlátai miatt szükséges az állam: hogy biztosítsa az igazságosságot, hogy előállítsa a közjavakat, és hogy szabályozza azokat a helyzeteket, ahol a tiszta piaci mechanizmus megbukik. A modern gazdaságok sikere azon múlik, hogy ezt az egyensúlyt helyesen találják meg.</p>
+<h3>Az állam gazdasági szerepvállalásának definíciója, intézményrendszere, a vállalatokkal…</h3>
+<p>Ahhoz, hogy megértsük az állam gazdasági szerepvállalásának összetettségét, először tisztáznunk kell, mit értünk az állam alatt. Max Weber klasszikus meghatározása szerint az állam egy politikai szervezet, amely egy meghatározott földrajzi terület felett gyakorolja a legfőbb hatalmat. Ez a hatalom azonban nem csupán katonai vagy rendőri erőben nyilvánul meg – az állam gazdasági értelemben is döntő szereplő.</p>
+<p>Az állam gazdasági szerepvállalása két fő dimenzióban jelenik meg. Az egyik a hosszú távú, szerkezeti szint, amelyet az intézmények és a jogszabályok hálózata képez. A másik a rövid és közép távú, operatív szint, amelyet gazdaságpolitikának nevezünk. A gazdaságpolitika az állam közvetlen beavatkozása a gazdasági folyamatokba: döntések az adózásról, a kamatokról, a költségvetésről, vagy a munkaerőpiaci szabályozásról. Ez a kétszintű megközelítés segít megérteni, hogy az állam nem egyszerűen egy szereplő a gazdaságban, hanem az egész gazdasági játék szabályait meghatározó intézmény.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen két fő dimenzióban jelenik meg az állam gazdasági szerepvállalása?<br />
+<strong>Válasz:</strong> Hosszú távú, szerkezeti szint (intézmények és jogszabályok) és rövid-közép távú, operatív szint (gazdaságpolitika).  </p>
+<p><strong>Kérdés:</strong> Mit jelent a gazdaságpolitika az állam szerepében?<br />
+<strong>Válasz:</strong> Az állam közvetlen beavatkozását a gazdasági folyamatokba, például adózás, kamatok, költségvetés szabályozása.  </p>
+<p><strong>Kérdés:</strong> Miért fontos a kétszintű megközelítés az állam gazdasági szerepének megértéséhez?<br />
+<strong>Válasz:</strong> Mert az állam nem csak szereplő, hanem a gazdasági szabályok meghatározója is.  </p>
+<h4>Az állami intézményrendszer és a vállalatokkal való kapcsolat</h4>
+<p>Az állam gazdasági szerepe konkrétan az államigazgatás szervezeteiben és a jogszabályok rendszerében testesül meg. Ez az intézményrendszer azonban nem homogén: különböző szervek eltérő jogosítványokkal rendelkeznek a vállalatokkal való kapcsolatban. Az adóhatóság például más módon lép fel, mint a munkaügyi felügyelet vagy a versenyhivatal. Ez a differenciáltság szükséges, mert az állam gazdasági szerepe több szinten működik.</p>
+<p>Az állam vállalatszabályozó funkciója három fő szférára osztható, amelyek egymást kiegészítik. Az első a közvetlen vállalatszabályozás, amely a vállalatok működésére irányul közvetlenül: adózás, támogatások, engedélyek, vagy működési feltételek meghatározása. A második a vállalatközi kapcsolatok szabályozása, amely a vállalatok egymás közötti és külső érintettjeikkel való viszonyait rendezi – ide tartozik a versenyszabályozás, amely megakadályozza a monopóliumok kialakulását, vagy a fogyasztóvédelem. A harmadik a vállalaton belüli viszonyok szabályozása, amely a tulajdonosok, a vezetés és a munkavállalók közötti kapcsolatokat rendezi: munkaügyi szabályozás, szociális jogok, vagy a vállalati irányítás szabályai.</p>
+<p>Ez a háromszintű rendszer azt mutatja, hogy az állam nem egyszerűen külső erőként hat a vállalatokra, hanem a vállalati működés minden szintjét érinti. Ugyanakkor fontos megérteni, hogy ez a kapcsolat nem egyirányú. A vállalatok és az állam között intenzív kölcsönhatás zajlik, amelyet gyakran lobbizásnak nevezünk. A vállalatok érdekeik képviseletére törekednek, az állam pedig – ha jól működik – figyelembe veszi ezeket az érdekelltségeket, miközben a közérdeket is szem előtt tartja. Ez az interakció nem szükségszerűen negatív: az állam számára fontos, hogy megértse a vállalatok működésének valóságait, és a vállalatok számára is előnyös, ha az állami szabályozás reális és végrehajtható.</p>
+<p><figure class="diagram" data-diagram-index="2"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XP4zQWCn48LxdM9mPODz0HV1a39b8FtixbWegnyZoGjII94ont2vHIf3AdTpiSp6R20GaswaqVlUpDCkPOpvwAp2DeS82twp5jq2CC5Znapp_HEVf64nVxVkWpkWBqf5QZDwRMbM6Z0-yrWTZxv4ybsg51Vmek3AWytcRfR35XxuimwKBNb85HinAQ7oAS4IEpvFrHh8Q-fuj8NwrGtCptIzy0pqU6XJa6FeVsCHbWF5HBwiOHzqmLGpdmSUExBa_gK73mrPlbW3Wqar-FA7WJlw7lcYnKAUj4Pw9i5pq476VrLgvauULxSjy7ligESn3bDibFX3CfGGR6WQCt5NwbPw8X8fx8qkqmuD2I9BfNOIldpi5m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen három fő szférára osztható az állam vállalatszabályozó funkciója?<br />
+<strong>Válasz:</strong> Közvetlen vállalatszabályozás, vállalatközi kapcsolatok szabályozása, vállalaton belüli viszonyok szabályozása.  </p>
+<p><strong>Kérdés:</strong> Mi a lobbizás szerepe az állam és a vállalatok kapcsolatában?<br />
+<strong>Válasz:</strong> A vállalatok érdekeik képviseletére törekednek, az állam pedig figyelembe veszi ezeket az érdekeket a közérdek mellett.  </p>
+<p><strong>Kérdés:</strong> Miért nem homogén az állami intézményrendszer a vállalatok szabályozásában?<br />
+<strong>Válasz:</strong> Mert különböző szervek eltérő jogosítványokkal rendelkeznek, például adóhatóság, munkaügyi felügyelet, versenyhivatal.  </p>
+<h4>Az állami vállalatok: különleges szereplők a gazdaságban</h4>
+<p>Az állam nem csak szabályozó, hanem gazdasági szereplő is. Az állami vállalatok olyan szervezetek, ahol az állam többségi tulajdonos, és ezáltal közvetlenül irányítja azok működését. Ezek a vállalatok azonban alapvetően különböznek a magánvállalatokból, és ezt a különbséget fontos megérteni.</p>
+<p>Az állami vállalatok célja nem elsősorban a profit maximalizálása, hanem a kormányzati törekvések támogatása és közjavak előállítása. Gondoljunk például az energiaszolgáltatásra, a közlekedésre, vagy az egészségügyre – ezek olyan szektorok, ahol az állami vállalatok gyakran meghatározó szerepet játszanak. Az állami vállalatok sikerkritériumai ezért nem pusztán pénzügyi jellegűek. Egy közlekedési vállalat sikerességét nem csak az határozza meg, hogy nyereséges-e, hanem az is, hogy megfelelő szolgáltatást nyújt-e az embereknek, még akkor is, ha az gazdaságilag kevésbé rentábilis területekre is kiterjed.</p>
+<p>Azonban ez a különleges státusz azzal jár, hogy az állami vállalatok gyakran alacsonyabb hatékonysággal működnek, mint a magáncégek. Ezek az úgynevezett "pénznyelő" vállalatok veszteségesek lehetnek, és az adófizetők pénzét igényelnek. Ez nem feltétlenül hiba – ha egy vállalat közszolgáltatást nyújt, akkor az alacsonyabb profitabilitás elfogadható. De ez azt is jelenti, hogy az állami vállalatok működésének hatékonyságát folyamatosan felül kell vizsgálni, és ahol lehetséges, piaci módszereket kell alkalmazni a működés javítása érdekében.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az állami vállalatok fő célja?<br />
+<strong>Válasz:</strong> Kormányzati törekvések támogatása és közjavak előállítása, nem elsősorban profitmaximalizálás.  </p>
+<p><strong>Kérdés:</strong> Miért nevezhetők az állami vállalatok "pénznyelőnek"?<br />
+<strong>Válasz:</strong> Mert gyakran alacsony hatékonysággal működnek és veszteségesek lehetnek, az adófizetők pénzét igénylik.  </p>
+<p><strong>Kérdés:</strong> Hogyan kell kezelni az állami vállalatok hatékonyságát?<br />
+<strong>Válasz:</strong> Folyamatosan felül kell vizsgálni, és ahol lehet, piaci módszereket kell alkalmazni a működés javítására.  </p>
+<h4>Az állami szerepvállalás tendenciái: csökkenés és növekedés párhuzamosan</h4>
+<p>A modern gazdaságok fejlődésében egy érdekes paradoxon figyelhető meg: az állami szerepvállalás egyes területein csökken, míg másutt növekszik. Ez a kettős mozgás megértéséhez szükséges az elmúlt évtizedek gazdasági és technológiai változásait figyelembe venni.</p>
+<p>Az állami szerep csökkenésének fő oka a globalizáció és a technológiai fejlődés. A privatizáció, a dereguláció és a decentralizáció az elmúlt harminc évben az állami gazdasági szerepvállalás visszaszorulásához vezetett. Az informatikai forradalom különösen fontos: sok olyan bürokratikus funkcióra, amelyet korábban az állam végzett, ma már nincs szükség, vagy azokat a magánszektor hatékonyabban végzi. Emellett a globalizáció következtében a nemzeti szuverenitás csökken – az olyan nemzetközi szervezetek, mint a Világkereskedelmi Szervezet (WTO), a Nemzetközi Munkaügyi Szervezet (ILO), vagy az Egészségügyi Világszervezet (WHO), valamint a regionális szervezetek, mint az Európai Unió, olyan szabályokat hoznak, amelyek a nemzetállamok felett érvényesülnek. Ez azt jelenti, hogy az egyes országok kormányainak kevesebb szabadsága van a gazdaságpolitika alakításában.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen paradoxon figyelhető meg az állami szerepvállalás területén a modern gazdaságokban?<br />
+<strong>Válasz:</strong> Egyes területeken csökken az állami szerep, míg más területeken növekszik.  </p>
+<p><strong>Kérdés:</strong> Milyen tényezők okozzák az állami szerep csökkenését?<br />
+<strong>Válasz:</strong> Globalizáció, technológiai fejlődés, privatizáció, dereguláció, decentralizáció.  </p>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja a globalizáció a nemzeti kormányok gazdaságpolitikáját?<br />
+<strong>Válasz:</strong> Csökkenti a nemzeti szuverenitást, mert nemzetközi és regionális szervezetek szabályai érvényesülnek a nemzetállamok felett.</p>
+<p>Ugyanakkor az állami szerep más területeken erősödik. A globalizáció érdekvédelmi feladatokat ró az államokra – védelmezniük kell a hazai ipart, az exportőröket, és a munkahelyeket a nemzetközi versenytől. Emellett az olyan humán tényezők, mint az egészségügy, az oktatás, vagy a szociális ellátás, az állami szerepvállalás szükségességét erősítik. A társadalmi jólét növekedésével az infrastruktúra iránti igények is nőnek – az utak, a vasúthálózat, az internet-hálózat, vagy az energiaellátás olyan alapvető szükségletek, amelyeket az állam nem hagyhat teljesen a magánszektor kezébe. Végül, az állam szerepe nő a társadalmi létszférák közötti kapcsolatok teremtésében: az oktatás, a kutatás, a kultúra és a gazdaság közötti összeköttetések fenntartása és fejlesztése egyre inkább az állam feladata.</p>
+<p><figure class="diagram" data-diagram-index="3"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP0zJiD048LxdsAK6by1fOa4GeW2kYZ5o1uMQzThQsOtaeqeE89REfU-04L4D_Azi1qt8NJlQRutVri9o26MBganisW8Dlhf79O5I4jCDH2FdUXtheFG1juJWFrzZGn77N9o9HqWJMzX_nYznJTo3LaeoOmTjtFYCFCxCybMT33wOveryDnMMQ6zAmJ8EUs3zhBGJpRWOixSGrpjCjc_CahWQ8EU65T4lq9w0qSKFSsYy87Oqop94vi2BmUS3ropbxTSbUzYgRs7e8Dlg1qx-q-7FpjT0I_Qis2ERdggnJgJoc6efauVoPPyFZt_5m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen feladatokat ró a globalizáció az államokra az ipar és a munkahelyek védelmével kapcsolatban?<br />
+<strong>Válasz:</strong> Az államoknak védeniük kell a hazai ipart, az exportőröket és a munkahelyeket a nemzetközi versenytől.  </p>
+<p><strong>Kérdés:</strong> Milyen humán tényezők erősítik az állami szerepvállalás szükségességét?<br />
+<strong>Válasz:</strong> Az egészségügy, az oktatás és a szociális ellátás.  </p>
+<p><strong>Kérdés:</strong> Miért nem hagyhatja az állam teljesen a magánszektor kezébe az infrastruktúrát?<br />
+<strong>Válasz:</strong> Mert az utak, vasúthálózat, internet-hálózat és energiaellátás alapvető szükségletek, amelyek iránti igény a társadalmi jólét növekedésével nő.  </p>
+<hr />
+<h4>Globális hatások és új kihívások</h4>
+<p>Az állami gazdasági szerepvállalás globális szintű hatásai ma már nyilvánvalóak. Az egyik legfontosabb a szabályozási harmonizáció: az olyan nemzetközi szabványok, mint az ISO-normák, vagy az olyan szupranacionális szabályozások, mint az EU-direktívák, azt eredményezik, hogy az egyes országok gazdaságpolitikája egyre inkább összefonódik. Ez egyrészt hatékonyságot növel – az egységes szabályok megkönnyítik a nemzetközi kereskedelmet. Másrészt azonban azt jelenti, hogy az egyes nemzetállamok kevesebb autonómiával rendelkeznek a saját gazdaságpolitika alakításában.</p>
+<p>A globális pénzügyi válságok, az éghajlatváltozás, vagy a pandémiák olyan kihívások, amelyeket egyetlen állam sem képes egyedül kezelni. Ez új formájú nemzetközi együttműködésre és az állami szerepvállalás újradefiniálására kényszerít. Az állam ma már nem csak a nemzeti gazdaság szabályozója, hanem a globális gazdasági rendszer egy szereplője, amely más államokkal, nemzetközi szervezetekkel, és a magánsektorral együtt működik.</p>
+<p>Végül, az állami szerepvállalás jövője attól függ, hogy az egyes társadalmak hogyan oldják meg az alapvető feszültséget: hogyan egyensúlyozzák a piaci hatékonyságot az állami szabályozás szükségességével, a globális integrációt a nemzeti szuverenitás megőrzésével, és a gazdasági növekedést a társadalmi igazságossággal. Ez nem egyszerű feladat, de az állam gazdasági szerepvállalásának megértése elengedhetetlen ahhoz, hogy ezeket a kérdéseket értelmes módon tudjuk megvitatni.</p>
+<p><figure class="diagram" data-diagram-index="4"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP4zRiCm38LtdOB8r0xk0J8KMOAWGty0emTGOrOHBCk6f1gmjXwXH_3eeKCHe4FHZSYzIYjsaMGJoO-FvDFA1-d2MsM4t8RQmU81guY1UcDajG3f8Gyou7crfE-emKTqBNAOi3iRpADJCtWl5VMMaPB313mvtR9IZYCWH9A5BBkTEs49QzNHRmZLuOid53Ju4-gidTayoXVUigiZzHwOXOOFiUWy3KhCccFdKUEYGyDEkggsceEjfZrSDUO6rizPeHtlJ9yjzUMrE9zwghQHiP2UUgKXO4j3YRPBeuMj6N1QxGBKhvDz0FG-EffCmmQNdCdWwERevFzc-rJOc7fCQ3_nvl2HycmGMay_qn42RG7ZEB7Y5t_Y7m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen hatással van a szabályozási harmonizáció az egyes országok gazdaságpolitikájára?<br />
+<strong>Válasz:</strong> Az országok gazdaságpolitikája egyre inkább összefonódik, ami növeli a hatékonyságot, de csökkenti a nemzetállamok autonómiáját.  </p>
+<p><strong>Kérdés:</strong> Milyen globális kihívásokra nem képes egyetlen állam egyedül megoldást találni?<br />
+<strong>Válasz:</strong> A globális pénzügyi válságok, az éghajlatváltozás és a pandémiák.  </p>
+<p><strong>Kérdés:</strong> Milyen alapvető feszültségeket kell egyensúlyozni az állami szerepvállalás jövőjében?<br />
+<strong>Válasz:</strong> A piaci hatékonyság és az állami szabályozás szükségessége, a globális integráció és a nemzeti szuverenitás megőrzése, valamint a gazdasági növekedés és a társadalmi igazságosság.</p>
+<h3>Az állami gazdaságirányítás céljai, a gazdasági mechanizmus és gazdaságpolitika fogalma…</h3>
+<p>Az előző fejezetek bemutatták, hogy az állam és a piac hogyan működnek együtt, valamint hogy az állam intézményrendszere és vállalatszabályozó funkciója milyen módon érvényesül a gazdaságban. Most azonban egy mélyebb szintre kell lépnünk: meg kell értenünk, hogy az állam <em>miért</em> és <em>hogyan</em> avatkozik be a gazdaságba. Ez a kérdés vezet bennünket az állami gazdaságirányítás céljainak, a gazdasági mechanizmus és gazdaságpolitika fogalmának, valamint a konkrét politikai eszközöknek a világába.</p>
+<h4>A gazdaságirányítás célja és a gazdasági mechanizmus fogalma</h4>
+<p>Kezdjük egy alapvető megkülönböztetéssel, amely sok félreértést tisztáz. Az <strong>állami gazdaságirányítás</strong> nem azt jelenti, hogy az állam közvetlenül irányítja a gazdaság minden részletét – ez a szovjet típusú tervgazdaság modellje volt, amely végül kudarcot vallott. Ehelyett az állami gazdaságirányítás azt jelenti, hogy az állam olyan feltételeket teremt, amelyek között a gazdaság működik. Ez a feltételrendszer az úgynevezett <strong>gazdasági mechanizmus</strong>.</p>
+<p>A gazdasági mechanizmus az intézmények, szabályok, ösztönzők és információs csatornák rendszere, amely meghatározza, hogy a gazdasági szereplők – vállalatok, háztartások, egyéb szervezetek – hogyan viselkednek. Gondoljunk rá úgy, mint egy játék szabályaira: a játékosok (gazdasági szereplők) a szabályok keretein belül szabadon döntenek, de a szabályok maguk az állam által meghatározottak. A gazdasági mechanizmus lehet piaci alapú – ahol az árak és a verseny a fő koordinációs eszközök – vagy lehet centralizált – ahol az állam közvetlenül utasítja az egyes szereplőket. A legtöbb modern gazdaság vegyes: piaci alapú mechanizmussal működik, de az állam számos ponton beavatkozik.</p>
+<p>A gazdasági mechanizmus célja az erőforrások hatékony elosztása, a gazdasági növekedés biztosítása, és a társadalmi igények kielégítése. De ezek a célok nem mindig összeegyeztethetők – és éppen itt jelenik meg a <strong>gazdaságpolitika</strong> szükségessége.</p>
+<p><figure class="diagram" data-diagram-index="5"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VL4xRW8n4ErzYX4z5w28QA8aDHBzu9riB7ysyfX8QqJ14MZeNMwDb0kCSg-OXA0GBUdcypvwCtDE6DFQEuKwTH5avnpwS_E0kK6Mqff5faYlxcDlbVg6mFHkT0-pNsFmf5ymcEpN39nn9SNrQDGeiGgUfMUmD4pEKYC30rwOdQqbHHEIKf5qmj0wWicutmGs2duKfrNyAIGPifSXz6IlLukBmVLS3foJl8Ty2lv7xBcBNeesScJGZFLUGOfLMtKZNIKjguT3Lx7sDkXHIZxzH0h_1xjlUnbMN_TueqofHffJQEedFm40" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mit jelent az állami gazdaságirányítás a szovjet típusú tervgazdasággal szemben?<br />
+<strong>Válasz:</strong> Nem azt jelenti, hogy az állam közvetlenül irányítja a gazdaság minden részletét, hanem hogy olyan feltételeket teremt, amelyek között a gazdaság működik.</p>
+<p><strong>Kérdés:</strong> Mi a gazdasági mechanizmus lényege?<br />
+<strong>Válasz:</strong> Az intézmények, szabályok, ösztönzők és információs csatornák rendszere, amely meghatározza a gazdasági szereplők viselkedését.</p>
+<p><strong>Kérdés:</strong> Milyen típusai lehetnek a gazdasági mechanizmusnak?<br />
+<strong>Válasz:</strong> Piaci alapú (árak és verseny koordinálnak) és centralizált (állami utasítások alapján működő).</p>
+<h4>Gazdaságpolitika: az állam tudatos beavatkozása</h4>
+<p>A gazdaságpolitika az állam tudatos, szándékos beavatkozása a gazdasági folyamatokba, annak érdekében, hogy elérje a kitűzött céljait. Ez különbözik a gazdasági mechanizmustól: míg a mechanizmus a hosszú távú, szerkezeti szabályok rendszere, a gazdaságpolitika a rövid és közép távú, konkrét döntések sorozata. Például: a gazdasági mechanizmus azt határozza meg, hogy a vállalatok versenyezzenek egymással, és hogy az adózás rendszere hogyan működik. A gazdaságpolitika azonban azt dönti el, hogy egy adott évben mekkora legyen az adókulcs, vagy hogy milyen támogatásokat nyújtson az állam az egyes szektoroknak.</p>
+<p>A gazdaságpolitika nem egyetlen, koherens terv, hanem számos különböző politika összessége, amelyeket különböző szervek alakítanak. A jegybank a monetáris politikát, a pénzügyminisztérium a fiskális politikát, az infrastruktúra minisztérium az infrastruktúra-politikát, és így tovább. Ezek a politikák egymást befolyásolják, és ideális esetben összhangban működnek.</p>
+<p><figure class="diagram" data-diagram-index="6"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP0n3i8m40Hxl-94dpo00b61G4AYZr8SYMCPEpQodI91F2Pble3excE422XCQ6ztLhktzW5TQ6hDBbWe51mMM-nAzDIBYzKoI8KBk3A0x60D3zGxwU6Zv90aAyZsNBGdD2f_sJRIA-hrh-j8W-de8TfQ6kcxG8EJJJqnErCvzC4rAj3TOHAHaGnHm8snxAVq6_tU9HGqQ3jsPFDBqdGrNtu99rvPtLBlhJuZcpLDzFyPSSQQct9y-XC0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miben különbözik a gazdaságpolitika a gazdasági mechanizmustól?<br />
+<strong>Válasz:</strong> A gazdaságpolitika rövid és közép távú, konkrét döntések sorozata, míg a gazdasági mechanizmus hosszú távú, szerkezeti szabályok rendszere.</p>
+<p><strong>Kérdés:</strong> Mely szervek alakítják a gazdaságpolitika különböző területeit?<br />
+<strong>Válasz:</strong> A jegybank a monetáris politikát, a pénzügyminisztérium a fiskális politikát, az infrastruktúra minisztérium az infrastruktúra-politikát.</p>
+<p><strong>Kérdés:</strong> Mi a gazdaságpolitika célja?<br />
+<strong>Válasz:</strong> Az állam tudatos beavatkozása a gazdasági folyamatokba a kitűzött gazdasági célok elérése érdekében.</p>
+<h4>A makroökonómiai célok: mit akar elérni az állam?</h4>
+<p>Az állam gazdaságpolitikájának konkrét céljai a makroökonómiai szinten megfogalmazódnak. A makroökonómia az egész gazdaságot vizsgálja, nem az egyes vállalatok vagy háztartások viselkedését. Az állam makroökonómiai céljai általában négy fő kategóriába sorolhatók:</p>
+<p><strong>Gazdasági növekedés</strong>: Az állam azt szeretné, hogy a gazdaság termelése évről évre növekedjen. Ez azt jelenti, hogy több áru és szolgáltatás jöjjön létre, több munkahelyem legyen, és az emberek jövedelme nőjön. A gazdasági növekedés mérésére a bruttó hazai termék (GDP) növekedési ütemét használják. Azonban fontos megérteni, hogy a növekedés nem cél önmagában – az igazi cél az emberek jólétének javítása. Egy olyan növekedés, amely környezeti pusztítást vagy társadalmi egyenlőtlenséget okoz, nem feltétlenül kívánatos.</p>
+<p><strong>Foglalkoztatottság és munkanélküliség csökkentése</strong>: Az állam azt szeretné, hogy minél több ember legyen munkában. A munkanélküliség nem csak gazdasági probléma – az emberek számára személyes tragédia, és a társadalomra nézve is költséges. A munkanélküli emberek nem termelnek, de szociális ellátásra szorulnak. Az állam ezért olyan politikákat folytat, amelyek munkahelyeket teremtenek, vagy a munkaerőpiaci képzéseket támogatnak.</p>
+<p><strong>Árstabilitás</strong>: Az állam azt szeretné, hogy az árak ne ingadozzanak túlságosan. Az infláció – az árak általános emelkedése – alacsony szinten maradjon. Az infláció azért problematikus, mert csökkenti a pénz vásárlóerejét: ha az infláció 10 százalék, akkor a pénzed értéke egy év alatt 10 százalékkal csökken. Ez különösen a megtakarítókat és a fix jövedelmű embereket sújtja. Az állam ezért olyan politikákat folytat, amelyek az inflációt ellenőrzés alatt tartják.</p>
+<p><strong>Külső egyensúly</strong>: Az állam azt szeretné, hogy az ország nemzetközi fizetési mérlegét egyensúlyban tartsa. Ez azt jelenti, hogy az ország nem költekezhet többet a külföldön, mint amennyit ott keres. Ha egy ország folyamatosan többet importál, mint exportál, akkor külső adósságba kerül, amely hosszú távon fenntarthatatlan.</p>
+<p>Ezek a célok azonban gyakran konfliktusban vannak egymással. Például: ha az állam azt szeretné, hogy a gazdaság gyorsan növekedjen, akkor az emberek több pénzt költenek, az árak emelkednek, és az infláció nő. Fordítva: ha az állam az inflációt szeretné csökkenteni, akkor csökkenti a pénzmennyiséget, amely lassítja a gazdasági növekedést és munkahelyeket veszélyeztet. Az állam feladata, hogy ezek között az ellentétes célok között egyensúlyt találjon.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen négy fő makroökonómiai célt fogalmaz meg az állam?<br />
+<strong>Válasz:</strong> Gazdasági növekedés, foglalkoztatottság növelése és munkanélküliség csökkentése, árstabilitás, külső egyensúly.</p>
+<p><strong>Kérdés:</strong> Miért nem lehet a gazdasági növekedést önmagában célnak tekinteni?<br />
+<strong>Válasz:</strong> Mert a növekedés lehet környezeti pusztítással vagy társadalmi egyenlőtlenséggel járó, ami nem kívánatos.</p>
+<p><strong>Kérdés:</strong> Milyen konfliktusok alakulhatnak ki a makroökonómiai célok között?<br />
+<strong>Válasz:</strong> Például a gyors gazdasági növekedés inflációt okozhat, míg az infláció csökkentése lassíthatja a növekedést és növelheti a munkanélküliséget.</p>
+<h4>Az eszközcsoportok: hogyan valósítja meg az állam céljait?</h4>
+<p>Az állam három fő eszközcsoportot használ a gazdaságpolitika megvalósítására. Ezek az eszközök különböző mechanizmusokon keresztül hatnak a gazdaságra, és különböző szinteken érvényesülnek.</p>
+<p><strong>Monetáris politika</strong>: Ez a jegybank (Magyarországon a Magyar Nemzeti Bank) feladata. A monetáris politika az ország pénzmennyiségét és kamatait szabályozza. A jegybank fő eszközei a következők:</p>
+<ul>
+<li>
+<p>Az alapkamat meghatározása: Ez az a kamat, amelyen a jegybank kölcsönt ad a kereskedelmi bankoknak. Ha a jegybank megemeli az alapkamatot, akkor a kereskedelmi bankok is megemelik a hitelkamatokat, amely csökkenti a hitelfelvételt, és lassítja a gazdaságot. Fordítva: ha csökkenti az alapkamatot, akkor több hitel jöjjön létre, és a gazdaság felgyorsul.</p>
+</li>
+<li>
+<p>A kötelező tartalékráta szabályozása: A kereskedelmi bankok kötelesek egy része betétjeiknek a jegybanknál tartani. Ha a jegybank csökkenti ezt az arányt, akkor több pénz marad a bankoknál, amelyet kölcsönzésre fordíthatnak.</p>
+</li>
+<li>
+<p>Nyílt piaci műveletek: A jegybank vásárol és elad értékpapírokat. Ha vásárol, akkor pénzt juttat a gazdaságba; ha elad, akkor pénzt von ki.</p>
+</li>
+</ul>
+<p>A monetáris politika hatása közvetett: a jegybank nem közvetlenül adja a pénzt az embereknek vagy vállalatoknak, hanem a bankokon keresztül. Ez azt jelenti, hogy a hatás időben késleltetett, és nem mindig kiszámítható.</p>
+<p><strong>Fiskális politika</strong>: Ez a pénzügyminisztérium feladata. A fiskális politika az állam bevételeit és kiadásait szabályozza. Az állam főbb eszközei:</p>
+<ul>
+<li>
+<p>Adózás: Az állam különböző adókat szed: személyi jövedelemadó, társasági adó, forgalmi adó (ÁFA), és így tovább. Ha az állam csökkenti az adókat, akkor az embereknek és vállalatoknak több pénzük marad, amelyet fogyasztásra vagy beruházásra fordíthatnak. Ez felgyorsítja a gazdaságot. Fordítva: ha megemeli az adókat, akkor csökkenti a fogyasztást és a beruházásokat, amely lassítja a gazdaságot.</p>
+</li>
+<li>
+<p>Költségvetési kiadások: Az állam különböző célokra költ pénzt: oktatásra, egészségügyre, infrastruktúrára, szociális ellátásra, és így tovább. Ha az állam megemeli a kiadásait, akkor több pénz kerül a gazdaságba, amely felgyorsítja azt. Fordítva: ha csökkenti a kiadásait, akkor lassítja a gazdaságot.</p>
+</li>
+<li>
+<p>Transzferek: Az állam közvetlenül ad pénzt az embereknek – például szociális segélyek, nyugdíjak, vagy munkanélküli járulékok. Ezek a transzferek közvetlenül befolyásolják a fogyasztást.</p>
+</li>
+</ul>
+<p>A fiskális politika hatása közvetlenebb, mint a monetáris politika: az állam közvetlenül adja a pénzt a gazdaságba. Ez azt jelenti, hogy a hatás gyorsabb és kiszámíthatóbb.</p>
+<p><strong>Infrastruktúra-politika</strong>: Ez több minisztérium feladata, de különösen az infrastruktúra minisztériumé. Az infrastruktúra-politika az ország fizikai alapjait fejleszti: utakat, vasúthálózatot, kikötőket, repülőtereket, elektromos hálózatot, vízvezetékeket, és így tovább. Az infrastruktúra-beruházások hosszú távú hatásúak: egy új autópálya vagy vasútvonal évtizedekig szolgálja a gazdaságot. Az infrastruktúra-beruházások azonban drágák, és az eredmények csak hosszú idő után mutatkoznak meg.</p>
+<p>Az infrastruktúra-politika hatása összetett. Egyrészt közvetlenül növeli a gazdaságot: az építkezésekhez munkavállalókat és anyagokat kell, amely munkahelyeket teremt. Másrészt közvetetten növeli a gazdaságot: a jobb infrastruktúra csökkenti a szállítási költségeket, javítja a termelékenységet, és vonzza a beruházásokat. Azonban az infrastruktúra-beruházások nem mindig hatékonyak: egy olyan út, amelyet senki sem használ, vagy egy olyan vasútvonal, amely veszteséges, nem teremt valódi gazdasági értéket.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Melyek a monetáris politika fő eszközei?<br />
+<strong>Válasz:</strong> Alapkamat meghatározása, kötelező tartalékráta szabályozása, nyílt piaci műveletek.</p>
+<p><strong>Kérdés:</strong> Hogyan hat a fiskális politika a gazdaságra?<br />
+<strong>Válasz:</strong> Az állam bevételeinek (adózás) és kiadásainak (költségvetési kiadások, transzferek) szabályozásán keresztül, közvetlenül befolyásolja a fogyasztást és beruházásokat.</p>
+<p><strong>Kérdés:</strong> Miért fontos az infrastruktúra-politika a gazdaság szempontjából?<br />
+<strong>Válasz:</strong> Mert fejleszti az ország fizikai alapjait, csökkenti a szállítási költségeket, javítja a termelékenységet, és hosszú távon támogatja a gazdasági növekedést.</p>
+<h4>Az eszközök hatása a vállalatokra</h4>
+<p>Az állami gazdaságpolitika eszközei közvetlenül és közvetetten hatnak a vállalatokra. Ezek a hatások összetettek, és gyakran ellentmondásosak.</p>
+<p>A monetáris politika hatása a vállalatok finanszírozásán keresztül érvényesül. Ha a jegybank megemeli az alapkamatot, akkor a hitelek drágábbá válnak. Ez azt jelenti, hogy a vállalatok kevésbé hajlandók hitelt felvenni beruházásokra, és a meglévő hiteleiket drágábban kell visszafizetniük. Ez csökkenti a vállalatok nyereségét és beruházási kedvét. Fordítva: ha a jegybank csökkenti az alapkamatot, akkor a hitelek olcsóbbá válnak, és a vállalatok több beruházást végezhetnek.</p>
+<p>A fiskális politika hatása több csatornán keresztül érvényesül. Ha az állam megemeli az adókat, akkor a vállalatok nyereségét közvetlenül csökkenti (társasági adó), vagy csökkenti a fogyasztást (személyi jövedelemadó, forgalmi adó), amely csökkenti a vállalatok bevételét. Fordítva: ha az állam csökkenti az adókat, akkor a vállalatok több nyereséget tarthatnak meg, és a fogyasztás is nő. Az állam költségvetési kiadásai szintén hatnak a vállalatokra: ha az állam több pénzt költ, akkor több kereslet jöjjön létre, amely növeli a vállalatok bevételét. Azonban az állam költségvetési kiadásai gyakran egy adott szektort támogatnak (például az építőipart vagy az egészségügyet), így az egyes vállalatok eltérően érintve vannak.</p>
+<p>Az infrastruktúra-politika hatása a vállalatok termelékenységén keresztül érvényesül. A jobb infrastruktúra csökkenti a szállítási költségeket, javítja a logisztikát, és vonzza az új beruházásokat. Azonban az infrastruktúra-beruházások finanszírozása gyakran az adófizetőkre hárul, amely közvetetten a vállalatokat is terhelhet.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Hogyan befolyásolja a monetáris politika a vállalatok beruházási kedvét?<br />
+<strong>Válasz:</strong> Az alapkamat emelése drágítja a hiteleket, csökkenti a beruházási kedvet, míg a csökkentése olcsóbbá teszi a hiteleket és növeli a beruházásokat.</p>
+<p><strong>Kérdés:</strong> Milyen hatással van a fiskális politika az adókon keresztül a vállalatokra?<br />
+<strong>Válasz:</strong> Az adók emelése csökkenti a vállalatok nyereségét és a fogyasztást, az adók csökkentése pedig növeli a nyereséget és a fogyasztást.</p>
+<p><strong>Kérdés:</strong> Miért lehet ellentmondásos az infrastruktúra-politika hatása a vállalatokra?<br />
+<strong>Válasz:</strong> Mert bár javítja a termelékenységet és csökkenti a költségeket, finanszírozása az adófizetőkre hárul, ami közvetetten terhelheti a vállalatokat.</p>
+<h4>Az eszközök közötti összhang és konfliktusok</h4>
+<p>Az ideális gazdaságpolitika az, amikor a monetáris, fiskális és infrastruktúra-politika összhangban működik. Azonban ez gyakran nem történik meg. Például: a jegybank az inflációt szeretné csökkenteni, ezért megemeli az alapkamatot. Ugyanakkor a pénzügyminisztérium azt szeretné, hogy a gazdaság gyorsabban növekedjen, ezért csökkenti az adókat és megemeli a költségvetési kiadásokat. Ez az ellentétes politika azt eredményezi, hogy egyik sem éri el a célját: az infláció nem csökken, a gazdaság pedig nem gyorsul fel.</p>
+<p>Az ilyen konfliktusok gyakran politikai okokból merülnek fel. A pénzügyminisztérium a kormány része, amely választások előtt szeretné a gazdaságot felgyorsítani, hogy a szavazók jobban érezzék magukat. A jegybank azonban független, és hosszú távú stabilitásra törekszik. Ez a feszültség normális a modern demokráciákban, de az ideális az lenne, ha az intézmények között nagyobb koordináció lenne.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi történik, ha a monetáris és fiskális politika ellentétes célokat követ?<br />
+<strong>Válasz:</strong> Egyik sem éri el a célját, például az infláció nem csökken, és a gazdaság nem gyorsul fel.</p>
+<p><strong>Kérdés:</strong> Miért merülhetnek fel politikai okokból konfliktusok a gazdaságpolitikai eszközök között?<br />
+<strong>Válasz:</strong> Mert a pénzügyminisztérium a kormány részeként választások előtt gyors gazdasági növekedést akar, míg a jegybank független és hosszú távú stabilitásra törekszik.</p>
+<p><strong>Kérdés:</strong> Mi lenne az ideális megoldás az eszközök közötti konfliktusok kezelésére?<br />
+<strong>Válasz:</strong> Az intézmények közötti nagyobb koordináció és összhang megteremtése.</p>
+<h4>Összegzés</h4>
+<p>Az állami gazdaságirányítás nem a gazdaság közvetlen irányítását jelenti, hanem a gazdasági mechanizmus kialakítását és a gazdaságpolitika eszközeinek alkalmazását a kitűzött makroökonómiai célok elérése érdekében. A gazdasági mechanizmus szabályozza a gazdasági szereplők viselkedését, míg a gazdaságpolitika konkrét, tudatos beavatkozásokat jelent a gazdasági folyamatokba. Az állam fő céljai közé tartozik a gazdasági növekedés, a foglalkoztatottság növelése, az árstabilitás fenntartása és a külső egyensúly megőrzése. Ezek a célok gyakran ellentmondanak egymásnak, ezért az államnak összehangolt monetáris, fiskális és infrastruktúra-politikát kell folytatnia. Az eszközök hatása a vállalatokra közvetlen és közvetett, és a politikák közötti összhang hiánya komoly gazdasági problémákhoz vezethet.</p>
+<p>Az állami gazdaságirányítás célja a gazdaság olyan feltételeinek megteremtése, amelyek között a gazdasági szereplők hatékonyan működhetnek, és a társadalmi igények kielégíthetők. Ezt az állam a gazdasági mechanizmus meghatározásán keresztül éri el, amely hosszú távú szabályokat teremt, és a gazdaságpolitika konkrét eszközein keresztül, amely rövid és közép távú beavatkozásokat jelent. A makroökonómiai célok – növekedés, foglalkoztatottság, árstabilitás, külső egyensúly – gyakran konfliktusban vannak egymással, és az állam feladata, hogy közöttük egyensúlyt találjon. A három fő eszközcsoport – monetáris, fiskális és infrastruktúra-politika – különböző mechanizmusokon keresztül hat a gazdaságra és a vállalatokra, és ideális esetben összhangban működnek. A valóságban azonban ezek az eszközök gyakran ellentétes irányba mutatnak, amely csökkenti a gazdaságpolitika hatékonyságát. Az állam gazdaságpolitikájának sikere attól függ, hogy mennyire képes ezeket az ellentéteket kezelni, és olyan politikákat alakítani, amelyek hosszú távon fenntartható és igazságos gazdasági növekedést eredményeznek.</p>
+<p><figure class="diagram" data-diagram-index="7"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/VP8zRW8n48NxFSM8EkG84LAa_2WY5q1R3AntiUoraJsBj8vIS8GSOKkAL94eKBfHxfLP8252XChsyvitdyOUHS90JMqpqcGLyCfQh3LKc0gCt5KwSETQVYVk8fHVRw2igfNEiWNE35OA1lU_LgZLR8vEfxg90tZ902OFFiR4Mv3ofImnuPGxstgJPw_dCXRUQj86GSLaU9EKFWIDlLCI4dI47q_UwtSw6aaybHzT6J1IQ0pnDk3mU2bj9-UHSnWERs1oWIN_Wpn64pnlZ7VyKMlKCEErzUQ0-yoRfJAgu7NSO_hAeZK-4P8dwkDtEg-2lC1KIoSPy4vwuayR-q5NhNAHjxOzWJx3jIV_1qcedIS5GLTp0bzUC0BSxdPGjM911s8fhJRKnAcSbkWScfwi5jg8zaegC84yWFmQA9N50WbxwKWl8wu8hNYa1gypvGheURAHxEJdVGC0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a célja az állami gazdaságirányításnak?<br />
+<strong>Válasz:</strong> A gazdaság olyan feltételeinek megteremtése, amelyek között a gazdasági szereplők hatékonyan működhetnek, és a társadalmi igények kielégíthetők.</p>
+<p><strong>Kérdés:</strong> Milyen két fő módon éri el az állam a gazdaságirányítás céljait?<br />
+<strong>Válasz:</strong> A gazdasági mechanizmus meghatározásán keresztül (hosszú távú szabályok) és a gazdaságpolitika konkrét eszközein keresztül (rövid és közép távú beavatkozások).</p>
+<p><strong>Kérdés:</strong> Melyek a makroökonómiai célok, és milyen problémát okozhatnak?<br />
+<strong>Válasz:</strong> Növekedés, foglalkoztatottság, árstabilitás, külső egyensúly; ezek gyakran konfliktusban vannak egymással, ezért az államnak egyensúlyt kell találni közöttük.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Melyek az állam gazdaságpolitikájának három fő eszközcsoportja?<br />
+<strong>Válasz:</strong> Monetáris politika, fiskális politika és infrastruktúra-politika.</p>
+<p><strong>Kérdés:</strong> Hogyan hatnak ezek az eszközök a gazdaságra?<br />
+<strong>Válasz:</strong> Különböző mechanizmusokon keresztül hatnak a gazdaságra és a vállalatokra, ideális esetben összhangban működnek.</p>
+<p><strong>Kérdés:</strong> Mi csökkenti a gazdaságpolitika hatékonyságát a valóságban?<br />
+<strong>Válasz:</strong> Az, hogy az eszközök gyakran ellentétes irányba mutatnak, ami csökkenti a gazdaságpolitika hatékonyságát.</p>
+<h3>Az állami szerepvállalás vállalati szempontú csoportosítása: vállalatszabályozás…</h3>
+<p>Az előző fejezetek bemutatták, hogy az állam hogyan avatkozik be a gazdaságba makroökonómiai szinten – monetáris politikán, fiskális politikán és infrastruktúra-fejlesztésen keresztül. Most azonban egy mikroökonómiai szintre kell lépnünk, és azt vizsgálnunk, hogy az állam konkrétan <em>hogyan</em> szabályozza a vállalatokat. Ez a kérdés nem csupán elméleti: a vállalatok napi működésében az állami szabályozás számos ponton jelenik meg, és a vállalatok vezetésének meg kell értenie ezeket a szabályokat, hogy hatékonyan tudjanak működni.</p>
+<p>Az állam vállalatokra vonatkozó szabályozása három fő szinten működik, amelyek egymást kiegészítik. Az első szint a közvetlen vállalatszabályozás, amely a vállalat működésére irányul közvetlenül. A második szint a vállalatközi kapcsolatok szabályozása, amely a vállalatok egymás közötti és külső érintettjeikkel való viszonyait rendezi. A harmadik szint a belső vállalati viszonyok szabályozása, amely a vállalaton belüli hierarchiát, a tulajdonosok és a vezetés közötti kapcsolatokat, valamint a munkavállalók jogait érinti. Végül, ezeknek a szabályozásoknak a gyakorlati megvalósítása során a vállalatok és az állam között intenzív kölcsönhatás zajlik, amelyet lobbizásnak nevezünk.</p>
+<p><figure class="diagram" data-diagram-index="8"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/bP8n2eCm58RtdEBXxWLAATArtGfTnE6feGIZaIOLj7Je4Ne4nuvTl43mNesAs4W77SFx_Z_V2_6amgkwfPpa62LueU3e9-UOCZXL6EgQbwBIjNJWJW3yWswgWYfECoZCZ2D79N-veAFEuoWnE8C4yqWASnG9M33sz9vosRwcFWO5avN8oZ_uWn1_y0l0TNUBXEp02ZSxk4QJBF2QwPZhbglDiWRe8hfHoegPpXNMir88XsZQVanvhD-ITejDmh3j0-CZRU0emf1rNSIZMMp-r1S0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen három fő szinten szabályozza az állam a vállalatokat?<br />
+<strong>Válasz:</strong> Közvetlen vállalatszabályozás, vállalatközi kapcsolatok szabályozása, és belső vállalati viszonyok szabályozása.</p>
+<p><strong>Kérdés:</strong> Mi a lobbizás szerepe az állami szabályozásban?<br />
+<strong>Válasz:</strong> A lobbizás az érdekek képviselete és az állam közötti kölcsönhatás, amely során a vállalatok megpróbálják befolyásolni az állami döntéshozókat.</p>
+<p><strong>Kérdés:</strong> Miért fontos a vállalatok vezetése számára az állami szabályozás megértése?<br />
+<strong>Válasz:</strong> Mert a szabályozás számos ponton jelenik meg a vállalatok napi működésében, és a vezetésnek ezek ismeretében kell hatékonyan működtetnie a vállalatot.</p>
+<hr />
+<h4>Közvetlen vállalatszabályozás: az állam és az egyes vállalat kapcsolata</h4>
+<p>A közvetlen vállalatszabályozás azt jelenti, hogy az állam közvetlenül a vállalat működésére vonatkozó szabályokat hoz. Ez a szabályozás számos formában jelenik meg, és az állam különböző szervei végzik.</p>
+<p>Az adózás az egyik legfontosabb közvetlen szabályozási eszköz. Az állam meghatározza, hogy a vállalatok mekkora adót kell fizetniük nyereségükből (társasági adó), mekkora járulékot kell fizetniük a munkavállalók után, és milyen egyéb adók és díjak vonatkoznak rájuk. Az adózás nem csupán pénzügyi kérdés – az adórendszer szerkezete ösztönzőket teremt. Például: ha az állam csökkenti a kutatás-fejlesztésre fordított költségek adóját, akkor a vállalatok több innovációra fordítanak pénzt. Fordítva: ha az állam magas adót szab ki a környezetszennyezésre, akkor a vállalatok környezetbarátabb technológiákat fognak alkalmazni.</p>
+<p>Az engedélyezés és a licencelés szintén fontos szabályozási eszközök. Számos vállalati tevékenység csak az állam engedélyével végezhető. Például: egy gyógyszergyár nem kezdheti meg a termelést anélkül, hogy az egészségügyi hatóság engedélyezné a gyógyszereket. Egy bank nem nyithat fiókot anélkül, hogy a pénzügyi felügyelet engedélyezné. Ezek az engedélyek biztosítják, hogy a vállalatok megfelelnek az állami szabványoknak, és hogy a fogyasztók védelme megvalósul.</p>
+<p>A támogatások és szubvenciók szintén a közvetlen szabályozás részei. Az állam bizonyos szektorokat vagy vállalatokat támogathat – például az agráriumot, az energiasektort, vagy a kis- és középvállalkozásokat. Ezek a támogatások ösztönzőként működnek: a vállalatok arra törekednek, hogy olyan tevékenységeket végezzenek, amelyeket az állam támogat. Azonban a támogatások gyakran torzítják a piaci versenyét, és olyan vállalatokat tartanak életben, amelyek valójában nem lennének versenyképesek.</p>
+<p>A működési feltételek szabályozása szintén ide tartozik. Az állam meghatározza, hogy a vállalatok milyen feltételek mellett működhetnek: milyen munkaidőt kell tartaniuk, milyen biztonsági előírásokat kell követniük, milyen környezetvédelmi szabályokat kell betartaniuk, és így tovább. Ezek a szabályok gyakran költségesek a vállalatok számára, de szükségesek a munkavállalók és a fogyasztók védelme, valamint a környezet megóvása érdekében.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen adókat szabhat ki az állam a vállalatokra?<br />
+<strong>Válasz:</strong> Társasági adót, munkavállalói járulékokat, valamint egyéb adókat és díjakat.</p>
+<p><strong>Kérdés:</strong> Mi a szerepe az engedélyezésnek és licencelésnek a vállalatszabályozásban?<br />
+<strong>Válasz:</strong> Biztosítja, hogy a vállalatok megfeleljenek az állami szabványoknak és a fogyasztók védelme megvalósuljon.</p>
+<p><strong>Kérdés:</strong> Milyen hatással lehetnek a támogatások a piaci versenyre?<br />
+<strong>Válasz:</strong> Torzíthatják a versenyt, és életben tarthatnak versenyképtelen vállalatokat.</p>
+<hr />
+<h4>Vállalatközi kapcsolatok szabályozása: verseny, fogyasztóvédelem és etika</h4>
+<p>A második szint a vállalatközi kapcsolatok szabályozása. Ez azt jelenti, hogy az állam nem csak az egyes vállalatokat szabályozza, hanem azt is, hogy a vállalatok hogyan viselkednek egymás felé és a fogyasztók felé.</p>
+<p>A versenyszabályozás az egyik legfontosabb elem. Az állam célja, hogy a vállalatok között tisztességes verseny legyen, és hogy ne alakuljanak ki monopóliumok vagy kartellek. A versenyhivatal feladata, hogy felügyelje a piaci versenyét, és hogy megakadályozza az olyan magatartásokat, amelyek a versenyét torzítják. Például: ha két nagy vállalat összeolvadna, és az összeolvadás után egyetlen vállalat lenne a piacon, amely diktálhatná az árakat, akkor a versenyhivatal megakadályozhatja az összeolvadást. Vagy: ha egy vállalat olyan alacsony árat szabna meg, amely a versenytársait tönkreteszi, majd utána megemeli az árakat, akkor a versenyhivatal büntetést szabhat ki.</p>
+<p>A fogyasztóvédelem szintén fontos. Az állam meghatározza, hogy a vállalatok milyen információt kell adniuk a fogyasztóknak a termékekről, milyen minőségi szabványokat kell betartaniuk, és milyen jogai vannak a fogyasztóknak, ha a termék hibás. Például: a vállalatok kötelesek feltüntetni a termék összetételét, az allergéneket, és a lejárati időt. Ha a termék hibás, akkor a fogyasztónak joga van a visszaküldésre vagy a pénz visszafizetésére.</p>
+<p>Az etikai szabályozás egyre fontosabbá válik. Az állam olyan szabályokat hoz, amelyek megakadályozzák az etikátlan üzleti gyakorlatokat. Például: a vállalatok nem tehetnek megtévesztő reklámot, nem használhatnak gyermekeket a reklámozásban, és nem tehetnek olyan ígéreteket, amelyeket nem tudnak teljesíteni. Az olyan szektorok, mint a pénzügyi szolgáltatások vagy az egészségügy, különösen szigorú etikai szabályok alá esnek.</p>
+<p><figure class="diagram" data-diagram-index="9"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/JOyz3e9048NxFSN46YvWOMWazXhw0KVSx5-oEvh0RRQafhNRYxcW6Bj9llU-bwa2e-U7qG8xTXvs3Vb0ThZB9pBg7M20vhJ1slK3Xf7Jl8BwLqfHQzJ8dxmG3PJb8HTX3ryXQKsM0XZiSPbCCOZCrrXEdKTiisHmOmO5jEbbcJXDONFLENGXRzAaGDgRorViP9fL0PwKJj7ywuui5Ke8crL1IyigBhieAhBN_FCR" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a versenyhivatal feladata?<br />
+<strong>Válasz:</strong> Felügyeli a piaci versenyt és megakadályozza a versenyt torzító magatartásokat.</p>
+<p><strong>Kérdés:</strong> Milyen információkat kell a vállalatoknak megadniuk a fogyasztóknak?<br />
+<strong>Válasz:</strong> A termék összetételét, allergéneket, lejárati időt és egyéb minőségi adatokat.</p>
+<p><strong>Kérdés:</strong> Milyen etikai szabályokat kell betartaniuk a vállalatoknak?<br />
+<strong>Válasz:</strong> Nem tehetnek megtévesztő reklámot, nem használhatnak gyermekeket reklámozásban, és nem tehetnek teljesíthetetlen ígéreteket.</p>
+<hr />
+<h4>Belső vállalati viszonyok szabályozása: munkavállalók, tulajdonosok, vezetés</h4>
+<p>A harmadik szint a belső vállalati viszonyok szabályozása. Ez azt jelenti, hogy az állam nem csak a vállalat külső viselkedésére vonatkozó szabályokat hoz, hanem azt is, hogy a vállalaton belül hogyan működnek a dolgok.</p>
+<p>A munkaügyi szabályozás az egyik legfontosabb elem. Az állam meghatározza, hogy a munkavállalók milyen jogokkal rendelkeznek: milyen minimális bér jár nekik, milyen hosszú lehet a munkaidő, milyen pihenőnapok járnak nekik, milyen biztonsági feltételek között kell dolgozniuk, és így tovább. Az állam azt is szabályozza, hogy a munkavállalók milyen szociális jogokkal rendelkeznek: egészségügyi ellátás, munkanélküli járulék, nyugdíj, és így tovább. Ezek a szabályok a munkavállalók védelmét szolgálják, de a vállalatok számára költségeket jelentenek.</p>
+<p>A szociális partnerizmus az a rendszer, amelyben az állam, a munkavállalók és a munkáltatók közösen döntenek a munkaügyi kérdésekről. Ez a rendszer lehetővé teszi, hogy a munkavállalók szervezetei (szakszervezetek) és a munkáltatók szervezetei (munkaadó-szövetségek) közösen alakítsák a munkaügyi szabályokat. Ez az együttműködés csökkenti a konfliktusokat és biztosítja, hogy a szabályok reálisak és végrehajthatók.</p>
+<p>A vállalati irányítás szabályai azt határozzák meg, hogy a vállalat tulajdonosai, a vezetés és a felügyelőbizottság hogyan működnek együtt. Az állam meghatározza, hogy a vállalatok milyen szerkezettel kell rendelkezzenek, milyen jogai vannak a részvényeseknek, és milyen felelősséggel tartozik a vezetés. Ezek a szabályok biztosítják, hogy a vállalatok átláthatóan működnek, és hogy a tulajdonosok ellenőrizni tudják a vezetést.</p>
+<p>Az olyan kérdések, mint a nemek közötti egyenlőség, a fogyatékkal élők foglalkoztatása, vagy az etikai üzleti gyakorlatok, szintén a belső vállalati viszonyok szabályozásának részei. Az állam meghatározza, hogy a vállalatok nem diszkriminálhatnak az alkalmazottak között, és hogy bizonyos csoportok számára pozitív diszkriminációs intézkedéseket kell hozniuk.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen jogokat szabályoz az állam a munkavállalók számára?<br />
+<strong>Válasz:</strong> Minimális bér, munkaidő, pihenőnapok, biztonsági feltételek, egészségügyi ellátás, munkanélküli járulék, nyugdíj.</p>
+<p><strong>Kérdés:</strong> Mi a szociális partnerizmus lényege?<br />
+<strong>Válasz:</strong> Az állam, munkavállalók és munkáltatók közös döntéshozatala a munkaügyi kérdésekben, amely csökkenti a konfliktusokat.</p>
+<p><strong>Kérdés:</strong> Milyen belső vállalati szabályokat határoz meg az állam a vállalati irányításban?<br />
+<strong>Válasz:</strong> A vállalat szerkezetét, részvényesi jogokat, vezetés felelősségét és átláthatóságát.</p>
+<hr />
+<h4>A lobbizás: az érdekek képviselete és az állam közötti kölcsönhatás</h4>
+<p>Az eddig tárgyalt szabályozások azonban nem egyoldalúak. A vállalatok nem passzívan fogadják az állami szabályokat – aktívan próbálnak azokat befolyásolni. Ez a folyamat a lobbizás.</p>
+<p>A lobbizás az érdekek képviseletének egy formája. A vállalatok és az iparágak képviselői megpróbálnak az állami döntéshozókkal (politikusokkal, közigazgatási szervekkel) kapcsolatot teremteni, és megpróbálnak rábeszélni őket olyan döntésekre, amelyek az adott vállalat vagy iparág érdekeit szolgálják. Például: az autóipar lobbijai megpróbálnak az állami döntéshozókat arra rábeszélni, hogy ne vezessenek be olyan szigorú emissziós szabályokat, amelyek a termelési költségeket megemelné.</p>
+<p>A lobbizás nem feltétlenül negatív. Valójában a lobbizás egy fontos része a demokráciának: az érdekek képviselői információt nyújtanak az állami döntéshozóknak, amely segít nekik jobb döntéseket hozni. Az autóipar lobbijai például értékes információt adhatnak az emissziós szabályok gazdasági hatásairól, amely segít az állami döntéshozóknak olyan szabályokat hozni, amelyek egyensúlyban vannak a környezetvédelem és a gazdasági hatékonyság között.</p>
+<p>Azonban a lobbizás veszélyei is vannak. Ha a lobbizás túl erős, akkor az állam az iparág érdekeit helyezi előtérbe a közérdek helyett. Ez azt eredményezi, hogy az olyan szabályok, amelyeket az iparág nem szeretne, nem kerülnek bevezetésre, még akkor sem, ha azok a közérdeket szolgálnák. Például: ha a dohányipar lobbijai sikeresen megakadályozzák a szigorúbb dohányzás-ellenes szabályok bevezetését, akkor az emberek egészségét sértik.</p>
+<p>Az etikus lobbizás alapelvei a következők. Először is, az átláthatóság: a lobbinak nyilvánosan kell történnie, és az embereknek tudniuk kell, hogy mely szervezetek milyen érdekeit képviselik. Másodszor, az egyenlőség: minden érdeknek egyenlő lehetőséget kell adni a képviseletére, nem csak a gazdag és erős szervezeteknek. Harmadszor, az etika: a lobbinak nem szabad korrupciót vagy megtévesztést alkalmaznia. Negyedszor, a közérdek: a lobbizásnak figyelembe kell vennie a közérdeket, nem csak az adott szervezet érdekeit.</p>
+<p>Az állam feladata, hogy a lobbizást szabályozza, és hogy biztosítsa, hogy az etikus és átlátható. Sok ország bevezette a lobbiregisztrációs rendszereket, amelyekben a lobbiaknak regisztrálniuk kell magukat, és nyilvánosságra kell hozniuk, hogy milyen szervezeteket képviselnek és mekkora költségvetésük van. Az Európai Unió például olyan szabályokat hozott, amelyek megkövetelik a lobbiaknak, hogy regisztrálják magukat, és hogy nyilvánosságra hozzák a finanszírozásukat.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi a lobbizás célja?<br />
+<strong>Válasz:</strong> Az állami döntéshozók befolyásolása a vállalat vagy iparág érdekeinek szolgálatában.</p>
+<p><strong>Kérdés:</strong> Milyen alapelveknek kell megfelelnie az etikus lobbizásnak?<br />
+<strong>Válasz:</strong> Átláthatóság, egyenlőség, etika és a közérdek figyelembevétele.</p>
+<p><strong>Kérdés:</strong> Mi a lobbizás veszélye?<br />
+<strong>Válasz:</strong> Ha túl erős, az állam az iparág érdekeit helyezi előtérbe a közérdek helyett, ami káros lehet a társadalomra.</p>
+<hr />
+<h4>Az állami szerepvállalás vállalati szempontú csoportosítása: egy integrált kép</h4>
+<p>Az eddig tárgyalt három szint – közvetlen vállalatszabályozás, vállalatközi kapcsolatok szabályozása, és belső vállalati viszonyok szabályozása – nem függetlenek egymástól. Valójában egy integrált rendszert alkotnak, amely a vállalatok működésének minden aspektusát érinti.</p>
+<p>Gondoljunk egy konkrét példára: egy gyógyszergyár. Az állam közvetlen szabályozása azt határozza meg, hogy a gyár milyen adót kell fizetnie, és hogy milyen engedélyekre van szüksége a gyógyszerek előállításához. Az állam vállalatközi kapcsolatok szabályozása azt határozza meg, hogy a gyár hogyan versenyezhet más gyógyszergyárakkal, és hogy milyen információt kell adnia a fogyasztóknak a gyógyszerekről. Az állam belső vállalati viszonyok szabályozása azt határozza meg, hogy a gyár milyen béreket kell fizetnie a munkavállalóinak, és hogy milyen biztonsági feltételek között kell dolgozniuk. Végül, a gyógyszergyár lobbijai megpróbálnak az állami döntéshozókat arra rábeszélni, hogy ne vezessenek be olyan szigorú szabályokat, amelyek a termelési költségeket megemelné.</p>
+<p>Ez az integrált rendszer célja, hogy biztosítsa, hogy a vállalatok hatékonyan működnek, de hogy közben betartják az olyan alapvető értékeket, mint az igazságosság, a fogyasztóvédelem, a munkavállalók védelme, és a környezetvédelem. Az ideális esetben az állam olyan szabályokat hoz, amelyek egyensúlyban vannak ezek között az értékek között, és amelyek hosszú távon fenntartható gazdasági növekedést eredményeznek.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen három szintből áll az állami vállalatszabályozás integrált rendszere?<br />
+<strong>Válasz:</strong> Közvetlen vállalatszabályozás, vállalatközi kapcsolatok szabályozása, belső vállalati viszonyok szabályozása.</p>
+<p><strong>Kérdés:</strong> Hogyan jelenik meg az integrált szabályozás egy gyógyszergyár esetében?<br />
+<strong>Válasz:</strong> Az állam szabályozza az adókat és engedélyeket, a versenyt és fogyasztói tájékoztatást, a munkavállalói béreket és biztonsági feltételeket, valamint a lobbi befolyásolja a szabályozásokat.</p>
+<p><strong>Kérdés:</strong> Mi az integrált szabályozás célja?<br />
+<strong>Válasz:</strong> Biztosítani a vállalatok hatékony működését, miközben betartják az igazságosság, fogyasztóvédelem, munkavállalói védelem és környezetvédelem alapvető értékeit.</p>
+<p>Azonban a valóságban ez az egyensúly gyakran nehéz. Az erős lobbiaknak gyakran sikerül az állami döntéshozókat arra rábeszélni, hogy olyan szabályokat hozzanak, amelyek az adott szervezet érdekeit szolgálják, még akkor is, ha azok a közérdeket sértik. Az állam feladata, hogy ezt az egyensúlyt megőrizze, és hogy biztosítsa, hogy az állami szabályozás valóban a közérdeket szolgálja, nem pedig az erős érdekek érdekeit.</p>
+<p><figure class="diagram" data-diagram-index="10"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RP0z3i8m38NtdC8Nw0KOKDcGG2mS0Baa_L7IHah2a6mSfMDdf0wilXXkLHKXkldPx_EpdFk0BZnQ8_0Uh8EpBOfcgUbf3BRDJTBO1HfyRHEzbjc9naI3aqeBCJEGxRS1sC4bsfPwNqNKrXcknBQJLrmJ5jIRoBhtZAvQ0nfj0tTH_9eonhxdC7F4oGO8Ukqw9JeR5BYcgWFOyY_da80btmIbCYWn8602LKNLUNgR2Asgfa_D-Rdg9B_i0m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Miért nehéz az egyensúly megtartása az állami szabályozásban?<br />
+<strong>Válasz:</strong> Mert az erős lobbiak gyakran rá tudják venni az állami döntéshozókat, hogy az ő érdekeiket szolgáló szabályokat hozzanak, még ha azok a közérdeket sértik is.</p>
+<p><strong>Kérdés:</strong> Mi az állam feladata az állami szabályozásban?<br />
+<strong>Válasz:</strong> Az állam feladata, hogy megőrizze az egyensúlyt és biztosítsa, hogy a szabályozás a közérdeket szolgálja, ne pedig az erős érdekeket.</p>
+<p><strong>Kérdés:</strong> Milyen hatással lehetnek az erős lobbiak az állami döntéshozókra?<br />
+<strong>Válasz:</strong> Az erős lobbiak nyomást gyakorolhatnak az állami döntéshozókra, hogy olyan szabályokat hozzanak, amelyek az ő érdekeiket szolgálják.</p>
+<h3>Az állami vállalatok jellemzői, céljai, működési sajátosságai, hatékonysági kérdések…</h3>
+<p>Az előző fejezetek bemutatták, hogy az állam hogyan avatkozik be a gazdaságba szabályozáson és gazdaságpolitikán keresztül. Most azonban egy specifikus és fontos kérdésre kell fókuszálnunk: mi történik akkor, amikor az állam nem csak szabályozó, hanem közvetlenül gazdasági szereplő is? Ez az állami vállalatok világába vezet bennünket – olyan szervezetekbe, amelyek az állam tulajdonában vannak, és amelyek a modern gazdaságok működésében központi szerepet játszanak.</p>
+<p>Az állami vállalatok megértése azért fontos, mert ezek az intézmények a közszolgáltatások nagy részét nyújtják, és gyakran olyan szektorokban működnek, ahol a magánvállalatok nem vagy nem megfelelően működnének. Ugyanakkor az állami vállalatok működésének hatékonysága, az azokra fordított állami támogatások nagysága, és az elmúlt évtizedek privatizációs tapasztalatai olyan kérdések, amelyek a gazdaságpolitika középpontjában állnak. Ez a fejezet ezeket a kérdéseket járja körül, és megpróbál egy átfogó képet adni az állami vállalatok szerepéről a modern gazdaságban.</p>
+<h4>Az állami vállalat fogalma és alapvető jellemzői</h4>
+<p>Kezdjük egy egyszerű, de fontos definícióval. Az <strong>állami vállalat</strong> olyan gazdasági szervezet, ahol az állam – vagy annak meghatározott intézménye – többségi tulajdonnal rendelkezik. Ez azt jelenti, hogy az állam több mint 50 százalékban tulajdonosa a vállalatnak, és ezáltal döntő befolyást gyakorol annak működésére.</p>
+<p>Ez a tulajdonosi szerkezet azonban alapvetően különbözik a magánvállalatok tulajdonosi szerkezetétől. Egy magánvállalatnál a tulajdonos egy konkrét személy vagy egy csoport, akiknek személyes érdekei vannak a vállalat nyereségességében. Egy állami vállalatnál azonban a tulajdonos az állam – amely nem konkrét személy, hanem egy intézmény. Ez a különbség sokkal mélyebb, mint amennyire első pillantásra tűnik. Az állam tulajdonosként nem a profit maximalizálására törekszik, hanem a közérdek megvalósítására. Ez azt jelenti, hogy az állami vállalatok célja nem feltétlenül a lehető legnagyobb nyereség elérése, hanem a közszolgáltatások nyújtása, a társadalmi igények kielégítése, vagy a kormányzati politika megvalósítása.</p>
+<p>Az állami vállalatok másik jellemzője az, hogy <strong>sikerkritériumaik nem pusztán pénzügyi jellegűek</strong>. Míg egy magánvállalat sikerességét elsősorban a nyereségességével mérjük, egy állami vállalat sikerességét más tényezők is befolyásolják. Például: egy közlekedési vállalat sikerességét nem csak az határozza meg, hogy nyereséges-e, hanem az is, hogy megfelelő szolgáltatást nyújt-e az embereknek, még akkor is, ha az gazdaságilag kevésbé rentábilis területekre is kiterjed. Egy energiaszolgáltató vállalat sikerességét befolyásolja az is, hogy milyen mértékben használ megújuló energiaforrásokat, és hogy milyen mértékben csökkenti a szén-dioxid-kibocsátást. Ez azt jelenti, hogy az állami vállalatok működésének értékelése összetettebb, mint a magánvállalatok értékelése.</p>
+<p>Az állami vállalatok harmadik jellemzője az <strong>erőteljesebb dolgozói részvétel az irányításban</strong>. Sok állami vállalatnál a munkavállalók képviselői részt vesznek a vállalat irányítási testületeiben, és befolyást gyakorolnak a vállalat stratégiai döntéseire. Ez az ún. szociális partnerizmus az állami vállalatok működésének egy fontos aspektusa, amely a magánvállalatokra nem jellemző olyan mértékben.</p>
+<p>Végül, az állami vállalatok működésének <strong>politikai nyilvánossága</strong> is jellemző. Az állami vállalatok éves beszámolói nyilvánosak, és az azok működésével kapcsolatos döntések a széles politikai nyilvánosság előtt zajlanak. Ez az átláthatóság szükséges, mert az adófizetők pénzét használják fel, és a közérdek megkívánja, hogy az emberek tudjanak az állami vállalatok működéséről.</p>
+<p><figure class="diagram" data-diagram-index="11"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/NP0zZi9038NxdCAYHLo00b7GqAFjdH-Dp9WCYWSaPaMnHqcPWWg92_XYc43OG3CQFJ-_p_PI8ZRniEDiZuL7Ly54_vXnHt3KrZwCSGA_6K31A0BFOYy0JEE1SLk6EWZ1DhZWJJw_lJz3m63tUakI0ZihH8pQoYj6sqQmH3PgeHttEQRl0rCaZmJrYTZcCP1ewpueAyiBIQz-e3JQIJfg5oi6J42DzPtqyi3bMFUzzhmMcSqMepddiD5RdejsZc1Opip_Z6__UfHEC49dvsnPrQLTzWu0" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az állami vállalat definíciója?<br />
+<strong>Válasz:</strong> Olyan gazdasági szervezet, ahol az állam többségi tulajdonnal rendelkezik, azaz több mint 50%-ban tulajdonos.  </p>
+<p><strong>Kérdés:</strong> Miben különbözik az állami vállalat tulajdonosi szerkezete a magánvállalatétól?<br />
+<strong>Válasz:</strong> Az állami vállalatnál a tulajdonos az állam, amely nem személy, hanem intézmény, és nem a profit maximalizálása a cél, hanem a közérdek megvalósítása.  </p>
+<p><strong>Kérdés:</strong> Milyen sikerkritériumok jellemzik az állami vállalatokat?<br />
+<strong>Válasz:</strong> Nem csak pénzügyiak, hanem társadalmi, környezeti és szolgáltatási szempontok is, például szolgáltatás minősége vagy környezetvédelmi célok.  </p>
+<hr />
+<h4>Az állami vállalatok alapítási céljai</h4>
+<p>Az állam miért alapít vállalatokat? Ez a kérdés központi fontosságú az állami vállalatok megértéséhez. Az állam nem véletlenül alapít vállalatokat – mindig vannak konkrét okok, amelyek ezt indokolják.</p>
+<p>Az első és talán legfontosabb ok a <strong>kormányzati törekvések támogatása</strong>. Az állam olyan célokat követhet, amelyeket a magánvállalatok nem vagy nem megfelelően valósítanának meg. Például: a fejlesztéspolitikai célok – egy elmaradott régió fejlesztése – gyakran megkívánnak olyan beruházásokat, amelyek nem nyereségesek, de társadalmilag szükségesek. Hasonlóan, a foglalkoztatáspolitikai célok – munkahelyteremtés egy adott régióban – szintén indokolhatnak állami vállalatalapítást. Az állam azt mondhatja: "Ebben a régióban magas a munkanélküliség, és a magánvállalatok nem akarnak ide beruházni. Ezért mi alapítunk egy állami vállalatot, amely munkahelyeket teremt."</p>
+<p>A második ok a <strong>közjavak mérsékelt árú előállítása</strong>. A közjavak – mint az elektromosság, a víz, a közlekedés, vagy az egészségügy – olyan szükségletek, amelyeket az összes embernek szüksége van, függetlenül a jövedelmétől. A magánvállalatok azonban nem szeretik a közjavakat előállítani, mert azok nem nyereségesek – az emberek nem tudnak olyan magas árat fizetni, amely a magánvállalat profitvágyát kielégítené. Az állam ezért alapít állami vállalatokat, amelyek ezeket a közjavakat mérsékelt áron nyújtják.</p>
+<p>A harmadik ok az <strong>externáliák hatékony kezelése</strong>. Az externáliák olyan költségek vagy hasznok, amelyek a piaci tranzakciók során nem jelennek meg. Például: egy gyár szennyezi a levegőt, amely az emberek egészségét károsítja, de ezt a költséget nem a gyár fizeti meg, hanem a társadalom. Az állam alapíthat olyan vállalatokat, amelyek az externáliákat kezelik – például olyan vállalatokat, amelyek a szennyezést csökkentik, vagy amely a környezetet védi.</p>
+<p>A negyedik ok az <strong>példamutatás és a társadalmi légkör teremtése</strong>. Az állam alapíthat olyan vállalatokat, amelyek magas béreket fizetnek, vagy amelyek jó munkakörülményeket biztosítanak, annak érdekében, hogy a magánvállalatok is követjék ezt a példát. Ez az ún. "szociális piaci gazdaság" koncepciójához kapcsolódik, amely azt feltételezi, hogy az állam aktívan alakíthatja a gazdaság társadalmi normáit.</p>
+<p>Az ötödik ok a <strong>versenytárs teremtése monopóliumok letörésére</strong>. Ha egy magánvállalat monopóliumot gyakorol egy szektorban, és magas árakat szab meg, az állam alapíthat egy állami vállalatot, amely versenyez a monopóliummal, és ezáltal csökkenti az árakat. Ez a stratégia azonban kockázatos, mert az állami vállalat gyakran nem képes versenyezni a magánvállalat hatékonyságával.</p>
+<p><figure class="diagram" data-diagram-index="12"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/RL2zJWCn3Dxp55Pd-WAjXCh0nCB4RjrPfn0dgH9VHGynz17w21blO4Bgm6hnNkHo0mkJBN-VlXyVic2IqRF1Jc82lJ2ZDuawmJ0mmMQzM3XfgGkZRE3T0EoUOl9Qmdb2iT3fpD61QF5nm3eoxXj9RzChdj21rpbbdHsnW9Qatq3ySrqqzVEF__Wcb4AzMYqE74t4EcTgs7FrwD6FqlJl5hEKiKUkuIfhS7fBZVX2ALCuDnog7dbPHC3748_wnNRqrPmfxCs7MUl1Tdl_RzKTF30UruWMeelE72ZqzM6_" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az egyik legfontosabb ok, amiért az állam állami vállalatokat alapít?<br />
+<strong>Válasz:</strong> A kormányzati törekvések támogatása, például társadalmilag szükséges beruházások vagy munkahelyteremtés.  </p>
+<p><strong>Kérdés:</strong> Miért alapít az állam állami vállalatokat a közjavak előállítására?<br />
+<strong>Válasz:</strong> Mert a közjavak nem nyereségesek a magánvállalatok számára, és az állam mérsékelt áron szeretné biztosítani ezeket a szolgáltatásokat.  </p>
+<p><strong>Kérdés:</strong> Hogyan segíthet az állami vállalat a monopóliumok elleni versenyben?<br />
+<strong>Válasz:</strong> Az állam alapíthat állami vállalatot, amely versenyez a monopóliummal, így csökkentve az árakat.  </p>
+<hr />
+<h4>Az állami vállalatok hatékonysági kérdései</h4>
+<p>Az egyik legfontosabb kérdés az állami vállalatok hatékonyságáról szól. Az empirikus kutatások és a gyakorlati tapasztalatok azt mutatják, hogy az <strong>állami vállalatok rendszerint kisebb hatékonysággal és alacsonyabb jövedelmezőséggel működnek, mint a magáncégek</strong>. Ez egy általános jelenség, amely számos országban megfigyelhető.</p>
+<p>Miért van ez így? Több oka is van. Először is, az állami vállalatok gyakran olyan szektorokban működnek, ahol a nyereséges működés nehéz vagy lehetetlen. Például: egy közlekedési vállalat, amely olyan vidéki területekre is közlekedik, ahol kevés az utazó, nem lehet nyereséges. Egy szociális ellátást nyújtó vállalat nem lehet nyereséges, mert a szolgáltatás célja az emberek jólétének javítása, nem a profit. Ez azt jelenti, hogy sok állami vállalat <strong>kedvezőtlen adottságok mellett jön létre, ahol a nyereséges működés nem lehetséges</strong>.</p>
+<p>Másodszor, az állami vállalatok gyakran politikai nyomás alatt működnek. A politikusok azt szeretnék, hogy az állami vállalatok alacsony árakat szabjanak meg, még akkor is, ha az veszteséges. Ez azért van, mert az alacsony árak népszerűek a szavazók körében, és a politikusok szeretnék, hogy az emberek jól érezzék magukat. Ez azonban azt eredményezi, hogy az állami vállalatok veszteségesek, és az adófizetők pénzét igényelnek.</p>
+<p>Harmadszor, az állami vállalatok gyakran nem rendelkeznek a magánvállalatok által motivált vezetéssel. A magánvállalatok vezetői személyesen érdekeltek a vállalat nyereségességében – gyakran részvénytulajdonosok, vagy a nyereségből jutalmat kapnak. Az állami vállalatok vezetői azonban nem rendelkeznek ezzel a személyes motivációval. Ez azt eredményeti, hogy az állami vállalatok vezetése gyakran kevésbé hatékony, és kevésbé innovatív.</p>
+<p>Azonban fontos megjegyezni, hogy az alacsonyabb hatékonyság nem feltétlenül hiba. Ha egy vállalat közszolgáltatást nyújt, akkor az alacsonyabb profitabilitás elfogadható. Az igazi kérdés az, hogy az állami vállalatok működésének hatékonyságát folyamatosan felül kell vizsgálni, és ahol lehetséges, piaci módszereket kell alkalmazni a működés javítása érdekében.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen általános hatékonysági különbség figyelhető meg az állami és magánvállalatok között?<br />
+<strong>Válasz:</strong> Az állami vállalatok rendszerint kisebb hatékonysággal és alacsonyabb jövedelmezőséggel működnek, mint a magáncégek.  </p>
+<p><strong>Kérdés:</strong> Milyen politikai okok vezethetnek az állami vállalatok veszteséges működéséhez?<br />
+<strong>Válasz:</strong> A politikai nyomás miatt az állami vállalatok alacsony árakat szabnak meg, hogy népszerűek legyenek a szavazók körében, ami veszteséges működéshez vezethet.  </p>
+<p><strong>Kérdés:</strong> Miért lehet az állami vállalatok vezetése kevésbé hatékony?<br />
+<strong>Válasz:</strong> Mert a vezetők nem rendelkeznek személyes anyagi motivációval, mint a magánvállalatoknál, így kevésbé innovatívak és hatékonyak lehetnek.  </p>
+<hr />
+<h4>Az állami támogatások nagysága és a veszteségek problémája</h4>
+<p>Az állami vállalatok működésének finanszírozása az adófizetőkre hárul. Az <strong>állami támogatások nagysága gyakran rendkívül magas</strong>, és ez egy fontos politikai kérdés. Konkrét adatok alapján: a Magyarországon a 2000 és 2005 közötti időszakban 97 állami tulajdonú társaság összesen <strong>1000 milliárd forint állami támogatásban részesült</strong>, miközben 6000 milliárd forint árbevétel mellett <strong>300 milliárd forint adózás előtti veszteséget</strong> produkáltak. Ez az adat világosan mutatja, hogy az állami vállalatok működésének finanszírozása jelentős terhet jelent az állam költségvetésére.</p>
+<p>Ez a helyzet több kérdést vet fel. Egyrészt: valóban szükséges-e, hogy az állam ilyen nagy összegeket fordítson az állami vállalatok támogatására? Másrészt: az állami támogatások hatékony felhasználásra fordítódnak-e, vagy pedig pazarlásra? Harmadszor: nem lehetne-e ezeket a tevékenységeket magánvállalatok keretein belül gazdaságosabban végezni?</p>
+<p>Ezek a kérdések vezetnek bennünket a privatizáció gondolatához – amely az elmúlt évtizedek egyik legfontosabb gazdaságpolitikai trendje volt.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mekkora állami támogatást kaptak a magyar állami vállalatok 2000 és 2005 között?<br />
+<strong>Válasz:</strong> Összesen 1000 milliárd forint állami támogatást kaptak.  </p>
+<p><strong>Kérdés:</strong> Mekkora volt az állami vállalatok adózás előtti vesztesége ugyanebben az időszakban?<br />
+<strong>Válasz:</strong> 300 milliárd forint adózás előtti veszteséget produkáltak.  </p>
+<p><strong>Kérdés:</strong> Milyen kérdéseket vet fel az állami támogatások nagysága?<br />
+<strong>Válasz:</strong> Hogy szükséges-e ekkora támogatás, hatékonyan használják-e fel, és nem lenne-e gazdaságosabb magánvállalatok által végezni a tevékenységet.  </p>
+<hr />
+<h4>A privatizáció: az elmúlt évtizedek tapasztalatai</h4>
+<p>Az 1980-as és 1990-es évektől kezdve számos ország – különösen az Egyesült Királyság, az Egyesült Államok, és később a közép- és kelet-európai országok – <strong>privatizációs programokat indítottak</strong>, amelyek során az állami vállalatokat magánvállalattá alakították vagy eladták.</p>
+<p>A privatizáció mögötti logika egyszerű volt: az állami vállalatok hatékonysága alacsony, és az azokra fordított állami támogatások nagy. Ha ezeket a vállalatokat magánvállalattá alakítjuk, akkor a magánvállalatok hatékonyabb működésének köszönhetően a vállalatok nyereségesek lesznek, és az állam nem kell, hogy támogassa őket. Ez az elmélet azonban a gyakorlatban nem mindig működött.</p>
+<p>Az elmúlt másfél évtized privatizációs tapasztalatai azt mutatják, hogy <strong>sok esetben kiderült, hogy az állami vállalatok tevékenysége magánvállalkozás keretein belül gazdaságossá tehető</strong>. Azonban ez nem mindig igaz. Egyes szektorokban – például az egészségügyben vagy az oktatásban – a privatizáció nem vezetett a várt hatékonyságnövekedéshez. Sőt, sok esetben a privatizáció azt eredményezte, hogy a szolgáltatások minősége romlott, az árak emelkedtek, és az alacsony jövedelmű emberek nem tudták megfizetni a szolgáltatásokat.</p>
+<p>Ezek a tapasztalatok azt mutatják, hogy a privatizáció nem csodamitológia. Egyes szektorok valóban privatizálhatók, és a privatizáció hatékonyságnövekedéshez vezethet. Azonban más szektorok – különösen azok, amelyek közszolgáltatásokat nyújtanak – nem feltétlenül privatizálhatók sikeresen. Az igazi kérdés az, hogy mely szektorok privatizálhatók, és mely szektorok maradhatnak az állam kezében.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi volt a privatizáció fő célja az 1980-as és 1990-es években?<br />
+<strong>Válasz:</strong> Az állami vállalatok hatékonyságának növelése és az állami támogatások csökkentése.  </p>
+<p><strong>Kérdés:</strong> Milyen negatív tapasztalatok kapcsolódnak a privatizációhoz bizonyos szektorokban?<br />
+<strong>Válasz:</strong> A szolgáltatások minőségének romlása, árak emelkedése, és az alacsony jövedelműek kiszorulása.  </p>
+<p><strong>Kérdés:</strong> Milyen szektorok esetében nem feltétlenül sikeres a privatizáció?<br />
+<strong>Válasz:</strong> Közszolgáltatások, például egészségügy és oktatás.  </p>
+<hr />
+<h4>Az állami vállalatok szerepe a modern társadalmakban</h4>
+<p>Az állami vállalatok szerepe a modern társadalmakban összetett és sokrétű. Az <strong>állami vállalatok létrejötte és működése a társadalmi igények kielégítésére irányul, és a közérdek figyelembevételével történik</strong>. Ez azt jelenti, hogy az állami vállalatok nem csak gazdasági szervezetek, hanem társadalmi intézmények is.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi jellemzi az állami vállalatok szerepét a modern társadalmakban?<br />
+<strong>Válasz:</strong> Társadalmi igények kielégítésére irányulnak, és a közérdek figyelembevételével működnek.  </p>
+<p><strong>Kérdés:</strong> Az állami vállalatok csak gazdasági szervezetek?<br />
+<strong>Válasz:</strong> Nem, társadalmi intézmények is, amelyek a közérdeket szolgálják.  </p>
+<p><strong>Kérdés:</strong> Miért fontos az állami vállalatok működésének társadalmi aspektusa?<br />
+<strong>Válasz:</strong> Mert a céljuk nem csak a profit, hanem a társadalmi jólét és közszolgáltatások biztosítása.</p>
+<p>Az állami vállalatok számos fontos funkciókat látnak el. Egyrészt nyújtják az alapvető közszolgáltatásokat – elektromosság, víz, közlekedés, egészségügy, oktatás – amelyekre az összes embernek szüksége van. Másrészt olyan szektorokban működnek, ahol a magánvállalatok nem vagy nem megfelelően működnének. Harmadszor olyan foglalkoztatási lehetőségeket teremtenek, amelyek más szektorokban nem lennének elérhetők. Negyedszor az állami vállalatok gyakran olyan innovációkat vezetnek be, amelyeket a magánvállalatok nem vezetnek be, mert azok nem nyereségesek.</p>
+<p><figure class="diagram" data-diagram-index="13"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/XT4nQq8n40VmFP_YSDQlK5mKnA53eOky8VXYVBqaLrvYeH47FyeR7Hn4S78x-hrw3x4KMimM_ldbShcCOz9jsdYdtlKIjJKmuBrpsZVmmPqid4w4iDe4N3PyRWQmLG2BELzopEIicAGJTv6mWj7e2HOJPp2rv2b6xcnLqAzyp2NJRqbHK_CXbkp42igH3vQlzhEad_4MLAg7_ppyLmT_IZm-CYKh0LA-t_1Gpq8WIViH5-HBbl5IIpW4lIO7NajJuST1C1xyrmdvKZS8RtnsbTgfiGcrVF8t" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen alapvető közszolgáltatásokat nyújtanak az állami vállalatok?<br />
+<strong>Válasz:</strong> Elektromosság, víz, közlekedés, egészségügy és oktatás.</p>
+<p><strong>Kérdés:</strong> Miért működnek állami vállalatok olyan szektorokban, ahol magánvállalatok nem?<br />
+<strong>Válasz:</strong> Mert a magánvállalatok vagy nem működnének megfelelően, vagy nem lennének nyereségesek.</p>
+<p><strong>Kérdés:</strong> Milyen szerepet játszanak az állami vállalatok az innovációban?<br />
+<strong>Válasz:</strong> Olyan innovációkat vezetnek be, amelyeket a magánvállalatok nem vezetnek be, mert azok nem nyereségesek.</p>
+<hr />
+<p>Az állami vállalatok szerepe azonban az elmúlt évtizedekben megváltozott. A globalizáció, a technológiai fejlődés, és a neoliberális gazdaságpolitika azt eredményezte, hogy az állami vállalatok száma és jelentősége csökkent. Azonban az elmúlt évek – különösen a 2008-as pénzügyi válság és a COVID-19 járvány – azt mutatták, hogy az állami vállalatok továbbra is fontos szerepet játszanak a gazdaságban, és hogy az állam gazdasági szerepvállalása nem szűnhet meg.</p>
+<p><figure class="diagram" data-diagram-index="14"><img class="diagram-image" alt="PlantUML diagram" data-fallback-src="https://www.plantuml.com/plantuml/svg/TP6nIiH048RxFCMGFd1QgOKSA0IRs8Hhv8gvP5mtcIJ7xYfSnE8UuHuXPGgh0okxuTxBJK8u1Erszljd_dzsbzQXSQyL1vYvna0OSxD1rgrqcPPZ26WXdbbAsKlTi1oLHWtFLF3fa4jlHrKwgn9gM6_8ICVQWi8sHokTslfRfqiSnKaG6CeSree9GjapOwNXpRSmChgc1EiJL0X-EXJ4LBlJmKglQ6oN_GhU0u0OekXsh6uWi_9LbbweFKZ_0ydVuEDNddZEF4KQJaqvFSNa-tIvM5n5ljvANxVohNPdvNhWTu-hX_leuXeAwOmdzMuzUFZsitr5YiomrQVJVbqovAUvO4brxl_Z1m00" /></figure></p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Milyen tényezők csökkentették az állami vállalatok számát és jelentőségét?<br />
+<strong>Válasz:</strong> A globalizáció, a technológiai fejlődés és a neoliberális gazdaságpolitika.</p>
+<p><strong>Kérdés:</strong> Milyen események mutatták meg az állami vállalatok fontosságát az utóbbi években?<br />
+<strong>Válasz:</strong> A 2008-as pénzügyi válság és a COVID-19 járvány.</p>
+<p><strong>Kérdés:</strong> Megszűnhet-e az állam gazdasági szerepvállalása az állami vállalatokon keresztül?<br />
+<strong>Válasz:</strong> Nem, az állam gazdasági szerepvállalása nem szűnhet meg.</p>
+<hr />
+<h4>Összegzés: az állami vállalatok jövője</h4>
+<p>Az állami vállalatok kérdése nem egyszerű. Az egyik oldalon az alacsony hatékonyság és a magas költségek, a másik oldalon a közszolgáltatások nyújtásának szükségessége és a társadalmi igények kielégítésének feladata. Az igazi kérdés nem az, hogy az állami vállalatok létezzenek-e vagy sem, hanem az, hogy <strong>hogyan működjenek az állami vállalatok hatékonyabban</strong>, és hogy <strong>hogyan lehet az állami támogatásokat csökkenteni</strong> anélkül, hogy a közszolgáltatások minősége romlana.</p>
+<p>A privatizációs tapasztalatok azt mutatják, hogy nem létezik egyetlen, univerzális megoldás. Egyes szektorok privatizálhatók, mások nem. Az igazi feladat az, hogy az egyes szektorok sajátosságait figyelembe véve döntsünk arról, hogy mely szektorok maradhatnak az állam kezében, és mely szektorok privatizálhatók. Ez a döntés azonban nem pusztán gazdasági, hanem politikai és társadalmi döntés is, amely a közérdek és az egyéni érdekek közötti egyensúlyról szól.</p>
+<h4>Ellenőrző kérdések</h4>
+<p><strong>Kérdés:</strong> Mi az állami vállalatok működésének fő kihívása a jövőben?<br />
+<strong>Válasz:</strong> Az, hogy hogyan működjenek hatékonyabban és hogyan lehet csökkenteni az állami támogatásokat anélkül, hogy a közszolgáltatások minősége romlana.</p>
+<p><strong>Kérdés:</strong> Létezik-e egyetlen univerzális megoldás az állami vállalatok privatizációjára?<br />
+<strong>Válasz:</strong> Nem, a privatizációs tapasztalatok szerint nem létezik egyetlen univerzális megoldás.</p>
+<p><strong>Kérdés:</strong> Milyen szempontok alapján kell dönteni az állami vállalatok privatizációjáról?<br />
+<strong>Válasz:</strong> Az egyes szektorok sajátosságait, valamint a gazdasági, politikai és társadalmi érdekek egyensúlyát kell figyelembe venni.</p>
+<section class="case-studies">
+<h2>Hibakeresési esettanulmányok</h2>
+<p class="case-intro">Az alábbi helyzetek szándékosan hibásak. Olvasd el a szituációt, gondold végig a választ, és csak utána nyisd ki a megoldást.</p>
+<details class="case-study"><summary><span class="case-number">1. eset</span> <span class="case-title">Nem megfelelő állami szabályozás</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy vállalat működését szabályozó rendszerben az állami előírásokat egyetlen, általános rendelet tartalmazza, amely nem különbözteti meg a különböző iparágak sajátosságait. Ennek következtében egyes szektorokban a szabályozás túl szigorú, míg máshol túl laza, ami a vállalatok gazdasági teljesítményének jelentős ingadozását eredményezi. A vállalatok panaszkodnak a kiszámíthatatlanságra és a versenyképesség csökkenésére.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy az állami szabályozás nem veszi figyelembe a különböző iparágak eltérő sajátosságait és igényeit, így egy általános, mindenre egyformán alkalmazott szabályozás jött létre. Ez a megközelítés nem hatékony, mert nem biztosítja a gazdasági mechanizmus megfelelő működését, és nem támogatja az állami gazdaságirányítás céljait, mint a versenyképesség vagy a stabilitás. A javítás érdekében az állami szabályozást iparág-specifikus jogszabályokra kell bontani, amelyek figyelembe veszik az adott szektor sajátosságait, kockázatait és társadalmi hatásait. Ezáltal a szabályozás rugalmasabbá és igazságosabbá válik, elősegítve a vállalatok hatékonyabb működését és a gazdasági növekedést. Általános tanulság, hogy az állami gazdaságirányításnak alkalmazkodnia kell a gazdaság sokszínűségéhez, és nem szabad túlzottan centralizáltnak vagy egységesnek lennie.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">2. eset</span> <span class="case-title">Hiányzó anticiklikus intézkedés</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy ország gazdasága recesszióba süllyed, a munkanélküliség nő, a fogyasztás visszaesik. Az állam azonban nem változtat a költségvetési politikán, nem növeli a beruházásokat vagy a szociális kiadásokat, és nem alkalmaz ösztönző intézkedéseket. Ennek következtében a gazdasági visszaesés elhúzódik, és a társadalmi feszültségek fokozódnak.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy az állam nem alkalmaz anticiklikus gazdaságpolitikát, amelynek célja a gazdasági ciklusok kiegyenlítése. Recesszió idején az államnak növelnie kell a költségvetési kiadásokat, például beruházások vagy szociális támogatások formájában, hogy élénkítse a keresletet és csökkentse a munkanélküliséget. Az intézkedések hiánya miatt a gazdaság mélyebben és hosszabb ideig szenved a visszaeséstől. A javítás érdekében az államnak be kell vezetnie anticiklikus gazdaságpolitikai eszközöket: költségvetési ösztönzőket, adócsökkentéseket vagy támogatásokat, amelyek élénkítik a gazdaságot. Ez elősegíti a stabilitás helyreállítását és a társadalmi egyensúly megőrzését. Általános tanulság, hogy az állami gazdaságpolitika egyik fontos feladata a gazdasági ciklusok kiegyensúlyozása, amely nélkül a piac önmagában nem képes hatékonyan kezelni a recessziókat.</p></div></div></details>
+<details class="case-study"><summary><span class="case-number">3. eset</span> <span class="case-title">Nem megfelelő állami vállalati célkitűzés</span><span class="case-question">Mi a hiba, és hogyan javítanád?</span></summary><div class="case-body"><div class="case-scenario"><p>Egy állami tulajdonú vállalatnál a vezetőség kizárólag a profit maximalizálására koncentrál, és figyelmen kívül hagyja a társadalmi szolgáltatások minőségét és elérhetőségét. Ennek következtében a vállalat jelentős költségcsökkentést hajt végre, ami a szolgáltatások színvonalának romlásához vezet, és a társadalmi elégedetlenség nő. Az állami tulajdonosok viszont nem szabnak meg egyértelmű társadalmi célokat.</p></div><div class="case-solution"><h4>Megoldás</h4><p>A hiba az, hogy az állami vállalatnál a célkitűzések nem tükrözik az állami tulajdonosok speciális szerepét és felelősségét, amely nem kizárólag a profitmaximalizálás, hanem a közszolgáltatások biztosítása és társadalmi célok elérése is. Az állami vállalatok esetében fontos, hogy a működési célok között szerepeljen a szolgáltatások minőségének és hozzáférhetőségének fenntartása, még akkor is, ha ez rövid távon alacsonyabb profitot eredményez. A javítás érdekében az állami tulajdonosoknak világos, mérhető társadalmi és gazdasági célokat kell meghatározniuk, és ezeket be kell építeni a vállalat stratégiájába és teljesítményértékelésébe. Ez biztosítja, hogy a vállalat működése összhangban legyen az állami gazdasági szerepvállalás céljaival, és elkerülhető a társadalmi elégedetlenség. Általános tanulság, hogy az állami vállalatoknál a célrendszernek komplexnek kell lennie, és nem szabad kizárólag a piaci logikára hagyatkozni.</p></div></div></details>
+</section>
+</article>
+<footer class="doc-footer">Generálva: 2026-12-13 12:45</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+<script>
+(function () {
+    var server = "https://www.plantuml.com/plantuml/svg";
+    var diagrams = ["@startuml\npackage \"Társadalmi szférák\" {\n  [Gazdaság] --> [Politika] : anyagi támogatás\n  [Gazdaság] --> [Oktatás] : finanszírozás\n  [Gazdaság] --> [Egészségügy] : források\n  [Tudomány] --> [Kultúra] : értékek\n  [Gazdaság] ..> [Tudomány] : pénzügyi támogatás\n}\nnote right of [Gazdaság]\n  Saját logika: profitmaximalizálás\nend note\nnote right of [Tudomány]\n  Saját logika: igazság keresése\nend note\nnote right of [Kultúra]\n  Saját logika: értékek, szimbólumok\nend note\n@enduml", "@startuml\nactor \"Fogyasztó\" as Consumer\nactor \"Termelő\" as Producer\nrectangle \"Piac\" {\n  Consumer --> Producer : Vásárlás\n  Producer --> Consumer : Termék/szolgáltatás\n  note right: Ár = információs jel\n}\nrectangle \"Piac korlátai\" {\n  note left: - Igazságosság hiánya\\n- Közjavak előállításának hiánya\\n- Információs aszimmetria\\n- Monopóliumok, kartellek\n}\n@enduml", "@startuml\nactor \"Állam\" as State\nactor \"Vállalat\" as Company\n\nrectangle \"Állami intézményrendszer\" {\n  State --> Company : Közvetlen szabályozás (adózás, engedélyek)\n  State --> Company : Vállalatközi kapcsolatok szabályozása (verseny, fogyasztóvédelem)\n  State --> Company : Vállalaton belüli viszonyok szabályozása (munkaügy, szociális jogok)\n}\n\nCompany --> State : Érdekérvényesítés (lobbizás)\nState --> Company : Közérdek figyelembevétele\n@enduml", "@startuml\npackage \"Állami szerep erősödése\" {\n  [Ipar védelme] --> [Munkahelyek megőrzése]\n  [Egészségügy] --> [Szociális ellátás]\n  [Oktatás] --> [Kutatás]\n  [Infrastruktúra] --> [Út-, vasút-, internet-, energiaellátás]\n  [Állam] --> [Ipar védelme]\n  [Állam] --> [Humán tényezők]\n  [Állam] --> [Infrastruktúra]\n  [Állam] --> [Társadalmi kapcsolatok]\n}\n@enduml", "@startuml\nactor \"Nemzetállam\" as State\nactor \"Nemzetközi szervezet\" as IntlOrg\nactor \"Magánszektor\" as PrivateSector\n\nState --> IntlOrg : Együttműködés\nState --> PrivateSector : Szabályozás és partnerség\nIntlOrg --> State : Szabályozási harmonizáció (pl. EU-direktívák)\nPrivateSector --> State : Gazdasági tevékenység\n\nnote right of State\n  Állam szerepe:\n  - Nemzeti szabályozó\n  - Globális szereplő\n  - Egyensúlyozás\nend note\n@enduml", "@startuml\nactor Állam\nactor GazdaságiSzereplők\n\nÁllam -> GazdaságiSzereplők : Gazdasági mechanizmus szabályai\nGazdaságiSzereplők -> Állam : Viselkedés a szabályok szerint\n\nrectangle \"Gazdasági mechanizmus\" {\n  Állam --> Intézmények\n  Állam --> Szabályok\n  Állam --> Ösztönzők\n  Állam --> Információs csatornák\n}\n\nGazdaságiSzereplők --> Vállalatok\nGazdaságiSzereplők --> Háztartások\nGazdaságiSzereplők --> Egyéb szervezetek\n@enduml", "@startuml\npackage \"Gazdaságpolitika\" {\n  [Monetáris politika] --> [Jegybank]\n  [Fiskális politika] --> [Pénzügyminisztérium]\n  [Infrastruktúra-politika] --> [Infrastruktúra minisztérium]\n}\n\n[Gazdaságpolitika] --> [Gazdasági célok]\n\n[Monetáris politika] ..> [Fiskális politika] : befolyásolja\n[Fiskális politika] ..> [Infrastruktúra-politika] : befolyásolja\n@enduml", "@startuml\ntitle Állami gazdaságirányítás fő elemei\n\npackage \"Gazdasági mechanizmus\" {\n  [Hosszú távú szabályok]\n}\n\npackage \"Gazdaságpolitika eszközei\" {\n  [Monetáris politika]\n  [Fiskális politika]\n  [Infrastruktúra-politika]\n}\n\n[Gazdasági mechanizmus] --> [Gazdaságpolitika eszközei]\n\npackage \"Makroökonómiai célok\" {\n  [Növekedés]\n  [Foglalkoztatottság]\n  [Árstabilitás]\n  [Külső egyensúly]\n}\n\n[Gazdaságpolitika eszközei] --> [Makroökonómiai célok]\n\nnote right of [Makroökonómiai célok]\n  Célok gyakran konfliktusban vannak egymással,\n  az állam feladata az egyensúly megtalálása.\nend note\n@enduml", "@startuml\npackage \"Állami Szabályozás\" {\n  [Közvetlen vállalatszabályozás]\n  [Vállalatközi kapcsolatok szabályozása]\n  [Belső vállalati viszonyok szabályozása]\n}\n\n[Állam] --> [Közvetlen vállalatszabályozás]\n[Állam] --> [Vállalatközi kapcsolatok szabályozása]\n[Állam] --> [Belső vállalati viszonyok szabályozása]\n\n[Közvetlen vállalatszabályozás] --> [Vállalat]\n[Vállalatközi kapcsolatok szabályozása] --> [Vállalatok közötti kapcsolatok]\n[Belső vállalati viszonyok szabályozása] --> [Vállalat belső működése]\n\n[Vállalat] <--> [Állam] : Lobbizás\n@enduml", "@startuml\nactor \"Versenyhivatal\" as VH\nactor \"Fogyasztó\" as F\nactor \"Vállalat\" as V\n\nV --> VH : Versenyellenes magatartás\nVH --> V : Szabályozás, büntetés\n\nV --> F : Termék információk, reklám\nVH --> V : Etikai szabályok betartatása\n@enduml", "@startuml\nactor Lobbi\nactor Állami_döntéshozó\nactor Közérdek\n\nLobbi -> Állami_döntéshozó : Nyomásgyakorlás\nÁllami_döntéshozó -> Szabályozás : Szabályok alkotása\nSzabályozás --> Közérdek : Hatás a közérdekre\nnote right of Szabályozás : Az állam feladata az egyensúly megtartása\n@enduml", "@startuml\npackage \"Állami vállalat\" {\n  class Állam {\n    +tulajdonosi jogok\n  }\n  class Vállalat {\n    +közszolgáltatás\n    +társadalmi célok\n    +politikai nyilvánosság\n  }\n  class Dolgozók {\n    +részvétel az irányításban\n  }\n\n  Állam --> Vállalat : Többségi tulajdon\n  Dolgozók --> Vállalat : Irányítási részvétel\n}\n@enduml", "@startuml\nactor Állam\nrectangle \"Állami vállalat\" {\n  :Kormányzati célok támogatása;\n  :Közjavak mérsékelt árú előállítása;\n  :Externáliák kezelése;\n  :Példamutatás, társadalmi légkör;\n  :Versenytárs teremtése monopólium ellen;\n}\nÁllam --> \"Állami vállalat\" : Alapítási okok\n@enduml", "@startuml\npackage \"Állami vállalatok funkciói\" {\n  [Közszolgáltatások] --> [Elektromosság]\n  [Közszolgáltatások] --> [Víz]\n  [Közszolgáltatások] --> [Közlekedés]\n  [Közszolgáltatások] --> [Egészségügy]\n  [Közszolgáltatások] --> [Oktatás]\n\n  [Állami vállalatok] --> [Közszolgáltatások]\n  [Állami vállalatok] --> [Foglalkoztatás]\n  [Állami vállalatok] --> [Innováció]\n  [Állami vállalatok] --> [Szektorok, ahol magánvállalat nem működik jól]\n}\n@enduml", "@startuml\nactor \"Globalizáció\" as G\nactor \"Technológiai fejlődés\" as T\nactor \"Neoliberális gazdaságpolitika\" as N\n\nrectangle \"Állami vállalatok száma és jelentősége\" as ÁV {\n  G --> ÁV : csökkenti\n  T --> ÁV : csökkenti\n  N --> ÁV : csökkenti\n}\n\nrectangle \"Gazdasági válságok\" as GV {\n  [2008-as pénzügyi válság]\n  [COVID-19 járvány]\n}\n\nGV --> ÁV : megerősíti szerepét\n@enduml"];
+
+    function renderWithEncoder(source, image) {
+        try {
+            if (window.plantumlEncoder && window.plantumlEncoder.encode) {
+                var encoded = window.plantumlEncoder.encode(source);
+                image.src = server + "/" + encoded;
+                return true;
+            }
+        } catch (e) {
+            /* fall back to the server side URL */
+        }
+        return false;
+    }
+
+    diagrams.forEach(function (source, index) {
+        var figure = document.querySelector(
+            'figure.diagram[data-diagram-index="' + index + '"]'
+        );
+        if (!figure) {
+            return;
+        }
+        var image = figure.querySelector("img");
+        var ok = renderWithEncoder(source, image);
+        if (!ok && image.getAttribute("data-fallback-src")) {
+            image.src = image.getAttribute("data-fallback-src");
+        }
+        image.onerror = function () {
+            figure.innerHTML =
+                '<figcaption>A diagram nem tölthető be (PlantUML szerver hiba).</figcaption>';
+        };
+    });
+})();
+</script>
+</body>
+</html>
